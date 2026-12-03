@@ -1,0 +1,17 @@
+{
+  "files": {
+    "article.md": {
+      "bytes": 2576,
+      "sha256": "44769d6fab0a28c5d87bf6c9888ddbbc231907a223108f6b9e52943478bdfff0"
+    },
+    "exhibit.json": {
+      "bytes": 2736,
+      "sha256": "4b0685d2e98ccd91e70d5ab89dad01028467c1296c1bad34be2fb1584a487cb3"
+    },
+    "files/hebrew-comparison.json": {
+      "bytes": 985,
+      "sha256": "c45b43ab5e94795fe01e0198077ca026320b5262292fb2f0215832c67a5f5bfc"
+    }
+  },
+  "package_sha256": "06abf92a66408e060ab2545d8618379e7cb79ba72c7d5b28a98d7d57f6d0456f"
+}

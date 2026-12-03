@@ -1,0 +1,74 @@
+{
+  "article": "article.md",
+  "artifact_type": "question",
+  "claim_scope": "A checked textual correspondence in named verses, with an open interpretive question.",
+  "date": "2026-12-02",
+  "downloads": [
+    {
+      "bytes": 2576,
+      "original_path": "article.md",
+      "sha256": "44769d6fab0a28c5d87bf6c9888ddbbc231907a223108f6b9e52943478bdfff0",
+      "url": "files/article.md.txt"
+    },
+    {
+      "bytes": 985,
+      "original_path": "files/hebrew-comparison.json",
+      "sha256": "c45b43ab5e94795fe01e0198077ca026320b5262292fb2f0215832c67a5f5bfc",
+      "url": "files/files/hebrew-comparison.json.txt"
+    }
+  ],
+  "files": [
+    {
+      "attribution": "The Bridges Group",
+      "bytes": 2576,
+      "license": "All rights reserved for original study prose. No new license for cited sources.",
+      "media_type": "text/markdown",
+      "path": "article.md",
+      "rights": "Owner-authorized public reading and downloading. The cited source edition retains its own rights.",
+      "role": "article",
+      "sha256": "44769d6fab0a28c5d87bf6c9888ddbbc231907a223108f6b9e52943478bdfff0"
+    },
+    {
+      "attribution": "The Bridges Group",
+      "bytes": 985,
+      "license": "All rights reserved for original study prose. No new license for cited sources.",
+      "media_type": "application/json",
+      "path": "files/hebrew-comparison.json",
+      "rights": "Owner-authorized public reading and downloading. The cited source edition retains its own rights.",
+      "role": "receipt",
+      "sha256": "c45b43ab5e94795fe01e0198077ca026320b5262292fb2f0215832c67a5f5bfc"
+    }
+  ],
+  "finding": "Kings and Ezekiel use the same three Hebrew words for the right side of the House. Chronicles has a shorter parallel phrase.",
+  "gardens": [],
+  "id": "temple-water-right-side",
+  "limitations": [
+    "The passages do not establish direct literary dependence, shared physical coordinates, or a common water source.",
+    "No wider Hebrew corpus search or modern cubit conversion was performed."
+  ],
+  "method": "Compare the Hebrew of 1 Kings 7:39, 2 Chronicles 4:10 and Ezekiel 47:1–2, then read the surrounding descriptions of position, measurement, and purpose.",
+  "open_questions": [
+    "Does Ezekiel develop a motif of water at the House’s right side into an outward source of life?"
+  ],
+  "package_sha256": "06abf92a66408e060ab2545d8618379e7cb79ba72c7d5b28a98d7d57f6d0456f",
+  "provenance": {
+    "authors": [
+      "The Bridges Group"
+    ],
+    "change_note": "First public version. Article and comparison receipt retain the reviewed bytes.",
+    "origin": "Study addendum for The House Within the House, checked against the cited Hebrew texts."
+  },
+  "publication": {
+    "attribution": "The Bridges Group",
+    "intent": "request-review",
+    "license": "All rights reserved for original study prose. No new license for cited sources.",
+    "rights": "Owner-authorized public reading and downloading. The cited source edition retains its own rights."
+  },
+  "question": "How far does the shared right-side wording connect Solomon’s Sea and the water in Ezekiel’s vision?",
+  "relations": [],
+  "sample": false,
+  "schema_version": 1,
+  "status": "unresolved",
+  "title": "Water at the right side of the House",
+  "version": 1
+}

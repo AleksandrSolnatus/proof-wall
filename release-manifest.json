@@ -1,5 +1,5 @@
 {
-  "exhibits": 52,
+  "exhibits": 53,
   "files": {
     ".nojekyll": {
       "bytes": 0,
@@ -2505,6 +2505,30 @@
       "bytes": 11381,
       "sha256": "96957479ab6ae7d09831fea9d0f223484c5aa07ab50d8a2f39e35b6f7d990738"
     },
+    "exhibits/temple-water-right-side/v1/exhibit.json": {
+      "bytes": 3262,
+      "sha256": "f73462b0c583fdd9b373762505c9da3efaf3f3f22c24ad4fc2d06087406f06e6"
+    },
+    "exhibits/temple-water-right-side/v1/files/article.md.txt": {
+      "bytes": 2576,
+      "sha256": "44769d6fab0a28c5d87bf6c9888ddbbc231907a223108f6b9e52943478bdfff0"
+    },
+    "exhibits/temple-water-right-side/v1/files/files/hebrew-comparison.json.txt": {
+      "bytes": 985,
+      "sha256": "c45b43ab5e94795fe01e0198077ca026320b5262292fb2f0215832c67a5f5bfc"
+    },
+    "exhibits/temple-water-right-side/v1/index.html": {
+      "bytes": 8201,
+      "sha256": "f8c1430560b72fa7efd05bb120c3190ddb620204d491b94fccd8d5e7542c7228"
+    },
+    "exhibits/temple-water-right-side/v1/snapshot.json": {
+      "bytes": 520,
+      "sha256": "aa209c8f5d07c8d74ea985a3c92a04aed7b142ef9bb4c0c4d49a9def019e11d6"
+    },
+    "exhibits/temple-water-right-side/v1/submitted-manifest.json": {
+      "bytes": 2736,
+      "sha256": "4b0685d2e98ccd91e70d5ab89dad01028467c1296c1bad34be2fb1584a487cb3"
+    },
     "exhibits/the-memory-of-a-meal/v1/exhibit.json": {
       "bytes": 3143,
       "sha256": "89f66bd39a46e7baf7417d54b0506d7c0679ed781cf318a244d82c1841895eb0"
@@ -2710,12 +2734,12 @@
       "sha256": "d1cf42ce64b01824f3c20d2eb7df88c95f8ffcbcc840f64a6c772c74989d4a8a"
     },
     "index.html": {
-      "bytes": 30756,
-      "sha256": "ceac15e2ff4607475d0b8cf6a01b89b770d9c37f8eefbe100e45944d68d2d2f8"
+      "bytes": 31232,
+      "sha256": "d978350bf07ef08dd3d61c987cb50135d0610231b1a6cffb160fd13fb97062b9"
     },
     "index.json": {
-      "bytes": 43348,
-      "sha256": "703918eb63075e96637b4228d2d8b29dc2b09d7bd3e1c15649a05f2f98549c13"
+      "bytes": 44031,
+      "sha256": "fccad2835dc855fdcd0382eac23d7b57ad4be0b175c3873fff8b6ba2cc779406"
     },
     "llms.txt": {
       "bytes": 489,

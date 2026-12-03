@@ -805,6 +805,20 @@
       "title": "Two Microseconds, Two Futures",
       "url": "exhibits/two-microseconds-two-futures/v1/index.html",
       "version": 1
+    },
+    {
+      "claim_scope": "A checked textual correspondence in named verses, with an open interpretive question.",
+      "gardens": [],
+      "id": "temple-water-right-side",
+      "metadata": "exhibits/temple-water-right-side/v1/exhibit.json",
+      "package_sha256": "06abf92a66408e060ab2545d8618379e7cb79ba72c7d5b28a98d7d57f6d0456f",
+      "question": "How far does the shared right-side wording connect Solomon’s Sea and the water in Ezekiel’s vision?",
+      "relations": [],
+      "sample": false,
+      "status": "unresolved",
+      "title": "Water at the right side of the House",
+      "url": "exhibits/temple-water-right-side/v1/index.html",
+      "version": 1
     }
   ],
   "gardens": "gardens.json",

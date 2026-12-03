@@ -1,0 +1,31 @@
+{
+  "checked_on": "2026-12-02",
+  "method": "Compare the named excerpts in Mechon-Mamre, omitting Hebrew vowel points and punctuation.",
+  "passages": [
+    {
+      "verse": "1 Kings 7:39",
+      "source": "https://mechon-mamre.org/p/pt/pt09a07.htm",
+      "consonantal_excerpt": "מכתף הבית הימנית"
+    },
+    {
+      "verse": "2 Chronicles 4:10",
+      "source": "https://mechon-mamre.org/p/pt/pt25b04.htm",
+      "consonantal_excerpt": "מכתף הימנית"
+    },
+    {
+      "verse": "Ezekiel 47:1",
+      "source": "https://mechon-mamre.org/p/pt/pt1247.htm",
+      "consonantal_excerpt": "מכתף הבית הימנית"
+    },
+    {
+      "verse": "Ezekiel 47:2",
+      "source": "https://mechon-mamre.org/p/pt/pt1247.htm",
+      "consonantal_excerpt": "מן הכתף הימנית"
+    }
+  ],
+  "exact_match": [
+    "1 Kings 7:39",
+    "Ezekiel 47:1"
+  ],
+  "scope": "Wording in the listed verses. Literary dependence and wider frequency remain unestablished."
+}
