@@ -1,0 +1,125 @@
+{
+  "article": "article.md",
+  "artifact_type": "experiment",
+  "claim_scope": "The Lean theorem covers the histogram for the five listed roads. The article gives a combinatorial proof of the subdivision formula for every positive integer m. Explicit triples were enumerated at m=1,2,3,4,8.",
+  "date": "2026-12-04",
+  "downloads": [
+    {
+      "bytes": 7037,
+      "original_path": "article.md",
+      "sha256": "cc95b32837ca640b97e80b0709b64023ebd367523f98b61dfa73f8c036579148",
+      "url": "files/article.md.txt"
+    },
+    {
+      "bytes": 907221,
+      "original_path": "files/cone.pdf",
+      "sha256": "c03e075467e99e9cc70a9a8f67d75798182ea6200a277b2bf65d64762c5484e1",
+      "url": "files/files/cone.pdf.bin"
+    },
+    {
+      "bytes": 865,
+      "original_path": "files/FoldCounts.lean.txt",
+      "sha256": "847fe741d6daf55be0674b78f314082b38ba21454886ab59314f742d92add58f",
+      "url": "files/files/FoldCounts.lean.txt.txt"
+    },
+    {
+      "bytes": 3153,
+      "original_path": "files/replay.py",
+      "sha256": "34a152908d472d86ff487f9fc012520e2d0119f01d1434f011fef322b0f66a21",
+      "url": "files/files/replay.py.txt"
+    },
+    {
+      "bytes": 809,
+      "original_path": "files/counts.json",
+      "sha256": "3351901a87c4ac3809de127eca7042352bf27bad5b38515dbee65c98d971fe6c",
+      "url": "files/files/counts.json.txt"
+    }
+  ],
+  "files": [
+    {
+      "attribution": "Sharksamwich (concept and split-line construction), with ChatGPT (derivation, exposition and checks).",
+      "bytes": 7037,
+      "license": "All rights reserved for the exhibit materials. No new open-source license.",
+      "media_type": "text/markdown",
+      "path": "article.md",
+      "rights": "Public reading and downloading on the Proof Wall are authorized for the included files. Cited sources retain their own rights.",
+      "role": "article",
+      "sha256": "cc95b32837ca640b97e80b0709b64023ebd367523f98b61dfa73f8c036579148"
+    },
+    {
+      "attribution": "Sharksamwich (concept and split-line construction), with ChatGPT (derivation, exposition and checks).",
+      "bytes": 907221,
+      "license": "All rights reserved for the exhibit materials. No new open-source license.",
+      "media_type": "application/pdf",
+      "path": "files/cone.pdf",
+      "rights": "Public reading and downloading on the Proof Wall are authorized for the included files. Cited sources retain their own rights.",
+      "role": "original",
+      "sha256": "c03e075467e99e9cc70a9a8f67d75798182ea6200a277b2bf65d64762c5484e1"
+    },
+    {
+      "attribution": "Sharksamwich (concept and split-line construction), with ChatGPT (derivation, exposition and checks).",
+      "bytes": 865,
+      "license": "All rights reserved for the exhibit materials. No new open-source license.",
+      "media_type": "text/plain",
+      "path": "files/FoldCounts.lean.txt",
+      "rights": "Public reading and downloading on the Proof Wall are authorized for the included files. Cited sources retain their own rights.",
+      "role": "proof",
+      "sha256": "847fe741d6daf55be0674b78f314082b38ba21454886ab59314f742d92add58f"
+    },
+    {
+      "attribution": "Sharksamwich (concept and split-line construction), with ChatGPT (derivation, exposition and checks).",
+      "bytes": 3153,
+      "license": "All rights reserved for the exhibit materials. No new open-source license.",
+      "media_type": "text/x-python",
+      "path": "files/replay.py",
+      "rights": "Public reading and downloading on the Proof Wall are authorized for the included files. Cited sources retain their own rights.",
+      "role": "code",
+      "sha256": "34a152908d472d86ff487f9fc012520e2d0119f01d1434f011fef322b0f66a21"
+    },
+    {
+      "attribution": "Sharksamwich (concept and split-line construction), with ChatGPT (derivation, exposition and checks).",
+      "bytes": 809,
+      "license": "All rights reserved for the exhibit materials. No new open-source license.",
+      "media_type": "application/json",
+      "path": "files/counts.json",
+      "rights": "Public reading and downloading on the Proof Wall are authorized for the included files. Cited sources retain their own rights.",
+      "role": "receipt",
+      "sha256": "3351901a87c4ac3809de127eca7042352bf27bad5b38515dbee65c98d971fe6c"
+    }
+  ],
+  "finding": "The three counts are 72, 416 and 512. Identifying 1 with 3 permits 128 walks. With m segments per road the separated count is 40m+32 and the fully identified count is (10m)^3.",
+  "gardens": [],
+  "id": "fold-with-memory",
+  "limitations": [
+    "Three segments and three original roads are different units when m exceeds one.",
+    "The generating polynomial stores multiplicities. Reversibility uses ordered labels and directions for individual segments.",
+    "The cone illustrates a chosen identification. Subdivision alone leaves distinct junctions distinct. Priority and algorithmic improvement remain open."
+  ],
+  "method": "Keep the identity and orientation of each road, record each mismatch of endpoint labels, and count from the middle directed segment. A Python replay and a Lean 4 kernel computation cover the core finite example.",
+  "open_questions": [
+    "Which other multigraphs admit a comparably short factorization after subdivision?",
+    "Which changes to the junction rule can a viewer infer from the set of allowed journeys?"
+  ],
+  "package_sha256": "74bc215e9e5459b6cb4a9a285d45803705da71339ed277e8766358b4a0326e52",
+  "provenance": {
+    "authors": [
+      "Sharksamwich",
+      "ChatGPT (AI assistance)"
+    ],
+    "change_note": "First candidate with a proof from the middle segment, exact ratio after twelve halvings, replay and Lean finite check.",
+    "origin": "A December 3, 2026 interpretation of the movie blackboard. Traditional problem and solution documented by Oliver Knill, Harvard Math 21b (2003)."
+  },
+  "publication": {
+    "attribution": "Sharksamwich (concept and split-line construction), with ChatGPT (derivation, exposition and checks).",
+    "intent": "request-review",
+    "license": "All rights reserved for the exhibit materials. No new open-source license.",
+    "rights": "Public reading and downloading on the Proof Wall are authorized for the included files. Cited sources retain their own rights."
+  },
+  "question": "If all four vertices of the Good Will Hunting graph are identified, how many three-step journeys use zero, one or two newly permitted joins?",
+  "relations": [],
+  "sample": false,
+  "schema_version": 1,
+  "status": "verified-finite-result",
+  "title": "The Fold with Memory",
+  "version": 1
+}

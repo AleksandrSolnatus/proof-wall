@@ -1,0 +1,26 @@
+-- The Fold with Memory. Each list position is a separate road.
+namespace FoldWithMemory
+
+def totalOver {V : Type} (vs : List V) (f : V → Nat) : Nat :=
+  match vs with
+  | [] => 0
+  | v :: rest => f v + totalOver rest f
+
+def roads : List (Nat × Nat) := [(1,2), (1,4), (2,4), (2,3), (2,3)]
+def darts : List (Nat × Nat) :=
+  roads.bind (fun e => [e, (e.2, e.1)])
+
+def mismatch (a b : Nat × Nat) : Nat := if a.2 = b.1 then 0 else 1
+
+def histogram (k : Nat) : Nat :=
+  totalOver darts (fun a => totalOver darts (fun b => totalOver darts (fun c =>
+    if mismatch a b + mismatch b c = k then 1 else 0)))
+
+-- Repeated entries represent distinct physical parallel roads.
+set_option maxRecDepth 50000 in
+set_option maxHeartbeats 4000000 in
+theorem counts : (histogram 0, histogram 1, histogram 2) = (72,416,512) := by
+  decide
+
+#print axioms counts
+end FoldWithMemory

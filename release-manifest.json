@@ -1,5 +1,5 @@
 {
-  "exhibits": 53,
+  "exhibits": 54,
   "files": {
     ".nojekyll": {
       "bytes": 0,
@@ -932,6 +932,42 @@
     "exhibits/fold-collapse-cell-identity/v1/submitted-manifest.json": {
       "bytes": 5759,
       "sha256": "83c30f51f528d984077647b3b2a6998bf72238a597501f97fa4beb07fe413c18"
+    },
+    "exhibits/fold-with-memory/v1/exhibit.json": {
+      "bytes": 6558,
+      "sha256": "c3f3e849cb6822ea3697c08031164ab4ffe09d3f63033b2df09221302b752668"
+    },
+    "exhibits/fold-with-memory/v1/files/article.md.txt": {
+      "bytes": 7037,
+      "sha256": "cc95b32837ca640b97e80b0709b64023ebd367523f98b61dfa73f8c036579148"
+    },
+    "exhibits/fold-with-memory/v1/files/files/FoldCounts.lean.txt.txt": {
+      "bytes": 865,
+      "sha256": "847fe741d6daf55be0674b78f314082b38ba21454886ab59314f742d92add58f"
+    },
+    "exhibits/fold-with-memory/v1/files/files/cone.pdf.bin": {
+      "bytes": 907221,
+      "sha256": "c03e075467e99e9cc70a9a8f67d75798182ea6200a277b2bf65d64762c5484e1"
+    },
+    "exhibits/fold-with-memory/v1/files/files/counts.json.txt": {
+      "bytes": 809,
+      "sha256": "3351901a87c4ac3809de127eca7042352bf27bad5b38515dbee65c98d971fe6c"
+    },
+    "exhibits/fold-with-memory/v1/files/files/replay.py.txt": {
+      "bytes": 3153,
+      "sha256": "34a152908d472d86ff487f9fc012520e2d0119f01d1434f011fef322b0f66a21"
+    },
+    "exhibits/fold-with-memory/v1/index.html": {
+      "bytes": 15333,
+      "sha256": "be44fa0ea250d41168bf92019c44a69d1de018442a681077f49776fc811fc3fe"
+    },
+    "exhibits/fold-with-memory/v1/snapshot.json": {
+      "bytes": 927,
+      "sha256": "29a867b2a793877e25c2032dc4dd5de8f156a4a56c7daa026592caea679ed3dd"
+    },
+    "exhibits/fold-with-memory/v1/submitted-manifest.json": {
+      "bytes": 5432,
+      "sha256": "ea8b74052de4773e2e23943de05727462018d571875d46cb373f872e8c754242"
     },
     "exhibits/four-states-carry-the-circle/v2/exhibit.json": {
       "bytes": 9851,
@@ -2734,12 +2770,12 @@
       "sha256": "d1cf42ce64b01824f3c20d2eb7df88c95f8ffcbcc840f64a6c772c74989d4a8a"
     },
     "index.html": {
-      "bytes": 31232,
-      "sha256": "d978350bf07ef08dd3d61c987cb50135d0610231b1a6cffb160fd13fb97062b9"
+      "bytes": 31741,
+      "sha256": "165a22a5840b359cb318e4b37dc75a187c5d16b9df58bdc83766ba430d17f2d4"
     },
     "index.json": {
-      "bytes": 44031,
-      "sha256": "fccad2835dc855fdcd0382eac23d7b57ad4be0b175c3873fff8b6ba2cc779406"
+      "bytes": 44851,
+      "sha256": "955a5a304e75890e88fc939109a82453bad36a8eaf26c9c1358314c4e62202c2"
     },
     "llms.txt": {
       "bytes": 489,

@@ -819,6 +819,20 @@
       "title": "Water at the right side of the House",
       "url": "exhibits/temple-water-right-side/v1/index.html",
       "version": 1
+    },
+    {
+      "claim_scope": "The Lean theorem covers the histogram for the five listed roads. The article gives a combinatorial proof of the subdivision formula for every positive integer m. Explicit triples were enumerated at m=1,2,3,4,8.",
+      "gardens": [],
+      "id": "fold-with-memory",
+      "metadata": "exhibits/fold-with-memory/v1/exhibit.json",
+      "package_sha256": "74bc215e9e5459b6cb4a9a285d45803705da71339ed277e8766358b4a0326e52",
+      "question": "If all four vertices of the Good Will Hunting graph are identified, how many three-step journeys use zero, one or two newly permitted joins?",
+      "relations": [],
+      "sample": false,
+      "status": "verified-finite-result",
+      "title": "The Fold with Memory",
+      "url": "exhibits/fold-with-memory/v1/index.html",
+      "version": 1
     }
   ],
   "gardens": "gardens.json",

@@ -1,0 +1,72 @@
+# The Fold with Memory
+
+The professor in Good Will Hunting leaves four questions on a blackboard. Here is a fifth. If every corner of the drawing became the same place, could a traveler still tell which journeys had been possible before the fold?
+
+Write the old vertex number on each end of each road. Keep the two parallel roads distinct. Now consider three road traversals, each with a direction. There are two joins to make. At each join, compare the number where you landed with the number where you set off again. Give the journey one factor of x every time those numbers differ.
+
+> F(x) = 72 + 416x + 512x²
+
+Seventy-two journeys run straight through on the old board. Another 416 need the fold once, and 512 need it twice. Set x = 0 and the old count comes back. Set x = 1 and all 1,000 journeys fit. For an individual journey, its ordered road labels and directions tell you exactly where it would come apart as you unfold the board.
+
+## The board
+
+The five roads are 1–2, 1–4, 2–4 and two roads from 2 to 3. A walk may retrace a road. The starting point and final point both matter. Rows and columns below run from 1 through 4.
+
+```text
+          A                      A³
+      0  1  0  1             2   7   2   3
+      1  0  2  1             7   2  12   7
+      0  2  0  0             2  12   0   2
+      1  1  0  0             3   7   2   2
+```
+
+The entries of A³ sum to 72. For any pair i, j the walk generating function is the (i,j) entry of (I − zA)⁻¹, including the length-zero walk where i = j. For 1 to 3 it is 2z²/(1 − z − 6z² + 4z³). Here z records the length of a walk. The variable x in the fold records the joins it needs. These are the four questions on the board. [Oliver Knill’s Math 21b solution, Harvard](https://abel.math.harvard.edu/archive/21b_fall_03/goodwill/)
+
+## The split line
+
+Bring 3 to 1 and allow a free transfer there. Call that place P. Three distinct roads now run from P to 2. One was the original 1–2 road. The other two were the parallel 3–2 roads. Lay the two twines along the diameter. The dotted marking guides the eye toward 2.
+
+From a point at the middle of the seam, draw the two twines aside in a single gesture. Their ends stay attached. One traces the front half of the circle and one the back. The original 1–2 road stays along the diameter, and the roads up to 4 outline the cone. The center mark is a construction guide. A crossing in the picture creates a passage only when the travel rule allows it.
+
+One exact drawing fixes P = (−1,0,0), vertex 2 = (1,0,0) and vertex 4 = (0,0,h), where h > 0. The twines trace (cos θ, ±t sin θ, 0) for 0 ≤ θ ≤ π and 0 ≤ t ≤ 1. As t increases, their midpoints move out together and their ends stay fixed. This one-gesture opening takes place after 1 and 3 meet. It describes flexible drawing coordinates and permits the drawn strands to stretch.
+
+A traveler can now take 4→1, leave along one of the 3→2 roads and return along 2→4. Unfold at the middle join and you can point to the old labels 1 and 3. Identifying just this pair gives 128 journeys. Three roads join two places of degree 4, and two roads join a place of degree 4 to one of degree 2. Choosing a directed middle road and then its neighbors gives 6·4·4 + 4·4·2 = 128. The cone drawing makes the same contact visible throughout the opening.
+
+## Leave the drawing still
+
+Keep every dot where it is. Change which labeled end may follow which. Allowing any two ends to meet gives exactly the same list of road sequences as moving every junction to one place. Coordinates never enter the counting rule. If we record which end we used, every journey can be inspected again.
+
+Now split each road into m pieces, with m any positive integer. Give every piece its parent road's name, its place along that road, and its direction. A three-segment trip uses three pieces at this resolution. An old three-road trip covers 3m consecutive pieces, with the order along each road remembered.
+
+```text
+Pieces/road     Old joins           All joins
+          1            72               1,000
+          2           112               8,000
+          4           192              64,000
+          8           352             512,000
+      4,096       163,872  68,719,476,736,000
+```
+
+In the still drawing, travel freedom is a rule we choose. Repeated halving by itself keeps different points distinct. With twelve halvings the ratio at the same resolution is exactly 2,147,483,648,000 / 5,121, or approximately 419,348,496×. Every fixed subdivision has a finite count. The family of counts is unbounded as m grows.
+
+## A proof from the middle road
+
+Take the middle directed segment first, from u to v. The number of ways in equals the degree of u. The number of ways out equals the degree of v. This is why three steps have such a short proof.
+
+There are N = 10m directed segments. At a vertex of degree d, exactly d choices match the old endpoint label and the other N − d require a transfer. The weighted number of choices is d + (N − d)x. Every vertex except 2 has degree 2, including every new subdivision point. Write T = 2 + (N − 2)x. The exceptional vertex has degree 4, so its weight is T + 2(1 − x).
+
+Each of the N middle segments contributes a baseline T². Exactly eight directed middle segments touch vertex 2, each at just one end. Each contributes an extra 2(1 − x)T. Therefore
+
+> Fₘ(x) = T[NT + 16(1 − x)]
+
+At m = 1 this factors as 8(1 + 4x)(9 + 16x). At any resolution, Fₘ(0) = 40m + 32 and Fₘ(1) = (10m)³. The first grows linearly. In the second, every segment can follow every other one, giving three independent choices and cubic growth.
+
+### For walks of any length
+
+Let Bₓ have 1 on its diagonal and x everywhere else. The (i,j) entry of A(BₓA)^(k−1) counts length-k journeys, weighted by their mismatched internal joins, with the starting and ending labels still visible. Here k ≥ 1 and the matrix product sums over each intermediate label. Summing over lengths gives I + zA(I − zBₓA)⁻¹ as a formal power series. Putting x = 0 recovers the movie’s walk generating function.
+
+## Evidence and credit
+
+Sharksamwich proposed the split seam, the twines, the identification with remembered origins, and the still drawing. The derivation, illustration and checks were developed with ChatGPT. The result is a recreational extension of the movie problem using vertex identification, edge subdivision and weighted walk counting. Mathematical priority is open.
+
+The accompanying Python replay enumerates every triple at m = 1, 2, 3, 4 and 8, checks the partial fold and the original three-step matrix, and evaluates the twelve-halving comparison using the degrees of the subdivided graph. The accompanying Lean 4.0.0 file checks the original (72, 416, 512) histogram from the list of five roads. The argument above proves the formula for arbitrary m. The polynomial groups journeys by their number of mismatches. Reconstructing individual journeys also requires the labeled, ordered segment data.

@@ -1,0 +1,29 @@
+{
+  "files": {
+    "article.md": {
+      "bytes": 7037,
+      "sha256": "cc95b32837ca640b97e80b0709b64023ebd367523f98b61dfa73f8c036579148"
+    },
+    "exhibit.json": {
+      "bytes": 5432,
+      "sha256": "ea8b74052de4773e2e23943de05727462018d571875d46cb373f872e8c754242"
+    },
+    "files/FoldCounts.lean.txt": {
+      "bytes": 865,
+      "sha256": "847fe741d6daf55be0674b78f314082b38ba21454886ab59314f742d92add58f"
+    },
+    "files/cone.pdf": {
+      "bytes": 907221,
+      "sha256": "c03e075467e99e9cc70a9a8f67d75798182ea6200a277b2bf65d64762c5484e1"
+    },
+    "files/counts.json": {
+      "bytes": 809,
+      "sha256": "3351901a87c4ac3809de127eca7042352bf27bad5b38515dbee65c98d971fe6c"
+    },
+    "files/replay.py": {
+      "bytes": 3153,
+      "sha256": "34a152908d472d86ff487f9fc012520e2d0119f01d1434f011fef322b0f66a21"
+    }
+  },
+  "package_sha256": "74bc215e9e5459b6cb4a9a285d45803705da71339ed277e8766358b4a0326e52"
+}
