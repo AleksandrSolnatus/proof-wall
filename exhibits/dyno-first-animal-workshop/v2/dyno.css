@@ -1,0 +1,34 @@
+.dyno-entry-points {
+  margin: 0 auto 2.5rem;
+  max-width: 45rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  text-align: center;
+}
+.dyno-entry-points a {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: .35rem;
+  min-height: 6rem;
+  padding: 1rem .9rem;
+  border: 1px solid var(--rule);
+  background: #fbf8f0;
+  text-decoration: none;
+}
+.dyno-entry-points strong {
+  font: 1.4rem/1.2 var(--serif);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.dyno-entry-points span {
+  font-size: .85rem;
+  color: var(--ink);
+}
+.dyno-entry-points a:hover { background: var(--pale); }
+#article { scroll-margin-top: 1.25rem; padding-top: 0; border-top: 0; }
+@media (max-width: 520px) {
+  .dyno-entry-points { grid-template-columns: 1fr; gap: .65rem; }
+}

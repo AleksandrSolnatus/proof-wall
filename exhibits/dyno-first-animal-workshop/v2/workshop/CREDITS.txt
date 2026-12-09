@@ -1,0 +1,24 @@
+DYNO · First Animal Workshop
+Proof Wall companion, 8 December 2026.
+Visitor runtime frozen from first-animal-workshop-v1.
+
+Original workshop, illustrative reconstruction and engineering recordings:
+The Bridges Group — DYNO. Workshop implementation and checks by ChatGPT.
+Movement questions proposed by Amar.
+Public viewing and downloading are authorized on the Proof Wall.
+All rights reserved for original DYNO materials. Third-party terms below.
+
+observer/vendor/: three.js and OrbitControls, three.js authors, MIT.
+The original notice is included in observer/vendor/three-LICENSE.txt.
+
+assets/toe.json: two native right Deinonychus MOR 747 digit II bones
+adapted from Peter J. Bishop (2019), PeerJ 7:e7577,
+Supplementary File S1, DOI 10.7717/peerj.7577/supp-2.
+https://pmc.ncbi.nlm.nih.gov/articles/PMC6717499/#supplementary-materials
+Publisher terms: Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+DYNO selected the two surfaces, registered the source model geometry into
+a joint frame in metres, and includes sampled transformations. No change
+of specimen identity or side is implied.
+
+Published specimen measurements and citations are retained in the observer.

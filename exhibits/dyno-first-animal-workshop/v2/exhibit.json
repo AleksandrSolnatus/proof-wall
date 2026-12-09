@@ -1,0 +1,75 @@
+{
+  "article": "article.md",
+  "artifact_type": "experiment",
+  "claim_scope": "A reviewed workshop and bounded engineering demonstration, with unresolved Utahraptor hip seating and locomotion.",
+  "date": "2026-12-08",
+  "downloads": [
+    {
+      "bytes": 4479,
+      "original_path": "article.md",
+      "sha256": "c7fa6fd6ef7b01886a853238720294d877da4f1a99f130e5552e7c352865997a",
+      "url": "files/article.md.txt"
+    },
+    {
+      "bytes": 6724,
+      "original_path": "files/workshop-receipt.json",
+      "sha256": "2d71df84bd5ceeb19c5b557e6cd793d29f6cc9fc8037ce71199a08da0960601b",
+      "url": "files/files/workshop-receipt.json.txt"
+    }
+  ],
+  "files": [
+    {
+      "attribution": "The Bridges Group — DYNO, with ChatGPT implementation and verification.",
+      "bytes": 4479,
+      "license": "All rights reserved for original DYNO material. Third-party materials retain their credited terms.",
+      "media_type": "text/markdown",
+      "path": "article.md",
+      "rights": "Public reading, workshop viewing and downloads are authorized on the Proof Wall. Third-party terms are retained.",
+      "role": "article",
+      "sha256": "c7fa6fd6ef7b01886a853238720294d877da4f1a99f130e5552e7c352865997a"
+    },
+    {
+      "attribution": "The Bridges Group — DYNO, with ChatGPT implementation and verification.",
+      "bytes": 6724,
+      "license": "All rights reserved for original DYNO material. Third-party materials retain their credited terms.",
+      "media_type": "application/json",
+      "path": "files/workshop-receipt.json",
+      "rights": "Public reading, workshop viewing and downloads are authorized on the Proof Wall. Third-party terms are retained.",
+      "role": "receipt",
+      "sha256": "2d71df84bd5ceeb19c5b557e6cd793d29f6cc9fc8037ce71199a08da0960601b"
+    }
+  ],
+  "finding": "The observer keeps geometry, specimen evidence and motion linked to their own records. A brief inter-foot load difference was 31.71 N on the accepted solver clock and 7.23 N at 10 ms sampling.",
+  "gardens": [],
+  "id": "dyno-first-animal-workshop",
+  "limitations": [
+    "Most whole-animal contours and soft tissues are illustrative. Neither a neutral hip pose nor a Utahraptor gait is validated.",
+    "The metric toe study uses right-foot bones from Deinonychus MOR 747. The pulsed and passive motion records are from a separate generic fixture."
+  ],
+  "method": "Build selectable shapes from a three-view scaffold, register comparative surfaces in metres, and bind playback to independently checked solver states.",
+  "open_questions": [
+    "Which documented pelvis and proximal-femur surfaces could put the Utahraptor hip in a shared metric frame?"
+  ],
+  "package_sha256": "09aa9ec4c06620d7418336a74a82cefc5b600d8f3851d13d2747b736f8f45058",
+  "provenance": {
+    "authors": [
+      "The Bridges Group — DYNO",
+      "ChatGPT (workshop implementation and checks)"
+    ],
+    "change_note": "Technical article and two equal entry points for the original workshop and the write-up. Original observer and evidence bytes retained.",
+    "origin": "First Animal Workshop and its recorded review, with the DYNO hip and locomotion register used for continuity."
+  },
+  "publication": {
+    "attribution": "The Bridges Group — DYNO, with ChatGPT implementation and verification.",
+    "intent": "request-review",
+    "license": "All rights reserved for original DYNO material. Third-party materials retain their credited terms.",
+    "rights": "Public reading, workshop viewing and downloads are authorized on the Proof Wall. Third-party terms are retained."
+  },
+  "question": "How do you make a whole-animal reconstruction visitors can question, down to the evidence for each part?",
+  "relations": [],
+  "sample": false,
+  "schema_version": 1,
+  "status": "experimental",
+  "title": "The Animal We Can Draw",
+  "version": 2
+}

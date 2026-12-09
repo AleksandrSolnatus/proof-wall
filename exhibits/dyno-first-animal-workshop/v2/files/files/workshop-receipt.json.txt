@@ -1,0 +1,178 @@
+{
+  "companion_notes": {
+    "Anatomy.md": "10e0d6207a1d4dfee1428487cd46b7c0cc6f5a9805d65aad165c1bcfa5d935f9",
+    "CREDITS.txt": "73dd8eec39d3b643582d51107e8166c132abcd7ada0039cde067e1bf7deea55b",
+    "Specimen-intake.md": "5fd4b25d36ad0a70c2e053f1531fe557050b9f5e155f41a72cbd7140119ec751"
+  },
+  "mechanics_receipt": {
+    "accepted_peak_time_ms": 182.251671,
+    "peak_frame": "pulse/420",
+    "peak_interfoot_difference_N": 31.70883,
+    "prior_checks": "All 736 passive and 864 pulsed force rows were source-checked. Independent read-only Counsel reproduced the peak and inspected event selection.",
+    "sample_interval_ms": 10,
+    "sampled_peak_interfoot_difference_N": 7.23429,
+    "scope": "Pulsed 20-body engineering fixture, no species dynamics claim.",
+    "vertical_ground_force_N": {
+      "left": 18.643844,
+      "right": 50.352674
+    }
+  },
+  "published_femur_mm": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7616063/#T1",
+    "specimen": "BYUVP 7510-18078",
+    "value": 530.8
+  },
+  "runtime": {
+    "assets/assembly.json": {
+      "bytes": 3165,
+      "sha256": "479cca920bdde7716ca5dbdf042e0c71d67860d130ad018f58dc7a5592320c16"
+    },
+    "assets/toe.json": {
+      "bytes": 575907,
+      "sha256": "3578e84f189b53a6e7adbac0c8a3fce7dc910fa7d4557ebb7bdcfbfff5fb7384"
+    },
+    "assets/workshop-anatomy.json": {
+      "bytes": 11575,
+      "sha256": "2d2fcf5dd7ae6e88004246b362c45bfb341039437cafaaf31f351232a602748e"
+    },
+    "assets/workshop-evidence.json": {
+      "bytes": 6940,
+      "sha256": "3ddce80aefdaafd656892fcdf11d4003438101f86fa7e79381bc9bdeac26c593"
+    },
+    "assets/workshop-physics-passive.json": {
+      "bytes": 372295,
+      "sha256": "4c4299958d53da1b37989cda86c9e9ebd413893e7c6eceedf7b970a13216341f"
+    },
+    "assets/workshop-physics-pulse.json": {
+      "bytes": 499684,
+      "sha256": "b5097ddb125a0f111165eb7aebb8b2a8fb8be78c9b8538785634c9daefdc9b5d"
+    },
+    "observer/anatomical-body.js": {
+      "bytes": 18396,
+      "sha256": "623e796c75bcb8ebe71ed0807b92e284f0c7715dce65fc7570ee30343d481295"
+    },
+    "observer/boot.js": {
+      "bytes": 296,
+      "sha256": "008be2de7c37a1d99d40714f1b14561418f2d3cdc9f9dcdea93788778d18c794"
+    },
+    "observer/fixture.js": {
+      "bytes": 3160,
+      "sha256": "7fd670db13e652b62b2ea05c55c4f942b409a7b0b77f0ba8a66c7cc371f63262"
+    },
+    "observer/index.html": {
+      "bytes": 5360,
+      "sha256": "7f881b5e3d60917e6c403bde6c52987ec124e56ad5f23e09e5e908c6f5485ea2"
+    },
+    "observer/measurements.js": {
+      "bytes": 1851,
+      "sha256": "f03f17ea7395ac18c1f8bfe80afd32598af16d636304632d56e2dd30f8cef4fd"
+    },
+    "observer/style.css": {
+      "bytes": 6256,
+      "sha256": "447532b5fd58719d445f384913bb936b4ab8a280ec44f972689b883db4d8f7f0"
+    },
+    "observer/surface.js": {
+      "bytes": 3329,
+      "sha256": "f4522519b57ff2bec8792747382c84798d591693193173868a585e84eb17ac68"
+    },
+    "observer/vendor/OrbitControls.js": {
+      "bytes": 40918,
+      "sha256": "e7fca2fe9e7670a828af9b28084669a5909445b7f36f1f26cee9bf8f2961c32c"
+    },
+    "observer/vendor/three-LICENSE.txt": {
+      "bytes": 1081,
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+    },
+    "observer/vendor/three.core.js": {
+      "bytes": 1474799,
+      "sha256": "613e370f76638fdef83926642bf256dc9615684922de1ce1f63a8583e5d78578"
+    },
+    "observer/vendor/three.module.js": {
+      "bytes": 658900,
+      "sha256": "104f56145899722094556490d787aae0617cc2fc3382f31df02d724ea1aee341"
+    },
+    "observer/viewer.js": {
+      "bytes": 27673,
+      "sha256": "d3750bd51161d3eccf7eee30e09280cc070653481a82a6f539c22b5522a1731d"
+    },
+    "records/archived-hip-check.json": {
+      "bytes": 2619,
+      "sha256": "79aa9f36aa5b926baf048592d5f7f01e334fc21576896ed1afaef81df5140ee2"
+    },
+    "records/biped-cable-fine.json": {
+      "bytes": 414859,
+      "sha256": "a08829b33747c41809fc037320eb928f3be1a051cea5b9e2eaa3c5231c3d824d"
+    },
+    "records/biped-cable-pulse.json": {
+      "bytes": 417309,
+      "sha256": "ff00819a8330c5714ca7abc35b84a179ae90fcf277ebbcac54ee7794a5fe4157"
+    },
+    "records/biped-cable-rest.json": {
+      "bytes": 419842,
+      "sha256": "fded634674f1c633b100651329f5237c2160b9ef8bd37fc11175451197423521"
+    },
+    "records/biped-fine.json": {
+      "bytes": 394805,
+      "sha256": "55c204b521c95bccbf75b75d5361a2128c62adbb7f2a80010ab5b0e8a5f4ff11"
+    },
+    "records/biped-push.json": {
+      "bytes": 396724,
+      "sha256": "1fd191142006ef9130cbb7d66891f251e13dcb6656a1a3415c4b83b90865287f"
+    },
+    "records/biped-release.json": {
+      "bytes": 402341,
+      "sha256": "1bde8e4aa159e6c5d6a3475dc472f390e4c48659946f2eeb6fbf0fd93484460d"
+    },
+    "records/biped-summary.json": {
+      "bytes": 1447,
+      "sha256": "c6dc5cd5e273493f30d4d8a10a38f432d8178c3790013bb770d6e661f974ba48"
+    },
+    "records/mechanical-verification.json": {
+      "bytes": 327918,
+      "sha256": "55394ba4cc012a3e64d4b3b72cab7a6b02d67a3c06500250203ddec50c7c76eb"
+    },
+    "records/surface-properties.json": {
+      "bytes": 1056,
+      "sha256": "ac2996f7213657357181825a2614121f1cdfa771cdbb9e1759b8dd97f9333dc8"
+    },
+    "records/tail-coarse.json": {
+      "bytes": 357628,
+      "sha256": "9084f365e18f306c804e174a55fee70d51bdf6d1fdb025a639bb1e552eb2f700"
+    },
+    "records/tail-feedback.json": {
+      "bytes": 359395,
+      "sha256": "2468d021a55b2ebcef8edddf1c3ad8977e1b7329d78bafb202500d99fd42c872"
+    },
+    "records/tail-fine.json": {
+      "bytes": 357548,
+      "sha256": "a3301e8cb0955cc19d9c35af17ecffb0faba8879698c8036f1603a6184547a5d"
+    },
+    "records/tail-passive.json": {
+      "bytes": 164563,
+      "sha256": "b86126c28a77d8ca95855096dec5440ea1ffde20b5a5e8948efd6515c9bf742c"
+    },
+    "records/tail-pulse.json": {
+      "bytes": 357639,
+      "sha256": "cf46fd40a543b31df6668681b3416259e77f281ebbe72b5f8243d86ee4d19110"
+    },
+    "records/tail-rk4.json": {
+      "bytes": 357629,
+      "sha256": "532eadbb136acca0041f4073f97be05f2aff5409d50a67cbd34e221faf204cc9"
+    },
+    "records/tail-soft.json": {
+      "bytes": 357933,
+      "sha256": "dd9743d401ba482ebf8bd2dbfb65a805ffa46ffc1b329cbdf7e34dd745f8ae18"
+    },
+    "records/tail-stiff.json": {
+      "bytes": 357362,
+      "sha256": "5331eb24931b61899f9abe33807497030fab70f1e1462e1af4b96fdbe100cab6"
+    },
+    "records/tail-summary.json": {
+      "bytes": 1882,
+      "sha256": "d5e2e35f02689adba128aa939fce124f52f8038a667f82b73e3dcc18237ced7c"
+    }
+  },
+  "scope": "Original browser runtime with all nine modes, plus short exhibit-specific reference and credit files.",
+  "source_commit": "da7cbb86e2134dee5ba52109868c31172877ba1f",
+  "workshop_tag": "first-animal-workshop-v1"
+}

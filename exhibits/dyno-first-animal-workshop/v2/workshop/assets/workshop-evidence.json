@@ -1,0 +1,144 @@
+{
+  "schema": "dyno.workshop.evidence.v1",
+  "reviewed": "2026-12-08",
+  "records": [
+    {
+      "title": "Right femur · 530.8 mm",
+      "detail": "Pintore et al. measured BYUVP 7510-18078 on the right. Minimum shaft circumference was 247.2 mm. These are dimensions of one fossil. Its joint centers and individual association with the ilium remain open.",
+      "source": "Pintore et al. 2024 · table 1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7616063/#T1"
+    },
+    {
+      "title": "Right socket margin",
+      "detail": "BYU 7510-10073 preserves part of the right acetabular rim. The published left-lateral image reflects that bone. Its position relative to a sacral midline and the actual left socket remain unknown.",
+      "source": "Tsai et al. 2018 · fig. 3I",
+      "url": "https://rvc-repository.worktribe.com/preview/1389521/11413.pdf#page=58"
+    },
+    {
+      "title": "Hip spacing · comparative",
+      "detail": "202.1 mm is the spacing in a mirrored Velociraptor model scaled using the 530.8 mm femur. At the same pose, three head-surface selections increased the separation by 4.15–7.06 mm and changed the head-to-knee axes by 0.45–0.53°. These are model sensitivities.",
+      "source": "Hutchinson · archived comparative model",
+      "url": "https://doi.org/10.6084/m9.figshare.4982981.v1"
+    },
+    {
+      "title": "Tibia · length and breadth",
+      "detail": "CEU 184v.260 is listed at 505 mm long and 145 mm across its distal end. Midshaft breadths of 76.5 × 47.7 mm were measured from images. Record widths with the shank, independently of the Dalton Wells femur and of any skin or muscle envelope.",
+      "source": "Malafaia et al. 2023 · table 2",
+      "url": "https://www.mdpi.com/1424-2818/15/2/141"
+    },
+    {
+      "title": "Toe surfaces · comparative",
+      "detail": "The two scanned phalanges are II-1 and II-2 of the right Deinonychus foot MOR 747. Their registered geometry is in metres. Utahraptor’s pedal II claw is known from other material. Its pads, sheath and joint seating remain open.",
+      "source": "Bishop 2019 · original MOR 747 model",
+      "url": "https://doi.org/10.7717/peerj.7577/supp-2"
+    },
+    {
+      "title": "Dalton Wells · association",
+      "detail": "7510 identifies a quarry containing several individuals. Britt et al. associate an ilium, sacrals and femur at trench metres 6–8 in Units 3–4. Their catalogue numbers remain unresolved. Tibia BYU 18082 overlaps that interval horizontally but belongs to Unit 1.",
+      "source": "Britt et al. 2009 · §5.1 and figs. 5, 11",
+      "url": "https://doi.org/10.1016/j.palaeo.2009.06.004"
+    },
+    {
+      "title": "Second Dalton Wells right femur",
+      "detail": "BYU 7510 14281 is the right femur in figure 43B. BYU VP 15417 is a different number in the text. The image identifies a trochanteric feature. Its subadult cluster membership remains unresolved.",
+      "source": "Turner et al. 2012 · fig. 43B",
+      "url": "https://doi.org/10.1206/748.1"
+    },
+    {
+      "title": "New catalogue lead · 15465",
+      "detail": "D’Emic’s archived thin-section JPEG identifies a Utahraptor femur as BYU 7510_15465. It supports that accession and locality string. Native articular geometry, trench unit and individual association remain unresolved.",
+      "source": "D’Emic 2023 · specimen-labelled section",
+      "url": "https://doi.org/10.6084/m9.figshare.21136147.v1"
+    },
+    {
+      "title": "Pelvic collection leads",
+      "detail": "BYUVP 14302, 19973 and 20692 are listed together for partial ilia and pubis. A per-accession element, side and association crosswalk is needed before considering any of these for a fit.",
+      "source": "Rhodes et al. 2021 · table 1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7937347/#table-1"
+    },
+    {
+      "title": "Digital surface request",
+      "detail": "Pintore’s public deposit contains four analysis, supplementary and readme files. Original-side metric pelvic and proximal femoral surfaces remain acquisition targets. BYU’s field-to-catalogue key would identify which elements can be considered together.",
+      "source": "Dryad · version 279701 file inventory",
+      "url": "https://datadryad.org/api/v2/versions/279701/files"
+    }
+  ],
+  "specimen_measurements": [
+    {
+      "catalog": "BYUVP 7510-18078",
+      "specimen_side": "right",
+      "element": "femur",
+      "length_mm": 530.8,
+      "minimum_shaft_circumference_mm": 247.2,
+      "endpoint": "published bone length",
+      "source_record": 0
+    },
+    {
+      "catalog": "CEU 184v.260",
+      "alternate_catalog": "CEUM 1330",
+      "element": "tibia",
+      "length_mm": 505,
+      "distal_mediolateral_width_mm": 145,
+      "image_derived_midshaft_mediolateral_mm": 76.5,
+      "image_derived_midshaft_anteroposterior_mm": 47.7,
+      "alternate_secondary_length_mm": 503,
+      "source_record": 3
+    }
+  ],
+  "comparative_fit": {
+    "taxon": "Velociraptor",
+    "model_specimens": [
+      "IGM 100/985",
+      "IGM 100/986"
+    ],
+    "scaled_spacing_mm": 202.098351,
+    "scale_anchor": "BYUVP 7510-18078",
+    "spacing_increase_from_surface_selection_mm": [
+      4.15,
+      7.06
+    ],
+    "axis_change_from_surface_selection_deg": [
+      0.45,
+      0.53
+    ],
+    "reflected_side": "left",
+    "source_record": 2
+  },
+  "acquisition": {
+    "status": "Specimen crosswalk and original-scale surfaces required",
+    "destination": "BYU Museum of Paleontology",
+    "contact_status": "Draft only",
+    "cluster": "Dalton Wells, Units 3–4, TR–TR′ trench metres 6–8",
+    "cluster_catalog_keys": {
+      "ilium": null,
+      "sacrals": null,
+      "femur": null
+    },
+    "first_request": "Field/part numbers, sides, trench units, map keys and association notes for the reported ilium, sacrals and femur.",
+    "surface_request": "Original-scale bone surfaces of ilium, sacral midline or bilateral contacts, and proximal femoral head and neck, with native frames and documented repairs or reflection.",
+    "acceptance_fields": [
+      "catalogue and part",
+      "element and native side",
+      "association evidence",
+      "metric calibration and native units",
+      "preserved surfaces and scale reference",
+      "sacral landmarks or bilateral registration",
+      "all transformations, including reflections",
+      "deformation and restoration masks",
+      "capture credits, custody and use terms"
+    ],
+    "utahraptor_hip": {
+      "specimen_midline": null,
+      "left_center_m": null,
+      "right_center_m": null,
+      "bilateral_spacing_m": null,
+      "functional_axes": null,
+      "original_scale_articular_meshes": null,
+      "whole_animal_scale_m": null,
+      "cartilage_and_seating": null
+    },
+    "utahraptor_standing_validation": "on hold",
+    "utahraptor_locomotion_validation": "on hold",
+    "museum_url": "https://geology.byu.edu/museum-of-paleontology"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "files": {
+    "article.md": {
+      "bytes": 4479,
+      "sha256": "c7fa6fd6ef7b01886a853238720294d877da4f1a99f130e5552e7c352865997a"
+    },
+    "exhibit.json": {
+      "bytes": 3328,
+      "sha256": "f1b279bd014b349a3f683efa22b037b9a2f86bb9cf0a2bcd308e52456cd76ba2"
+    },
+    "files/workshop-receipt.json": {
+      "bytes": 6724,
+      "sha256": "2d71df84bd5ceeb19c5b557e6cd793d29f6cc9fc8037ce71199a08da0960601b"
+    }
+  },
+  "package_sha256": "09aa9ec4c06620d7418336a74a82cefc5b600d8f3851d13d2747b736f8f45058"
+}

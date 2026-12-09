@@ -1,0 +1,112 @@
+{
+  "native_pelvis_plane": {
+    "axis": "Z",
+    "offset_mm": 0.0,
+    "paired_vertices": 7431
+  },
+  "scaled_comparative_baseline_mm": 202.0984,
+  "fits": [
+    {
+      "medial_cap_z_max_native_mm": -8,
+      "vertex_count": 55,
+      "sphere_radius_native_mm": 11.3936,
+      "sphere_residual_rms_native_mm": 0.2555,
+      "femur_local_center_native_mm": [
+        0.7577,
+        0.0804,
+        1.2734
+      ],
+      "scaled_right_center_mm": [
+        2.1008,
+        -104.5797,
+        0.2228
+      ],
+      "scaled_left_center_mm": [
+        2.1008,
+        104.5797,
+        0.2228
+      ],
+      "scaled_separation_mm": 209.1594,
+      "separation_change_from_baseline_mm": 7.0611,
+      "right_head_to_model_knee_unit_vector": [
+        -0.004719,
+        0.007931,
+        -0.999957
+      ],
+      "left_head_to_model_knee_unit_vector": [
+        -0.004719,
+        -0.007931,
+        -0.999957
+      ],
+      "change_in_head_to_model_knee_axis_deg": 0.5288
+    },
+    {
+      "medial_cap_z_max_native_mm": -4,
+      "vertex_count": 95,
+      "sphere_radius_native_mm": 11.3403,
+      "sphere_residual_rms_native_mm": 0.4543,
+      "femur_local_center_native_mm": [
+        0.798,
+        -0.3682,
+        1.2543
+      ],
+      "scaled_right_center_mm": [
+        2.2123,
+        -104.5268,
+        -1.0209
+      ],
+      "scaled_left_center_mm": [
+        2.2123,
+        104.5268,
+        -1.0209
+      ],
+      "scaled_separation_mm": 209.0536,
+      "separation_change_from_baseline_mm": 6.9552,
+      "right_head_to_model_knee_unit_vector": [
+        -0.004984,
+        0.007834,
+        -0.999957
+      ],
+      "left_head_to_model_knee_unit_vector": [
+        -0.004984,
+        -0.007834,
+        -0.999957
+      ],
+      "change_in_head_to_model_knee_axis_deg": 0.532
+    },
+    {
+      "medial_cap_z_max_native_mm": 0,
+      "vertex_count": 110,
+      "sphere_radius_native_mm": 10.908,
+      "sphere_residual_rms_native_mm": 0.5544,
+      "femur_local_center_native_mm": [
+        0.9945,
+        -0.3036,
+        0.7489
+      ],
+      "scaled_right_center_mm": [
+        2.7573,
+        -103.1254,
+        -0.8417
+      ],
+      "scaled_left_center_mm": [
+        2.7573,
+        103.1254,
+        -0.8417
+      ],
+      "scaled_separation_mm": 206.2508,
+      "separation_change_from_baseline_mm": 4.1525,
+      "right_head_to_model_knee_unit_vector": [
+        -0.006209,
+        0.004675,
+        -0.99997
+      ],
+      "left_head_to_model_knee_unit_vector": [
+        -0.006209,
+        -0.004675,
+        -0.99997
+      ],
+      "change_in_head_to_model_knee_axis_deg": 0.4453
+    }
+  ]
+}

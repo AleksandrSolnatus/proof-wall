@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#19372e"><title>DYNO · First Animal Workshop</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head><body>
+<header class="mast"><div class="brand">DYNO</div><span class="mast-name">First Animal Workshop</span><button id="openEvidence">Evidence desk <span aria-hidden="true">↗</span></button></header>
+<main>
+  <div class="intro"><div><div id="discipline">Whole-animal reconstruction</div><h1 id="title">Utahraptor ostrommaysorum</h1></div>
+    <div class="study-picker"><label for="mode">Workbench</label><select id="mode">
+      <optgroup label="Anatomy"><option value="animal">Whole-animal anatomy</option><option value="assembly">Original landmark scaffold</option><option value="toe">Comparative digit II surfaces</option><option value="scale">Specimen measurement bench</option><option value="registered">Inspect a local registered surface</option></optgroup>
+      <optgroup label="Generic mechanics"><option value="adaptive">Adaptive whole-body experiment</option><option value="tail">Series-elastic tail</option><option value="biped">Bilateral load frame</option><option value="contact">Four-pad contact</option></optgroup>
+    </select></div></div>
+  <div class="desk">
+    <article>
+      <div class="viewport-head"><span id="viewName">Anatomical view</span>
+        <div class="views" aria-label="Camera presets"><button data-view="orbit">Oblique</button><button data-view="side">Side</button><button data-view="top">Top</button><button data-view="front">Front</button></div>
+      </div>
+      <div id="stage" tabindex="0" role="region" aria-label="Three-dimensional research view. Drag to orbit, shift-drag to pan and scroll to zoom. Keyboard users can select a camera or a region in the inspector.">
+        <div id="stageError" role="alert" hidden></div>
+        <div class="stage-meta" id="frameLabel"></div>
+        <div class="ruler" title="Scale at the camera target plane" aria-hidden="true"><i></i><span id="rulerText"></span></div>
+      </div>
+      <div id="traceBox" hidden><div id="traceLabel"></div><canvas id="trace" width="1000" height="84" aria-label="Measured force versus time"></canvas></div>
+      <div class="playback" id="playback" hidden><button id="play">Play</button><input id="time" type="range" min="0" value="0" step="1" aria-label="Recorded frame"><output id="clock"></output></div>
+      <div class="caption"><span id="status" role="status">Loading study…</span><span>Drag to orbit · Shift-drag to pan · Scroll to zoom</span></div>
+    </article>
+    <aside><div class="control-block"><div class="section-title">Study controls</div>
+      <div id="choices"><label for="variant" id="variantLabel">Hip placement</label><select id="variant"></select></div>
+      <div id="surfaceInput" hidden><label for="surfaceFile">Registered surface JSON</label><input type="file" id="surfaceFile" accept=".json,application/json"><small>Opened in this tab from your Mac.</small></div>
+      <div id="layers" hidden><div id="bodyLayers" class="switches">
+        <label><input type="checkbox" id="bones" checked> Skeleton</label><label><input type="checkbox" id="joints"> Joint markers</label>
+        <label><input type="checkbox" id="muscles"> Muscle volumes</label><label><input type="checkbox" id="exterior"> Exterior study</label></div>
+        <div class="switches sides"><label><input type="checkbox" id="axial" checked> Axial</label><label><input type="checkbox" id="L" checked> Left side</label><label><input type="checkbox" id="R" checked> Right side</label></div>
+      </div>
+      <div id="mechanicalLayers" class="switches" hidden><label><input type="checkbox" id="forceVectors" checked> Contact forces</label><label><input type="checkbox" id="jointAxes"> Hinge axes</label><label><input type="checkbox" id="tendons" checked> Cable paths</label></div>
+      <div id="landmarks" hidden><label for="landmark">Inspect landmark</label><select id="landmark"></select></div>
+      <div id="regions" hidden><label for="region">Inspect region</label><select id="region"></select></div>
+      <div id="events" hidden><label for="fixtureBody">Inspect fixture segment</label><select id="fixtureBody"></select><label for="event">Jump to an observed event</label><select id="event"></select></div>
+    </div>
+    <div class="inspection"><div id="measureTitle" class="section-title">Region record</div><h2 id="inspectName"></h2><dl id="measures"></dl><p id="note"></p><a id="recordSource" hidden target="_blank" rel="noopener"></a>
+      <button id="counterpart" hidden>Inspect corresponding fixture segment →</button>
+    </div></aside>
+  </div>
+  <p id="description"></p>
+</main>
+<dialog id="evidenceDesk"><div class="dialoghead"><h2>Evidence desk</h2><button id="closeEvidence" aria-label="Close evidence desk">Close</button></div><p>Specimen records, comparative measurements and acquisition status.</p><div id="evidenceList"></div></dialog>
+<noscript>Enable JavaScript for the 3D workshop. The anatomical record is available in <a href="../Anatomy.md">Anatomy.md</a>.</noscript>
+<script type="module" src="boot.js"></script>
+</body></html>

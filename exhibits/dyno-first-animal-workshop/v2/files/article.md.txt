@@ -1,0 +1,25 @@
+# How we built it
+
+Two contact events could share a frame in the First Animal Workshop. In an early build, select the second event and the inspector would jump to the first. The picture looked right. The measurement answered a different question. We caught that in review and gave each event its own identity. The fix captures what we wanted from the whole workshop. You should be able to turn a beautiful object around and still know exactly what you’re looking at.
+
+Amar wanted to understand how an animal could gather itself and drive forward close to the ground. That question shaped the workshop. ChatGPT built the 3D observer and its evidence tools, and ran the checks described here. A separate review reproduced key geometry and mechanics results.
+
+## A skeleton made of parts you can question
+
+We started with an aligned three-view scaffold and built the larger shapes by joining successive cross-sections along curved paths. A tapering tail, a rib cage and an articulated leg could now be inspected as separate structures. Each mesh carries its anatomical region, side and layer, so a click on the model brings up the record for that part. The viewer can peel away the exterior, hide one side or leave only the joint markers. In the full-layer scene we checked 369 meshes and 42,992 triangles for finite coordinates and normals. Switching on the exterior or muscle volumes left the skeletal geometry unchanged.
+
+Keeping the parts separate also made it possible to keep different kinds of evidence separate. The workshop shows three candidate hip placements because the pelvic midline and functional joint centers remain unresolved. The ruler for BYUVP 7510-18078 shows a measured right femur length of 530.8 mm. Choosing one of the other femora changes the ruler while the body geometry stays the same. The drawings still need corresponding articular surfaces and a documented pelvic frame before we can seat the joint for this species. [Pintore et al., Table 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC7616063/#T1)
+
+We could do a different kind of work with two scanned phalanges from the right foot of *Deinonychus* MOR 747. We registered those surfaces in a metric joint frame and kept the native side attached to the specimen record. An independent readback checked all 4,000 vertices of one bone against the source, within 5.1 × 10⁻¹⁰ m per coordinate, and matched all 7,996 triangle orders. One sampled pose makes the two surfaces intersect. The workshop preserves the rejected pose so the visitor can see exactly what the geometry ruled out. [Bishop, 2019 supplementary model files](https://doi.org/10.7717/peerj.7577/supp-2)
+
+## Making the picture answer to the physics
+
+For motion we used a separate 20-body engineering fixture with hinges, cables and six contact pads. We started the passive and pulsed trials in the same state and added a 60 ms command to the left cable in one run. The browser replays the resulting records. Each depicted pose is tied to an accepted state of the adaptive Runge–Kutta solver.
+
+That binding took work. The solver callback could report an accepted half-step after a later derivative evaluation. Reading the current engine buffers at that point could pair the earlier pose with later contact geometry. We reconstructed the body and contact positions in a separate MuJoCo state set to the accepted coordinates, velocities, clock and cable activation. Independent checks matched all 1,600 force-trace rows to the archived source and rebuilt the center of mass and foot forces for the 182 displayed poses. When a visitor changes trials, the viewer now follows elapsed time instead of reusing the same array index on another time grid.
+
+The difference is visible. At 182.252 ms, the left foot carried 18.64 N vertically and the right carried 50.35 N. That’s a 31.71 N difference. Looking at the same trial every 10 ms put the peak at only 7.23 N. The coarser record preserved the broad motion while losing most of the measured peak.
+
+## What the workshop leaves open
+
+We can show where an illustrative joint was placed, where two registered surfaces overlap, and how a pulse moved load through a particular body. The next anatomical step is a metric fit of corresponding Utahraptor pelvis and proximal-femur surfaces with a documented sacral midline. Until there is that evidence, the alternative hips remain visible. A visitor can examine the construction, the failed pose, and the measurement that changed our view.

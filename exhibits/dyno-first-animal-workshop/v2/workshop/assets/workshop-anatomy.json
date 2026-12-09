@@ -1,0 +1,204 @@
+{
+  "schema": "dyno.workshop.anatomy.v1",
+  "frame": [
+    "anterior",
+    "left",
+    "dorsal"
+  ],
+  "units": "illustrative scaffold units",
+  "scaffold_source_sha256": "71885afdc835af21bc9d27d2668d21d13bb3450ec43edd50c9eb3e8112fa74f2",
+  "species": "Utahraptor ostrommaysorum",
+  "specimen_hip_centers": null,
+  "display_geometry": "Illustrative construction on the filed three-view scaffold. Vertebral and rib subdivisions are display intervals. Bilateral additions are reflected around the authored midline.",
+  "volumes": "Muscle envelopes indicate hypothetical tissue occupation. Exterior envelopes are artistic volume studies. Both have zero coupling to the solver.",
+  "metric_reference": {
+    "specimen": "BYUVP 7510-18078",
+    "side": "right",
+    "element": "femur",
+    "length_mm": 530.8,
+    "source": "https://www.cambridge.org/core/journals/paleobiology/article/evolution-of-femoral-morphology-in-giant-nonavian-theropod-dinosaurs/2C41BA499BC30AE01060ACF71D2F6263",
+    "applied_to_scaffold": false
+  },
+  "regions": [
+    {
+      "id": "skull",
+      "label": "Cranium",
+      "anchor": "skull roof",
+      "evidence": "Gaston Quarry preserves a left premaxilla (CEUM 1370) and a right premaxilla (CEUM 1430).",
+      "geometry": "Paired plates and openings follow the authored occiput, roof, cheek and snout landmarks.",
+      "uncertainty": "Cranial width, openings and tooth positions are schematic. The complete skull has no metric registration here.",
+      "source": "Turner et al. 2012 · figures 42–43",
+      "sourceUrl": "https://doi.org/10.1206/748.1"
+    },
+    {
+      "id": "jaw",
+      "label": "Lower jaws",
+      "anchor": "lower jaw",
+      "evidence": "Stikes Quarry dentaries include UMNH VP 20501 and juvenile specimens 20497 and 20487.",
+      "geometry": "Paired mandibular rami meet at an illustrative symphysis.",
+      "uncertainty": "Hinge position, gape, tooth spacing and the match to the Gaston premaxillae remain open.",
+      "source": "Kirkland et al. 2016 · figure 9",
+      "sourceUrl": "https://doi.org/10.2110/palo.2016.041"
+    },
+    {
+      "id": "neck",
+      "label": "Cervical series",
+      "anchor": "mid neck",
+      "evidence": "Britt and colleagues report cervical vertebrae among the Dalton Wells subadult cluster.",
+      "geometry": "Separated centra follow the authored neck curve. The joints mark display intervals.",
+      "uncertainty": "Vertebral count, spacing, cartilage, muscle volume and angular limits require a registered series.",
+      "source": "Britt et al. 2009 · subadult cluster",
+      "sourceUrl": "https://doi.org/10.1016/j.palaeo.2009.06.004"
+    },
+    {
+      "id": "trunk",
+      "label": "Dorsal column",
+      "anchor": "trunk middle",
+      "evidence": "Utahraptor dorsals have distinctive stalked rib articulations in the revised diagnosis.",
+      "geometry": "Illustrative centra, spines and transverse processes span the trunk.",
+      "uncertainty": "Spacing, process shape and orientation remain unmeasured in this assembly.",
+      "source": "Turner et al. 2012 · revised diagnosis",
+      "sourceUrl": "https://doi.org/10.1206/748.1"
+    },
+    {
+      "id": "ribs",
+      "label": "Rib cage",
+      "anchor": "L rib anterior",
+      "evidence": "Dorsal articulations provide an anatomical lead. The available ledger has no metric Utahraptor rib cage.",
+      "geometry": "Paired arcs follow the lateral and ventral scaffold bounds.",
+      "uncertainty": "Rib count, respiratory volume and chest width are illustrative. The exterior encloses an assumed volume.",
+      "source": "Whole Animal 001 · cervical series, trunk and sacrum",
+      "sourceUrl": "../Anatomy.md"
+    },
+    {
+      "id": "shoulder",
+      "label": "Shoulder girdle",
+      "anchor": "L shoulder",
+      "evidence": "The published catalogue includes a coracoid under field number 3269.",
+      "geometry": "Paired scapular blades and coracoid outlines connect the arm to the thorax.",
+      "uncertainty": "Glenoid orientation, side assignment of the cited element and shoulder registration are unresolved.",
+      "source": "Turner et al. 2012 · supplementary catalogue",
+      "sourceUrl": "https://renaissance.stonybrookmedicine.edu/sites/default/files/SUPPL%20APPENDICES.pdf#page=7"
+    },
+    {
+      "id": "arm",
+      "label": "Upper arm and forearm",
+      "anchor": "L elbow",
+      "evidence": "Comparative dromaeosaurid articulations guide the humerus, radius and ulna layout.",
+      "geometry": "The shoulder, elbow and wrist belong to the original illustrative scaffold.",
+      "uncertainty": "Segment lengths, humeral head seating and forearm rotation have no specimen calibration here.",
+      "source": "Whole Animal 001 · pectoral girdle, forelimbs and hands",
+      "sourceUrl": "../Anatomy.md"
+    },
+    {
+      "id": "hand",
+      "label": "Hands and manual claws",
+      "anchor": "L hand",
+      "evidence": "Deinonychus and Bambiraptor supply the comparative manual arrangement. The referral of CEUM 3657 remains disputed.",
+      "geometry": "Three rays per manus extend from the scaffold wrist and hand, with opposing palms and curved ungual proxies.",
+      "uncertainty": "Digit lengths, joint angles, claw sheaths and hand placement are hypothetical.",
+      "source": "Whole Animal 001 · pectoral girdle, forelimbs and hands",
+      "sourceUrl": "../Anatomy.md"
+    },
+    {
+      "id": "sacrum",
+      "label": "Sacral series",
+      "anchor": "sacrum",
+      "evidence": "Britt and colleagues describe sacrals with an ilium and a femur in the Dalton Wells cluster. The element-to-accession crosswalk remains open.",
+      "geometry": "A midline sacral proxy supports the two illustrated pelvic halves.",
+      "uncertainty": "The display midline is authored. A defensible anatomical midline needs original-scale sacral landmarks and registration.",
+      "source": "Britt et al. 2009 · section 5.1",
+      "sourceUrl": "https://doi.org/10.1016/j.palaeo.2009.06.004"
+    },
+    {
+      "id": "pelvis",
+      "label": "Pelvis and hip landmarks",
+      "anchor": "L hip",
+      "evidence": "BYU 7510-10073 preserves a right ilial acetabular margin. The published left-lateral illustration was reflected.",
+      "geometry": "Paired ilial blades and open acetabular margins follow three authored hip alternatives. The left half mirrors the scaffold.",
+      "uncertainty": "Actual bilateral centers, cartilage and orientation are unresolved. The 202.1 mm spacing belongs to a scaled Velociraptor comparison.",
+      "source": "Tsai et al. 2018 · figure 3I",
+      "sourceUrl": "https://doi.org/10.1080/02724634.2017.1427593"
+    },
+    {
+      "id": "thigh",
+      "label": "Femur and thigh",
+      "anchor": "R knee",
+      "evidence": "BYUVP 7510-18078 is a 530.8 mm right femur. BYU 7510 14281 is a separately figured right femur from Dalton Wells.",
+      "geometry": "Each femoral proxy links a candidate hip landmark to its knee. The muscle layer sketches possible volume from pelvis and tail to thigh.",
+      "uncertainty": "The studied ilium and femora have no demonstrated individual association. Joint-center distance, head seating and muscle paths remain open.",
+      "source": "Pintore et al. 2024 · table 1",
+      "sourceUrl": "https://www.cambridge.org/core/journals/paleobiology/article/evolution-of-femoral-morphology-in-giant-nonavian-theropod-dinosaurs/2C41BA499BC30AE01060ACF71D2F6263"
+    },
+    {
+      "id": "shank",
+      "label": "Tibia, fibula and ankle",
+      "anchor": "L ankle",
+      "evidence": "CEU 184v.260 is reported at 505 mm long and 145 mm across its distal end. Midshaft breadths of 76.5 × 47.7 mm were taken from published images. An earlier length transcription gives 503 mm.",
+      "geometry": "A broad tibial shaft and slender fibular proxy follow the lower-limb segment.",
+      "uncertainty": "The tibia and measured femur come from separate records. Joint-center lengths, ankle frame and soft tissues remain unresolved.",
+      "source": "Malafaia et al. 2023 · table 2",
+      "sourceUrl": "https://doi.org/10.3390/d15020141"
+    },
+    {
+      "id": "metatarsus",
+      "label": "Metatarsal rays",
+      "anchor": "L metatarsus",
+      "evidence": "The juvenile BYUVP 20692 report includes metatarsals. A published species comparison gives a 5.72 limb-segment ratio without associated specimen IDs.",
+      "geometry": "Three slender metatarsal shafts connect ankle and toes.",
+      "uncertainty": "Length and ray divergence are authored. The earlier 179.2 mm estimate depends on mixed specimen and comparative inputs.",
+      "source": "DePalma et al. 2015 · table 1",
+      "sourceUrl": "https://doi.org/10.17161/paleo.1808.18764"
+    },
+    {
+      "id": "hallux",
+      "label": "Pedal digit I",
+      "anchor": "L metatarsus",
+      "evidence": "The hallux position is a comparative dromaeosaurid hypothesis in the existing body ledger.",
+      "geometry": "A short medial ray is added proximally to the metatarsus.",
+      "uncertainty": "Its insertion, orientation, size and potential ground contact have no metric specimen binding.",
+      "source": "Whole Animal 001 · ankle, metatarsus and individual pedal digits",
+      "sourceUrl": "../Anatomy.md"
+    },
+    {
+      "id": "digit2",
+      "label": "Pedal digit II and ungual",
+      "anchor": "R II tip",
+      "evidence": "CEU 184v.86 is a Utahraptor right pedal ungual. The separate surface study uses CT-derived Deinonychus MOR 747 phalanges II-1 and II-2.",
+      "geometry": "The paired raised digits and recurved unguals are schematic. The comparative surfaces have their own metric study.",
+      "uncertainty": "Rest angle, sheath and contact roles remain unresolved. Neither the Utahraptor claw nor the MOR 747 surfaces have been seated in this foot.",
+      "source": "Parsons & Parsons 2015 · figure 2I",
+      "sourceUrl": "https://doi.org/10.1371/journal.pone.0121476"
+    },
+    {
+      "id": "digit3",
+      "label": "Pedal digit III",
+      "anchor": "L III tip",
+      "evidence": "Comparative dromaeosaurid feet and trackways motivate a distinct digit III contact region.",
+      "geometry": "An articulated ray and tapered ungual follow the digit III scaffold.",
+      "uncertainty": "Pad thickness, joint axes and load sharing are unknown. The displayed pose does not establish loading.",
+      "source": "Whole Animal 001 · ankle, metatarsus and individual pedal digits",
+      "sourceUrl": "../Anatomy.md"
+    },
+    {
+      "id": "digit4",
+      "label": "Pedal digit IV",
+      "anchor": "L IV tip",
+      "evidence": "Comparative feet motivate an independently inspectable lateral ray.",
+      "geometry": "A laterally splayed digital chain ends at the original digit IV landmark.",
+      "uncertainty": "Lengths, joint surfaces, pads and plantar load distribution remain unconstrained.",
+      "source": "Whole Animal 001 · ankle, metatarsus and individual pedal digits",
+      "sourceUrl": "../Anatomy.md"
+    },
+    {
+      "id": "tail",
+      "label": "Caudal series",
+      "anchor": "middle tail",
+      "evidence": "Utahraptor caudals support a hemicaudotheca with comparatively short elongated prezygapophyses.",
+      "geometry": "Tapered vertebral proxies follow the original root, middle, distal and tip landmarks.",
+      "uncertainty": "Rendered intervals illustrate regional articulation. Count, passive stiffness, mass and muscle force remain open.",
+      "source": "Senter et al. 2012 · caudal comparisons",
+      "sourceUrl": "https://doi.org/10.1371/journal.pone.0036790"
+    }
+  ]
+}

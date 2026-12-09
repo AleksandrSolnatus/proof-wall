@@ -833,6 +833,20 @@
       "title": "The Fold with Memory",
       "url": "exhibits/fold-with-memory/v1/index.html",
       "version": 1
+    },
+    {
+      "claim_scope": "A reviewed workshop and bounded engineering demonstration, with unresolved Utahraptor hip seating and locomotion.",
+      "gardens": [],
+      "id": "dyno-first-animal-workshop",
+      "metadata": "exhibits/dyno-first-animal-workshop/v2/exhibit.json",
+      "package_sha256": "09aa9ec4c06620d7418336a74a82cefc5b600d8f3851d13d2747b736f8f45058",
+      "question": "How do you make a whole-animal reconstruction visitors can question, down to the evidence for each part?",
+      "relations": [],
+      "sample": false,
+      "status": "experimental",
+      "title": "The Animal We Can Draw",
+      "url": "exhibits/dyno-first-animal-workshop/v2/index.html",
+      "version": 2
     }
   ],
   "gardens": "gardens.json",
