@@ -5,27 +5,27 @@
   "date": "2026-12-04",
   "files": [
     {
-      "attribution": "Sharksamwich (concept and split-line construction), with ChatGPT (derivation, exposition and checks).",
-      "bytes": 7037,
+      "attribution": "Aleksandr (concept and split-line construction), with ChatGPT (derivation, exposition and checks).",
+      "bytes": 7034,
       "license": "All rights reserved for the exhibit materials. No new open-source license.",
       "media_type": "text/markdown",
       "path": "article.md",
       "rights": "Public reading and downloading on the Proof Wall are authorized for the included files. Cited sources retain their own rights.",
       "role": "article",
-      "sha256": "cc95b32837ca640b97e80b0709b64023ebd367523f98b61dfa73f8c036579148"
+      "sha256": "46a3a36052026895ca1a8dcd00a478a4d2f5882f86a87dea5b209d16042eb738"
     },
     {
-      "attribution": "Sharksamwich (concept and split-line construction), with ChatGPT (derivation, exposition and checks).",
-      "bytes": 907221,
+      "attribution": "Aleksandr (concept and split-line construction), with ChatGPT (derivation, exposition and checks).",
+      "bytes": 1445598,
       "license": "All rights reserved for the exhibit materials. No new open-source license.",
       "media_type": "application/pdf",
       "path": "files/cone.pdf",
       "rights": "Public reading and downloading on the Proof Wall are authorized for the included files. Cited sources retain their own rights.",
       "role": "original",
-      "sha256": "c03e075467e99e9cc70a9a8f67d75798182ea6200a277b2bf65d64762c5484e1"
+      "sha256": "776ee91687b1dd8571ed5030320cca3712a5d4c08233f02e2fff0e1c3f6718c1"
     },
     {
-      "attribution": "Sharksamwich (concept and split-line construction), with ChatGPT (derivation, exposition and checks).",
+      "attribution": "Aleksandr (concept and split-line construction), with ChatGPT (derivation, exposition and checks).",
       "bytes": 865,
       "license": "All rights reserved for the exhibit materials. No new open-source license.",
       "media_type": "text/plain",
@@ -35,7 +35,7 @@
       "sha256": "847fe741d6daf55be0674b78f314082b38ba21454886ab59314f742d92add58f"
     },
     {
-      "attribution": "Sharksamwich (concept and split-line construction), with ChatGPT (derivation, exposition and checks).",
+      "attribution": "Aleksandr (concept and split-line construction), with ChatGPT (derivation, exposition and checks).",
       "bytes": 3153,
       "license": "All rights reserved for the exhibit materials. No new open-source license.",
       "media_type": "text/x-python",
@@ -45,7 +45,7 @@
       "sha256": "34a152908d472d86ff487f9fc012520e2d0119f01d1434f011fef322b0f66a21"
     },
     {
-      "attribution": "Sharksamwich (concept and split-line construction), with ChatGPT (derivation, exposition and checks).",
+      "attribution": "Aleksandr (concept and split-line construction), with ChatGPT (derivation, exposition and checks).",
       "bytes": 809,
       "license": "All rights reserved for the exhibit materials. No new open-source license.",
       "media_type": "application/json",
@@ -70,14 +70,14 @@
   ],
   "provenance": {
     "authors": [
-      "Sharksamwich",
+      "Aleksandr",
       "ChatGPT (AI assistance)"
     ],
     "change_note": "First candidate with a proof from the middle segment, exact ratio after twelve halvings, replay and Lean finite check.",
     "origin": "A December 3, 2026 interpretation of the movie blackboard. Traditional problem and solution documented by Oliver Knill, Harvard Math 21b (2003)."
   },
   "publication": {
-    "attribution": "Sharksamwich (concept and split-line construction), with ChatGPT (derivation, exposition and checks).",
+    "attribution": "Aleksandr (concept and split-line construction), with ChatGPT (derivation, exposition and checks).",
     "intent": "request-review",
     "license": "All rights reserved for the exhibit materials. No new open-source license.",
     "rights": "Public reading and downloading on the Proof Wall are authorized for the included files. Cited sources retain their own rights."

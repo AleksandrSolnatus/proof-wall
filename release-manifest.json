@@ -1122,20 +1122,20 @@
       "sha256": "83c30f51f528d984077647b3b2a6998bf72238a597501f97fa4beb07fe413c18"
     },
     "exhibits/fold-with-memory/v1/exhibit.json": {
-      "bytes": 6558,
-      "sha256": "c3f3e849cb6822ea3697c08031164ab4ffe09d3f63033b2df09221302b752668"
+      "bytes": 6539,
+      "sha256": "c20aefecde5a033819c557b4af4b587e34a2ca680710ff088fd507b8ba4471dc"
     },
     "exhibits/fold-with-memory/v1/files/article.md.txt": {
-      "bytes": 7037,
-      "sha256": "cc95b32837ca640b97e80b0709b64023ebd367523f98b61dfa73f8c036579148"
+      "bytes": 7034,
+      "sha256": "46a3a36052026895ca1a8dcd00a478a4d2f5882f86a87dea5b209d16042eb738"
     },
     "exhibits/fold-with-memory/v1/files/files/FoldCounts.lean.txt.txt": {
       "bytes": 865,
       "sha256": "847fe741d6daf55be0674b78f314082b38ba21454886ab59314f742d92add58f"
     },
     "exhibits/fold-with-memory/v1/files/files/cone.pdf.bin": {
-      "bytes": 907221,
-      "sha256": "c03e075467e99e9cc70a9a8f67d75798182ea6200a277b2bf65d64762c5484e1"
+      "bytes": 1445598,
+      "sha256": "776ee91687b1dd8571ed5030320cca3712a5d4c08233f02e2fff0e1c3f6718c1"
     },
     "exhibits/fold-with-memory/v1/files/files/counts.json.txt": {
       "bytes": 809,
@@ -1146,16 +1146,32 @@
       "sha256": "34a152908d472d86ff487f9fc012520e2d0119f01d1434f011fef322b0f66a21"
     },
     "exhibits/fold-with-memory/v1/index.html": {
-      "bytes": 15333,
-      "sha256": "be44fa0ea250d41168bf92019c44a69d1de018442a681077f49776fc811fc3fe"
+      "bytes": 16044,
+      "sha256": "bd15c61cfba6db6816565dd5aa7186f3ca3a3e3b192ba4eb4619fee757fc1813"
+    },
+    "exhibits/fold-with-memory/v1/media/blackboard.jpg": {
+      "bytes": 106840,
+      "sha256": "ee1040b3de142b9a1cdf0597d8f5bb63e60e2ff28148a36721a7e98a27f1ec61"
+    },
+    "exhibits/fold-with-memory/v1/media/fold.mp4": {
+      "bytes": 1740089,
+      "sha256": "9f0b36d69276e33ff5aebefd7bd01a6bc59beebc2bed6bb23b1fddcff526b22f"
+    },
+    "exhibits/fold-with-memory/v1/media/layout.css": {
+      "bytes": 297,
+      "sha256": "6e7e01854138dd348ae1577c8211b7f444184d5ec9d53f6815c6405f669cd376"
+    },
+    "exhibits/fold-with-memory/v1/media/poster.jpg": {
+      "bytes": 43134,
+      "sha256": "7be3e7aed4c3653c7cbe161cf50854ca911f5bca247f5bc917eb7b486ccb0cfb"
     },
     "exhibits/fold-with-memory/v1/snapshot.json": {
-      "bytes": 927,
-      "sha256": "29a867b2a793877e25c2032dc4dd5de8f156a4a56c7daa026592caea679ed3dd"
+      "bytes": 928,
+      "sha256": "3a1805870c0a23471b1994e8a7869d3458cf9885d060eb8069ff8463da3ab39d"
     },
     "exhibits/fold-with-memory/v1/submitted-manifest.json": {
-      "bytes": 5432,
-      "sha256": "ea8b74052de4773e2e23943de05727462018d571875d46cb373f872e8c754242"
+      "bytes": 5412,
+      "sha256": "984c045363003c081673f56cf234a11685507062444db793fa40e093dede0dd6"
     },
     "exhibits/four-states-carry-the-circle/v2/exhibit.json": {
       "bytes": 9851,
@@ -2963,7 +2979,7 @@
     },
     "index.json": {
       "bytes": 45560,
-      "sha256": "a09ee3be88228107f4ff338b271ac45d00366c1371b995bb4a7e2722634fcc0e"
+      "sha256": "64a7d9fe704725f0cd5f65cd7bc2abb6950453edcea8b813b706531bdcd7272f"
     },
     "llms.txt": {
       "bytes": 489,

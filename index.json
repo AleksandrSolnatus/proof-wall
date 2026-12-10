@@ -825,7 +825,7 @@
       "gardens": [],
       "id": "fold-with-memory",
       "metadata": "exhibits/fold-with-memory/v1/exhibit.json",
-      "package_sha256": "74bc215e9e5459b6cb4a9a285d45803705da71339ed277e8766358b4a0326e52",
+      "package_sha256": "f7835b52dc00bbc2d1972647fc307e1ce72a1c632e980390ee5e77eabff30213",
       "question": "If all four vertices of the Good Will Hunting graph are identified, how many three-step journeys use zero, one or two newly permitted joins?",
       "relations": [],
       "sample": false,

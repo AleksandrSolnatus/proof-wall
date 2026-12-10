@@ -67,6 +67,6 @@ Let Bₓ have 1 on its diagonal and x everywhere else. The (i,j) entry of A(Bₓ
 
 ## Evidence and credit
 
-Sharksamwich proposed the split seam, the twines, the identification with remembered origins, and the still drawing. The derivation, illustration and checks were developed with ChatGPT. The result is a recreational extension of the movie problem using vertex identification, edge subdivision and weighted walk counting. Mathematical priority is open.
+Aleksandr proposed the split seam, the twines, the identification with remembered origins, and the still drawing. The derivation, illustration and checks were developed with ChatGPT. The result is a recreational extension of the movie problem using vertex identification, edge subdivision and weighted walk counting. Mathematical priority is open.
 
 The accompanying Python replay enumerates every triple at m = 1, 2, 3, 4 and 8, checks the partial fold and the original three-step matrix, and evaluates the twelve-halving comparison using the degrees of the subdivided graph. The accompanying Lean 4.0.0 file checks the original (72, 416, 512) histogram from the list of five roads. The argument above proves the formula for arbitrary m. The polynomial groups journeys by their number of mismatches. Reconstructing individual journeys also requires the labeled, ordered segment data.
