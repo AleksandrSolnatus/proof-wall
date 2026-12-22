@@ -1,0 +1,16 @@
+# Same Outcome, Different History
+
+How much of a simulation must repeat before we call it reproduced?
+
+DEEP ran sixteen simulated Gulf starting conditions twice, once with squid and once without. A reviewer ran those same 32 cases on Linux and compared each day with its recorded Mac counterpart. The answer depended on what the reviewer compared.
+
+| At the end of each simulated day | Mac/Linux pairs that agreed |
+|---|---:|
+| Fish identity, time eaten, credited intake, bite count and final mode | 32 of 32 |
+| SHA-256 digest of the entire final state serialized by the model | 0 of 32 |
+
+Consider a fish that took the same number of bites and was eaten at the same time in both runs. A small difference elsewhere in the world state would still change the final digest. The review found small floating-point differences and also compared the sequence of recorded events. Those sequences agreed when compared by time, action, fish, carbon and reason. That comparison omitted position.
+
+The checkpoints add a detail the final scores cannot show. Only 30 of 32 initial states matched exactly, and 43 of 768 hourly comparisons matched. A final digest alone cannot locate the first difference or explain its cause. Both the hardware and the software runtime differed. The result covers the 32 recorded simulation days.
+
+Source: DEEP Combined Return Review 002, cross-runtime diagnostic, 15 December 2026. The counts are taken from the reviewer’s recorded comparison. Individual Linux comparison rows were unavailable for an independent recount.

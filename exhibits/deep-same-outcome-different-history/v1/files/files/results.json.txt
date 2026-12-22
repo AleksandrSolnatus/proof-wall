@@ -1,0 +1,31 @@
+{
+  "comparison": "16 seeds in each of two squid conditions",
+  "fish_outcome_matches": [
+    32,
+    32
+  ],
+  "hash_input": "SHA-256 of JSON.stringify(state) at the checkpoint",
+  "hourly_state_hash_matches": [
+    43,
+    768
+  ],
+  "initial_state_matches": [
+    30,
+    32
+  ],
+  "outcome_fields": [
+    "identity",
+    "time eaten",
+    "credited intake",
+    "bite count",
+    "terminal mode"
+  ],
+  "recorded_runtime": "Node v26.5.0, Darwin arm64",
+  "review_runtime": "Node v24.24.0, Linux x64",
+  "source": "DEEP Combined Return Review 002, 15 December 2026",
+  "terminal_state_hash_matches": [
+    0,
+    32
+  ],
+  "verification_scope": "Reported totals checked against the dated review. Hash input checked against the Gulf runner. No independent row recount."
+}

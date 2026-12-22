@@ -1,5 +1,5 @@
 {
-  "exhibits": 55,
+  "exhibits": 56,
   "files": {
     ".nojekyll": {
       "bytes": 0,
@@ -336,6 +336,30 @@
     "exhibits/changing-pair-001-recovered-pigeon/v1/submitted-manifest.json": {
       "bytes": 2691,
       "sha256": "cc5a4bb4990a9843aabd9288a1eb91ed5b1050083c7b270f67de95a14bd3bf27"
+    },
+    "exhibits/deep-same-outcome-different-history/v1/exhibit.json": {
+      "bytes": 2863,
+      "sha256": "21ebc1a2f0bd38a4b532832ac684e020f035f078757cb0faf7d175b425d00874"
+    },
+    "exhibits/deep-same-outcome-different-history/v1/files/article.md.txt": {
+      "bytes": 1545,
+      "sha256": "c00614086138a9740c7cf88444aba066ca514fa917a9168996c9c75acc0c6eed"
+    },
+    "exhibits/deep-same-outcome-different-history/v1/files/files/results.json.txt": {
+      "bytes": 774,
+      "sha256": "abd0ab65c526e6f3747cd409269bd99e833e98bf6c80889b131dcf2e1364a6ac"
+    },
+    "exhibits/deep-same-outcome-different-history/v1/index.html": {
+      "bytes": 6379,
+      "sha256": "4acac72dbfbb3035eba0e2b61333af6636ef8749247a905d9c17cd84c568e70c"
+    },
+    "exhibits/deep-same-outcome-different-history/v1/snapshot.json": {
+      "bytes": 510,
+      "sha256": "0e3eefa59b4ffc8a2b288822f5cd0ceac46f8525a0d121f45ecfee02b810b806"
+    },
+    "exhibits/deep-same-outcome-different-history/v1/submitted-manifest.json": {
+      "bytes": 2357,
+      "sha256": "4bd684fde1ffc9f269d2d42f79829c2688c2df4d4bda70c014e7db782762ecea"
     },
     "exhibits/desert-tray-finite-rest/v1/exhibit.json": {
       "bytes": 6314,
@@ -2974,12 +2998,12 @@
       "sha256": "d1cf42ce64b01824f3c20d2eb7df88c95f8ffcbcc840f64a6c772c74989d4a8a"
     },
     "index.html": {
-      "bytes": 32216,
-      "sha256": "949362a863d3e68aefb920ed59dfa992f27fc7fb3ccaf37a4145b9eeb30cd5a4"
+      "bytes": 32707,
+      "sha256": "2c19cd09c2537afad2b2f7f713d2d1a935bceeb9b35992de9c45eb7e12007428"
     },
     "index.json": {
-      "bytes": 45560,
-      "sha256": "64a7d9fe704725f0cd5f65cd7bc2abb6950453edcea8b813b706531bdcd7272f"
+      "bytes": 46234,
+      "sha256": "9c61e4462000e1a4199623a26fb9ebb1bc923fbc8d16b4b97e8fb82864553bae"
     },
     "llms.txt": {
       "bytes": 489,

@@ -1,0 +1,74 @@
+{
+  "article": "article.md",
+  "artifact_type": "experiment",
+  "claim_scope": "A cross-runtime diagnostic of 32 simulated Gulf days.",
+  "date": "2026-12-21",
+  "downloads": [
+    {
+      "bytes": 1545,
+      "original_path": "article.md",
+      "sha256": "c00614086138a9740c7cf88444aba066ca514fa917a9168996c9c75acc0c6eed",
+      "url": "files/article.md.txt"
+    },
+    {
+      "bytes": 774,
+      "original_path": "files/results.json",
+      "sha256": "abd0ab65c526e6f3747cd409269bd99e833e98bf6c80889b131dcf2e1364a6ac",
+      "url": "files/files/results.json.txt"
+    }
+  ],
+  "files": [
+    {
+      "attribution": "The Bridges Group, with ChatGPT.",
+      "bytes": 1545,
+      "license": "All rights reserved; no new open-source license granted.",
+      "media_type": "text/markdown",
+      "path": "article.md",
+      "rights": "Owner-authorized public reading and downloading of these selected materials.",
+      "role": "article",
+      "sha256": "c00614086138a9740c7cf88444aba066ca514fa917a9168996c9c75acc0c6eed"
+    },
+    {
+      "attribution": "The Bridges Group, with ChatGPT.",
+      "bytes": 774,
+      "license": "All rights reserved; no new open-source license granted.",
+      "media_type": "application/json",
+      "path": "files/results.json",
+      "rights": "Owner-authorized public reading and downloading of these selected materials.",
+      "role": "data",
+      "sha256": "abd0ab65c526e6f3747cd409269bd99e833e98bf6c80889b131dcf2e1364a6ac"
+    }
+  ],
+  "finding": "Fish outcomes matched in 32 of 32 pairs. Final state hashes matched in 0 of 32.",
+  "gardens": [],
+  "id": "deep-same-outcome-different-history",
+  "limitations": [
+    "The comparison changes hardware and runtime together.",
+    "Individual Linux comparison rows were unavailable for an independent recount."
+  ],
+  "method": "Compare the recorded Mac and Linux runs for each seed and squid condition.",
+  "open_questions": [
+    "Which state fields first differed in each pair?"
+  ],
+  "package_sha256": "74f62a07c1a01ffa0e015b17718801a00c9649112139153d36bcdc6e1acfa30b",
+  "provenance": {
+    "authors": [
+      "The Bridges Group, with ChatGPT"
+    ],
+    "change_note": "First public edition of the reported comparison.",
+    "origin": "DEEP Combined Return Review 002, Gulf cross-runtime diagnostic, December 15, 2026."
+  },
+  "publication": {
+    "attribution": "The Bridges Group, with ChatGPT.",
+    "intent": "request-review",
+    "license": "All rights reserved; no new open-source license granted.",
+    "rights": "Owner-authorized public reading and downloading of these selected materials."
+  },
+  "question": "Can two runs agree on what happened to the fish and still finish with different state hashes?",
+  "relations": [],
+  "sample": false,
+  "schema_version": 1,
+  "status": "experimental",
+  "title": "Same Outcome, Different History",
+  "version": 1
+}

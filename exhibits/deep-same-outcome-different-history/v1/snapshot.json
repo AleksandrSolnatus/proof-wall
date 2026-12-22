@@ -1,0 +1,17 @@
+{
+  "files": {
+    "article.md": {
+      "bytes": 1545,
+      "sha256": "c00614086138a9740c7cf88444aba066ca514fa917a9168996c9c75acc0c6eed"
+    },
+    "exhibit.json": {
+      "bytes": 2357,
+      "sha256": "4bd684fde1ffc9f269d2d42f79829c2688c2df4d4bda70c014e7db782762ecea"
+    },
+    "files/results.json": {
+      "bytes": 774,
+      "sha256": "abd0ab65c526e6f3747cd409269bd99e833e98bf6c80889b131dcf2e1364a6ac"
+    }
+  },
+  "package_sha256": "74f62a07c1a01ffa0e015b17718801a00c9649112139153d36bcdc6e1acfa30b"
+}

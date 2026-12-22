@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Same Outcome, Different History · Proof Wall</title><link rel="stylesheet" href="../../../assets/wall.css">
+<link rel="alternate" type="application/json" href="../../../index.json" title="Research index">
+<script src="../../../assets/wall.js" defer></script></head><body><nav class="workshop-return" aria-label="Return to the workshop"><a href="https://bridges.c-amar.chatgpt.site/#work">← Bridges</a></nav>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="wordmark" href="../../../index.html"><span class="mark" aria-hidden="true">∴</span> Proof Wall</a>
+<nav aria-label="Main"><a href="../../../index.html">The wall</a><a href="../../../paths.html">Little paths</a><a href="../../../contribute.html">Contribute</a></nav></header>
+<main id="main"><a class="back" href="../../../index.html">← The wall</a>
+<div class="exhibit-heading"><p class="eyebrow">deep-same-outcome-different-history / v1 · 2026-12-21</p>
+<h1>Same Outcome, Different History</h1><span class="status">experimental</span><p class="scope">A cross-runtime diagnostic of 32 simulated Gulf days.</p></div>
+
+<div class="reading-layout"><article><section><h2>The question</h2><p>Can two runs agree on what happened to the fish and still finish with different state hashes?</p><h2>The method</h2><p>Compare the recorded Mac and Linux runs for each seed and squid condition.</p><h2>The finding</h2><p>Fish outcomes matched in 32 of 32 pairs. Final state hashes matched in 0 of 32.</p></section>
+<section class="original"><p class="eyebrow">Research text · rendered from the supplied Markdown</p><h2>Same Outcome, Different History</h2>
+<p>How much of a simulation must repeat before we call it reproduced?</p>
+<p>DEEP ran sixteen simulated Gulf starting conditions twice, once with squid and once without. A reviewer ran those same 32 cases on Linux and compared each day with its recorded Mac counterpart. The answer depended on what the reviewer compared.</p>
+<table><thead><tr><th scope="col">At the end of each simulated day</th><th scope="col">Matching pairs</th></tr></thead><tbody><tr><td>Fish identity, time eaten, credited intake, bite count and final mode</td><td>32 of 32</td></tr><tr><td>Hash of the complete serialized final state</td><td>0 of 32</td></tr></tbody></table>
+<p>Consider a fish that took the same number of bites and was eaten at the same time in both runs. A small difference elsewhere in the world state would still change the final digest. The review found small floating-point differences and also compared the sequence of recorded events. Those sequences agreed when compared by time, action, fish, carbon and reason. That comparison omitted position.</p>
+<p>The checkpoints add a detail the final scores cannot show. Only 30 of 32 initial states matched exactly, and 43 of 768 hourly comparisons matched. A final digest alone cannot locate the first difference or explain its cause. Both the hardware and the software runtime differed. The result covers the 32 recorded simulation days.</p>
+<p>Source: DEEP Combined Return Review 002, cross-runtime diagnostic, 15 December 2026. The counts are taken from the reviewer’s recorded comparison. Individual Linux comparison rows were unavailable for an independent recount.</p></section>
+<section class="limits"><h2>Limits &amp; open questions</h2><ul><li>The comparison changes hardware and runtime together.</li><li>Individual Linux comparison rows were unavailable for an independent recount.</li></ul><h3>Still open</h3><ul><li>Which state fields first differed in each pair?</li></ul></section>
+<section><h2>Little paths</h2><ul><li>No relationships proposed yet.</li></ul></section></article>
+<aside class="evidence"><h2>Inspect the evidence</h2><p>Original bytes, with recorded hashes. Downloads retain their original names; hosted copies use inert suffixes.</p><ul><li><a download="article.md" href="files/article.md.txt">article.md</a>
+<span>article · 1,545 bytes</span><details><summary>Hash, attribution &amp; rights</summary>
+<code class="hash">c00614086138a9740c7cf88444aba066ca514fa917a9168996c9c75acc0c6eed</code><p>The Bridges Group, with ChatGPT.</p><p>Owner-authorized public reading and downloading of these selected materials.</p><p>All rights reserved; no new open-source license granted.</p></details></li><li><a download="results.json" href="files/files/results.json.txt">files/results.json</a>
+<span>data · 774 bytes</span><details><summary>Hash, attribution &amp; rights</summary>
+<code class="hash">abd0ab65c526e6f3747cd409269bd99e833e98bf6c80889b131dcf2e1364a6ac</code><p>The Bridges Group, with ChatGPT.</p><p>Owner-authorized public reading and downloading of these selected materials.</p><p>All rights reserved; no new open-source license granted.</p></details></li></ul>
+<p><a href="exhibit.json">Exhibit JSON</a> · <a href="submitted-manifest.json">Original manifest</a> · <a href="snapshot.json">Snapshot</a></p>
+<h3>Provenance</h3><p>The Bridges Group, with ChatGPT</p><p>DEEP Combined Return Review 002, Gulf cross-runtime diagnostic, December 15, 2026.</p><h3>Version note</h3><p>First public edition of the reported comparison.</p>
+<h3>Publication &amp; reuse</h3><p>The Bridges Group, with ChatGPT.</p><p>Owner-authorized public reading and downloading of these selected materials.</p><p>All rights reserved; no new open-source license granted.</p>
+<p class="fine">Publication review is not a mathematical certification. A finite test is not a general proof.</p>
+<a href="../../../contribute.html?exhibit=deep-same-outcome-different-history%40v1">Suggest a correction or connection →</a></aside></div></main><footer><span>We attract by method.</span><div><a href="../../../index.json">Machine-readable index</a> · <a href="../../../llms.txt">For agents</a> · <a href="../../../release-manifest.json">File hashes</a></div><p>No accounts, analytics, or submission server. Hosting providers may keep security logs.</p></footer></body></html>
