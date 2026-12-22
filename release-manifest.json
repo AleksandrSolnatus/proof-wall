@@ -1,5 +1,5 @@
 {
-  "exhibits": 56,
+  "exhibits": 57,
   "files": {
     ".nojekyll": {
       "bytes": 0,
@@ -2965,6 +2965,62 @@
       "bytes": 6213,
       "sha256": "bab0f4ce8cc12f6ec39738f2bda4b80b2106c3d6d8e7e15b367f5fd2a40895e7"
     },
+    "exhibits/what-the-fold-forgot/v1/exhibit.json": {
+      "bytes": 8213,
+      "sha256": "9fa2fd8e755e829af0f073925386b1e4d0836713e03faaa9311aec91bdd1dd9b"
+    },
+    "exhibits/what-the-fold-forgot/v1/explore.html": {
+      "bytes": 20784,
+      "sha256": "48b8aab82ab285103105c64aa6db3769bb006e334ad40a2449c38cf3357bab39"
+    },
+    "exhibits/what-the-fold-forgot/v1/files/article.md.txt": {
+      "bytes": 8407,
+      "sha256": "3fc525a0a3cc643e22e605a06794fb36fe64b647e7f8f59e05b8952ad1614319"
+    },
+    "exhibits/what-the-fold-forgot/v1/files/files/affine.py.txt": {
+      "bytes": 4278,
+      "sha256": "92e02648b0d8315c1c8263336f16a05e55772bd8fca191d0247d88e45ad71f61"
+    },
+    "exhibits/what-the-fold-forgot/v1/files/files/ask.py.txt": {
+      "bytes": 3551,
+      "sha256": "11888c51a2a464fe2b7d4d4de5eefa8f3e2e6ba89a13033b6ed8fa050dcb2e40"
+    },
+    "exhibits/what-the-fold-forgot/v1/files/files/audit.json.txt": {
+      "bytes": 8787,
+      "sha256": "80460fc4580f20d06888b55fd3e78bbd477c4678587136b53103b425dc2a0fb5"
+    },
+    "exhibits/what-the-fold-forgot/v1/files/files/audit.py.txt": {
+      "bytes": 4787,
+      "sha256": "c459dcb0634547fb8183ac23aae8bf5864198499a7488253a2c94840d1cba092"
+    },
+    "exhibits/what-the-fold-forgot/v1/files/files/check.py.txt": {
+      "bytes": 8488,
+      "sha256": "f837520128c82276e539ec838a828fe5c15f1986e2d37835c0e2375284053553"
+    },
+    "exhibits/what-the-fold-forgot/v1/files/files/evidence.json.txt": {
+      "bytes": 7847636,
+      "sha256": "6b8daa86c0ef10fa5e0aa67af3e29f77aa59fd21f4cb6f358ee961b9f77fa23d"
+    },
+    "exhibits/what-the-fold-forgot/v1/files/files/experiment.py.txt": {
+      "bytes": 4779,
+      "sha256": "b34a2bcc7deb3be1b9f2130981f2ce02e5cbc66d707c3b26733601de948b3723"
+    },
+    "exhibits/what-the-fold-forgot/v1/files/files/verification.json.txt": {
+      "bytes": 1446,
+      "sha256": "f2ee4f0720d31b248d6394d6c3b21b8f640df1b61f6933dc09fe152196f436f2"
+    },
+    "exhibits/what-the-fold-forgot/v1/index.html": {
+      "bytes": 17504,
+      "sha256": "b7327e8d2abc6a363da88eb905c0fb6e5eae6f499efaa7236e26f2a577e570b1"
+    },
+    "exhibits/what-the-fold-forgot/v1/snapshot.json": {
+      "bytes": 1475,
+      "sha256": "e181c4e99e517e3c8db1eb635d423dbfa487b3e6d6da1de7a90cbb49d2d9ad39"
+    },
+    "exhibits/what-the-fold-forgot/v1/submitted-manifest.json": {
+      "bytes": 6278,
+      "sha256": "834e06434dbdfec0a21bf5f58bc0a93143df318f97064e476f97c96dbfd55871"
+    },
     "exhibits/zero-up-001-schedule-eversion/v1/exhibit.json": {
       "bytes": 3785,
       "sha256": "84f1d89668d3d595070d97db63060a44f5b34c951256f185a90285488d6dfe5a"
@@ -2998,12 +3054,12 @@
       "sha256": "d1cf42ce64b01824f3c20d2eb7df88c95f8ffcbcc840f64a6c772c74989d4a8a"
     },
     "index.html": {
-      "bytes": 32707,
-      "sha256": "2c19cd09c2537afad2b2f7f713d2d1a935bceeb9b35992de9c45eb7e12007428"
+      "bytes": 33169,
+      "sha256": "6432e64afa8a05ba9d15f191e4273afdf3d301c5acf2709aa40c3e994f892560"
     },
     "index.json": {
-      "bytes": 46234,
-      "sha256": "9c61e4462000e1a4199623a26fb9ebb1bc923fbc8d16b4b97e8fb82864553bae"
+      "bytes": 46970,
+      "sha256": "a51b1b66be7a56281088d8ad97291115cd445529d552d5fabd7b040d5dd62d69"
     },
     "llms.txt": {
       "bytes": 489,

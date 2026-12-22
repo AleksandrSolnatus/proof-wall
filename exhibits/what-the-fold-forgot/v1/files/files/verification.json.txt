@@ -1,0 +1,70 @@
+{
+  "counts": {
+    "affine_accepted": 65,
+    "affine_declined": 26,
+    "affine_models": 404,
+    "affine_provenance_rows": 5092,
+    "affine_refutations": 679,
+    "analytic_chain_cases": 30,
+    "block_truth_vectors": 35756,
+    "blocker_certificates": 3018,
+    "boundary_truth_vectors": 2440,
+    "caller_queries": 1307,
+    "cases": 91,
+    "deliveries": 3625,
+    "disjoint_identical_proper_margin_pairs": 3,
+    "enumerated_relations": 273,
+    "exhaustive_projection_cases": 71,
+    "local_truth_vectors": 14044,
+    "ordinary_models": 942,
+    "ordinary_refutations": 1600,
+    "provenance_equation_reads": 703015,
+    "resolution_nodes": 74386,
+    "resolution_steps": 47765,
+    "separator_questions": 3489,
+    "source_equations": 4450
+  },
+  "geometry": [
+    {
+      "even": [
+        "0"
+      ],
+      "k": 1,
+      "odd": [
+        "1"
+      ],
+      "pairs": 1,
+      "same_nonempty_marginal_for_all_proper_projections": true
+    },
+    {
+      "even": [
+        "00",
+        "11"
+      ],
+      "k": 2,
+      "odd": [
+        "01",
+        "10"
+      ],
+      "pairs": 1,
+      "same_nonempty_marginal_for_all_proper_projections": true
+    },
+    {
+      "even": [
+        "000",
+        "011",
+        "101",
+        "110"
+      ],
+      "k": 3,
+      "odd": [
+        "001",
+        "010",
+        "100",
+        "111"
+      ],
+      "pairs": 1,
+      "same_nonempty_marginal_for_all_proper_projections": true
+    }
+  ]
+}

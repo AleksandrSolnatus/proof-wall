@@ -1,0 +1,133 @@
+{
+  "article": "article.md",
+  "artifact_type": "proof",
+  "claim_scope": "The proof status applies only to the Boolean set theorem for k ≥ 1. The 3,625 checked method deliveries on 91 pairs are finite evidence about the implementation.",
+  "date": "2026-12-21",
+  "files": [
+    {
+      "attribution": "Aleksandr, with ChatGPT",
+      "bytes": 8407,
+      "license": "All rights reserved. No new open-source license.",
+      "media_type": "text/markdown",
+      "path": "article.md",
+      "rights": "Public reading and downloading on the Proof Wall authorized by the owner.",
+      "role": "article",
+      "sha256": "3fc525a0a3cc643e22e605a06794fb36fe64b647e7f8f59e05b8952ad1614319"
+    },
+    {
+      "attribution": "Aleksandr, with ChatGPT · original reconstruction",
+      "bytes": 4278,
+      "license": "All rights reserved. No new open-source license.",
+      "media_type": "text/x-python",
+      "path": "files/affine.py",
+      "rights": "Public reading and downloading on the Proof Wall authorized by the owner.",
+      "role": "code",
+      "sha256": "92e02648b0d8315c1c8263336f16a05e55772bd8fca191d0247d88e45ad71f61"
+    },
+    {
+      "attribution": "Aleksandr, with ChatGPT · original reconstruction",
+      "bytes": 3551,
+      "license": "All rights reserved. No new open-source license.",
+      "media_type": "text/x-python",
+      "path": "files/ask.py",
+      "rights": "Public reading and downloading on the Proof Wall authorized by the owner.",
+      "role": "code",
+      "sha256": "11888c51a2a464fe2b7d4d4de5eefa8f3e2e6ba89a13033b6ed8fa050dcb2e40"
+    },
+    {
+      "attribution": "Aleksandr, with ChatGPT",
+      "bytes": 8787,
+      "license": "All rights reserved. No new open-source license.",
+      "media_type": "application/json",
+      "path": "files/audit.json",
+      "rights": "Public reading and downloading on the Proof Wall authorized by the owner.",
+      "role": "receipt",
+      "sha256": "80460fc4580f20d06888b55fd3e78bbd477c4678587136b53103b425dc2a0fb5"
+    },
+    {
+      "attribution": "Aleksandr, with ChatGPT",
+      "bytes": 4787,
+      "license": "All rights reserved. No new open-source license.",
+      "media_type": "text/x-python",
+      "path": "files/audit.py",
+      "rights": "Public reading and downloading on the Proof Wall authorized by the owner.",
+      "role": "code",
+      "sha256": "c459dcb0634547fb8183ac23aae8bf5864198499a7488253a2c94840d1cba092"
+    },
+    {
+      "attribution": "Aleksandr, with ChatGPT · original reconstruction",
+      "bytes": 8488,
+      "license": "All rights reserved. No new open-source license.",
+      "media_type": "text/x-python",
+      "path": "files/check.py",
+      "rights": "Public reading and downloading on the Proof Wall authorized by the owner.",
+      "role": "code",
+      "sha256": "f837520128c82276e539ec838a828fe5c15f1986e2d37835c0e2375284053553"
+    },
+    {
+      "attribution": "Aleksandr, with ChatGPT · original reconstruction",
+      "bytes": 7847636,
+      "license": "All rights reserved. No new open-source license.",
+      "media_type": "application/json",
+      "path": "files/evidence.json",
+      "rights": "Public reading and downloading on the Proof Wall authorized by the owner.",
+      "role": "data",
+      "sha256": "6b8daa86c0ef10fa5e0aa67af3e29f77aa59fd21f4cb6f358ee961b9f77fa23d"
+    },
+    {
+      "attribution": "Aleksandr, with ChatGPT · original reconstruction",
+      "bytes": 4779,
+      "license": "All rights reserved. No new open-source license.",
+      "media_type": "text/x-python",
+      "path": "files/experiment.py",
+      "rights": "Public reading and downloading on the Proof Wall authorized by the owner.",
+      "role": "code",
+      "sha256": "b34a2bcc7deb3be1b9f2130981f2ce02e5cbc66d707c3b26733601de948b3723"
+    },
+    {
+      "attribution": "Aleksandr, with ChatGPT · original reconstruction",
+      "bytes": 1446,
+      "license": "All rights reserved. No new open-source license.",
+      "media_type": "application/json",
+      "path": "files/verification.json",
+      "rights": "Public reading and downloading on the Proof Wall authorized by the owner.",
+      "role": "receipt",
+      "sha256": "f2ee4f0720d31b248d6394d6c3b21b8f640df1b61f6933dc09fe152196f436f2"
+    }
+  ],
+  "finding": "The only nonempty disjoint pair with all leave-one-out counts equal is the pair of opposite parity halves, up to exchange.",
+  "gardens": [],
+  "id": "what-the-fold-forgot",
+  "limitations": [
+    "Counts retain multiplicity for each visible tuple. A set of projected values alone is a different condition.",
+    "The region split is given. The implementation detects complete XOR clause groups on supports of at most four variables. Declines do not prove nonaffinity.",
+    "The largest chains used only the affine method. No speed, general complexity, novelty or P versus NP claim follows.",
+    "The reconstruction was prompted by a handback. Drago’s complete review was unavailable."
+  ],
+  "method": "Subtract the two indicator functions and follow the sign change across each cube edge. Separately replay a finite test of boundary joins and check its certificates.",
+  "open_questions": [
+    "When is extracting and checking a boundary description cheaper than solving directly?",
+    "How can useful relations be recognized in mixed regions without a supplied decomposition?"
+  ],
+  "provenance": {
+    "authors": [
+      "Aleksandr",
+      "ChatGPT"
+    ],
+    "change_note": "First exhibit edition. Preserves the original producer, checker, evidence and counts. Adds a direct small-case audit and separates the theorem from the experiment.",
+    "origin": "Independent Boolean boundary reconstruction, 21 December 2026. Standard parity, elimination over GF(2) and resolution methods."
+  },
+  "publication": {
+    "attribution": "Aleksandr, with ChatGPT",
+    "intent": "request-review",
+    "license": "All rights reserved. No new open-source license.",
+    "rights": "Public reading and downloading on the Proof Wall authorized by the owner."
+  },
+  "question": "Can two disjoint Boolean regions agree on every count after any single coordinate is hidden?",
+  "relations": [],
+  "sample": false,
+  "schema_version": 1,
+  "status": "mathematically-proved",
+  "title": "What the Fold Forgot",
+  "version": 1
+}

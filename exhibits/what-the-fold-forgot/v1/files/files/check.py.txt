@@ -1,0 +1,161 @@
+#!/usr/bin/env python3
+"""Independent checker: imports no experiment, affine, or ask implementation.
+Exhaustive small projected truth sets; source block, row-provenance and full
+witness/refutation checks; analytic parity chain control for bigger instances.
+"""
+import json,itertools,sys
+from pathlib import Path
+from collections import Counter,defaultdict
+HERE=Path(__file__).parent
+
+def b(v):return 1<<(v-1)
+def indices(m):return {i+1 for i in range(m.bit_length()) if m>>i&1}
+def val(c,A):return any(bool(A&b(abs(l)))==(l>0) for l in c)
+def sat(F,A):return all(val(c,A) for c in F)
+def addresses(V):
+ for z in itertools.product((0,1),repeat=len(V)):yield sum(b(v) for v,t in zip(V,z) if t)
+def relation(F,B,H,C):
+ out=set()
+ for p in addresses(B):
+  for h in addresses(H):
+   C['local_truth_vectors']+=1
+   if sat(F,p|h):out.add(p)
+ return out
+
+def prove_rows(ledger,eqs,C):
+ for r in ledger:
+  mask,rhs,cert=r;got_mask=got_rhs=0
+  for j in indices(cert):
+   e=eqs[j-1];got_mask^=e['mask'];got_rhs^=e['rhs'];C['provenance_equation_reads']+=1
+  assert (mask,rhs)==(got_mask,got_rhs);C['affine_provenance_rows']+=1
+
+def check_equations(c,a,C):
+ E=a['equations'];covered={'left':set(),'right':set()}
+ for j,e in enumerate(E):
+  assert e['id']==j and e['mask']==sum(b(v) for v in e['vars'])
+  F=c['F'] if e['region']=='left' else c['G'];V=e['vars'];ids=e['source_ids']
+  assert e['region'] in ('left','right') and all(0<=i<len(F) for i in ids)
+  assert all(set(abs(l) for l in F[i])==set(V) for i in ids)
+  assert not (covered[e['region']]&set(ids));covered[e['region']].update(ids)
+  for A in addresses(V):assert sat([F[i] for i in ids],A)==((A&e['mask']).bit_count()%2==e['rhs']);C['block_truth_vectors']+=1
+  C['source_equations']+=1
+ assert covered['left']==set(range(len(c['F']))) and covered['right']==set(range(len(c['G'])))
+ for key in ('L','R'):
+  rows=a[key];assert all(indices(r[0])<=set(c['B']) for r in rows);prove_rows(rows,E,C)
+  region='left' if key=='L' else 'right';allowed={e['id']+1 for e in E if e['region']==region};assert all(indices(r[2])<=allowed for r in rows)
+ for key,H in [('LF',c['H']),('RF',c['J'])]:
+  frames=a[key];assert len({v for v,r in frames})==len(frames) and all(v in H and r[0]&b(v) for v,r in frames);prove_rows([r for v,r in frames],E,C)
+ return E
+
+def check_resolution(F,proof,root,C,allowed=None):
+ checked=[]
+ for i,p in enumerate(proof):
+  z=set(p['clause']);assert len(z)==len(p['clause']) and all(l and -l not in z for l in z)
+  if 'source'in p:
+   j=p['source'];assert 0<=j<len(F) and z==set(F[j]);assert allowed is None or j in allowed
+  else:
+   a,d,v=p['left'],p['right'],p['pivot'];assert 0<=a<i and 0<=d<i and v>0 and v in checked[a] and -v in checked[d]
+   assert z==(checked[a]|checked[d])-{v,-v};C['resolution_steps']+=1
+  checked.append(z);C['resolution_nodes']+=1
+ assert 0<=root<len(checked);return checked[root]
+
+def pinmask(pins):return sum(b(l) for l in pins if l>0),sum(b(-l) for l in pins if l<0)
+def compatible(p,A):
+ yes,no=pinmask(p);return A&yes==yes and not A&no
+
+def analytic_region(c,which):
+ # Rebuild the precise known running-XOR chain from the archived literal rows.
+ B=c['B'];H=c['H'] if which=='left' else c['J'];F=c['F'] if which=='left' else c['G'];ch=0 if which=='left' else c['charge'];k=len(B)
+ if k<=3:E=[(B,ch)]
+ else:
+  assert len(H)==k-3
+  E=[([B[0],B[1],H[0]],0)]+[([H[i-1],B[i+1],H[i]],0) for i in range(1,len(H))]+[([H[-1],B[-2],B[-1]],ch)]
+ check=[]
+ for V,r in E:
+  for z in itertools.product((0,1),repeat=len(V)):
+   if sum(z)%2!=r:check.append(frozenset(-v if t else v for v,t in zip(V,z)))
+ assert Counter(map(frozenset,F))==Counter(check)
+ # Summing the chain yields XOR(B)=ch; every satisfying public parity lifts
+ # uniquely by computing consecutive running sums. No table required.
+ return sum(b(v) for v in B),ch
+
+def expected_large(c,pins):
+ if c['charge']:return False
+ if len(pins)<len(c['B']):return True
+ return sum(l>0 for l in pins)%2==0
+
+def check_record(r,C,large=False):
+ c=r['case'];F=c['F']+c['G'];B=c['B'];maskB=sum(b(v) for v in B);a=r['affine']
+ assert not set(B)&set(c['H']) and not set(B)&set(c['J']) and not set(c['H'])&set(c['J'])
+ if c['kind']=='parity':
+  lp,rp=analytic_region(c,'left'),analytic_region(c,'right');C['analytic_chain_cases']+=1
+ else:assert not large
+ # Exhaustive projection for all non-chain small cases and chain k<=6.
+ if not large and (c['kind']!='parity' or len(B)<=6):
+  L=relation(c['F'],B,c['H'],C);R=relation(c['G'],B,c['J'],C);I=L&R;C['exhaustive_projection_cases']+=1
+ else:L=R=I=None
+ if a['accepted']:
+  E=check_equations(c,a,C);C['affine_accepted']+=1
+  if c['kind']=='parity':
+   assert len(a['L'])==len(a['R'])==1 and tuple(a['L'][0][:2])==lp and tuple(a['R'][0][:2])==rp
+  if L is not None:
+   for p in addresses(B):
+    assert (p in L)==all((p&row[0]).bit_count()%2==row[1] for row in a['L'])
+    assert (p in R)==all((p&row[0]).bit_count()%2==row[1] for row in a['R']);C['boundary_truth_vectors']+=2
+ else:C['affine_declined']+=1
+ for j,pins in enumerate(c['pins']):
+  want=any(compatible(pins,A) for A in I) if I is not None else expected_large(c,pins)
+  C['caller_queries']+=1
+  if a['accepted']:
+   z=a['queries'][j];assert z['sat']==want
+   ce=z['caller_equations'];assert len(ce)==len(pins)
+   for i,e in enumerate(ce):assert e['id']==len(E)+i and e['region']=='caller' and e['vars']==[abs(pins[i])] and e['mask']==b(abs(pins[i])) and e['rhs']==int(pins[i]>0)
+   if want:assert compatible(pins,z['assignment_mask']) and sat(F,z['assignment_mask']);C['affine_models']+=1
+   else:prove_rows([(0,1,z['xor_certificate'])],E+ce,C);C['affine_refutations']+=1
+  if 'ordinary'in r:
+   for arm,z in r['ordinary'][j].items():
+    assert z['sat']==want
+    if want:assert compatible(pins,z['assignment_mask']) and sat(F,z['assignment_mask']);C['ordinary_models']+=1
+    else:root=check_resolution(F,z['proof'],z['root'],C);assert all(-l in pins for l in root);C['ordinary_refutations']+=1
+    if arm=='question':
+     seen=set();bad=[]
+     for w in z['questions']:
+      A=w['boundary_mask'];assert A&~maskB==0 and A not in seen and compatible(pins,A);seen.add(A);C['separator_questions']+=1
+      if w['answer']=='UNSAT':
+       root=check_resolution(F,w['certificate']['proof'],w['certificate']['root'],C,set(range(len(c['F']),len(F))))
+       assert root==set(w['blocker']) and all(abs(l) in B and not val([l],A) for l in root)
+       bad.append(w['blocker']);C['blocker_certificates']+=1
+      else:
+       assert w['answer']=='SAT' and want and A==(z['assignment_mask']&maskB) and w is z['questions'][-1]
+     assert bad==z['blockers']
+     if c['kind']=='parity' and c['charge'] and not pins:assert len(seen)==1<<(len(B)-1)
+  C['deliveries']+=(1 if a['accepted'] else 0)+(2 if 'ordinary'in r else 0)
+ C['cases']+=1
+
+def geometry(C):
+ # Independent exhaustive search for all disjoint nonempty set pairs with
+ # identical leave-one-coordinate-out count tables in widths 1,2,3.
+ out=[]
+ for k in (1,2,3):
+  pts=list(itertools.product((0,1),repeat=k));S=[frozenset(i for i in range(len(pts)) if m>>i&1) for m in range(1,1<<len(pts))];bins=defaultdict(list)
+  def sig(s):return tuple(tuple(sorted(Counter(tuple(v for j,v in enumerate(pts[i]) if j!=omit) for i in s).items())) for omit in range(k))
+  for s in S:bins[sig(s)].append(s)
+  collisions=[]
+  for same in bins.values():
+   for a,b_ in itertools.combinations(same,2):
+    if not a&b_:collisions.append((a,b_))
+  C['enumerated_relations']+=len(S);C['disjoint_identical_proper_margin_pairs']+=len(collisions)
+  expected=[{frozenset(i for i,p in enumerate(pts) if sum(p)%2==0),frozenset(i for i,p in enumerate(pts) if sum(p)%2==1)}]
+  # Width 1 omits the sole coordinate, so the two one-point sets have equal TOTAL count.
+  assert len(collisions)==1 and set(collisions[0])==expected[0]
+  a,b_=collisions[0];out.append({'k':k,'even':[''.join(map(str,p)) for p in pts if sum(p)%2==0],'odd':[''.join(map(str,p)) for p in pts if sum(p)%2==1],'pairs':len(collisions),'same_nonempty_marginal_for_all_proper_projections':True})
+ # Additional minimality under the independent *per-bit* count contract (width1).
+ assert Counter({0:1})!=Counter({1:1})
+ return out
+
+def main():
+ d=json.loads(Path(sys.argv[1] if len(sys.argv)>1 else HERE/'evidence.json').read_text());C=Counter()
+ for r in d['small']:check_record(r,C)
+ for r in d['scale']:check_record(r,C,large=True)
+ g=geometry(C);out={'counts':C,'geometry':g};print(json.dumps(out,sort_keys=True,indent=2))
+if __name__=='__main__':main()

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>What the Fold Forgot · Proof Wall</title>
+<style>
+:root{color-scheme:light;--ink:#202c31;--muted:#425c63;--even:#076b6d;--odd:#a54323;--line:#ccd6d5;--paper:#f6f7f3}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}main{max-width:1040px;margin:auto;padding:32px 20px 48px}h1{font:clamp(30px,5vw,48px)/1.05 Georgia,serif;letter-spacing:-.035em;margin:8px 0 12px}h2{font-size:19px;margin:0 0 10px}p{margin:8px 0}.muted,small{color:var(--muted)}.controls{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}button{font:inherit;border:1px solid #a9b8b7;padding:8px 15px;border-radius:8px;color:var(--ink);background:#fff;cursor:pointer}button[aria-pressed=true]{background:#263c3e;color:white;border-color:#263c3e}button:focus-visible{outline:3px solid #d6a259;outline-offset:3px}.sheet{background:white;border:1px solid var(--line);border-radius:14px;padding:18px}.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:start}.legend{display:flex;gap:26px;flex-wrap:wrap;align-items:center;margin:6px 0 14px}.even{color:var(--even)}.odd{color:var(--odd)}.dot{display:inline-block;height:.85em;width:.85em;border-radius:100%;background:currentColor;margin-right:.4em}.eq{font-family:ui-monospace,monospace;font-weight:650;word-wrap:break-word}.choices{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.choices label{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid var(--line);border-radius:6px}input{accent-color:#263c3e;width:1.2em;height:1.2em}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:right;border-bottom:1px solid #e8edeb;padding:6px 8px}th:first-child,td:first-child{text-align:left;font-family:ui-monospace,monospace}svg{width:100%;height:auto;display:block}.result{border-top:1px solid var(--line);padding-top:12px;margin-top:16px}.note{margin-top:18px;border-left:3px solid #d2b46d;padding-left:14px}@media(max-width:690px){.grid{grid-template-columns:1fr}main{padding:22px 12px}.sheet{padding:14px}}
+
+:root{--ink:#142f39;--muted:#425c63;--paper:#f7f5ec;--even:#076b6d;--odd:#a54323}
+main{max-width:1080px}header{border-top:3px solid var(--ink);padding:12px 0;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.11em}header span{color:var(--odd)}
+h1{font-size:clamp(38px,6vw,72px);margin-top:20px}h1 em{font-weight:400;color:var(--even)}.lead{font:clamp(20px,2.3vw,26px)/1.35 Georgia,serif;max-width:750px;margin:16px 0 22px}
+h2{font: bold 24px/1.2 Georgia,serif} .sheet{border-radius:5px;padding:clamp(14px,2vw,24px);background:#fffefa}button{font-size:15px;border-radius:4px}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #9b520a;outline-offset:3px}.grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.controls{margin:15px 0}.choices label{cursor:pointer;border-radius:4px;min-height:42px}
+.choices label:has(:checked){background:#e6f2ed;border-color:#237673}td,th{font-size:15px}.result{background:#f3efe2;padding:12px;border:0;min-height:72px}.legend{gap:14px;font-size:15px}a{color:#085a5e;text-underline-offset:3px}
+nav{display:flex;gap:20px;flex-wrap:wrap;border-bottom:1px solid #c3ccc4;padding-bottom:12px;font-size:15px}
+article{max-width:730px;margin:50px auto 0;font:19px/1.62 Georgia,serif}article h2{font-size:30px;margin:1.4em 0 .6em;letter-spacing:-.02em}article p{margin:0 0 1em}pre{padding:16px;background:#e4ece6;overflow:auto;font:15px/1.6 monospace}section{min-width:0}.tablebox{overflow:auto}.tablebox table{min-width:440px}details{margin:30px auto;max-width:730px}summary{cursor:pointer;font-weight:700}footer{border-top:1px solid #b3c7bd;padding-top:14px;margin-top:30px;color:var(--muted);font-size:14px}
+@media(max-width:790px){.grid{grid-template-columns:1fr}.controls{gap:5px}button{padding:9px 10px;font-size:14px}nav{gap:12px}article{font-size:18px}th,td{padding:6px 3px}svg{max-height:390px}.eq{font-size:15px}.legend{font-size:14px}pre{font-size:13px;padding:9px}header{font-size:11px}}
+@media print{.controls,.choices,nav{display:none}pre{white-space:pre-wrap}article{font-size:12pt}h2{break-after:avoid}}
+</style>
+<main>
+<header id="top">∴ &nbsp; Proof Wall &nbsp; / &nbsp; 21 Dec 2026<span><a href="index.html">Article and evidence</a></span></header>
+<h1>What the Fold <em>Forgot</em></h1>
+<p class="lead">Two regions agree on everything you can count while one bit stays hidden. Reveal the last bit and they share no point.</p>
+<nav><a href="#try">Explore the cube</a><a href="#proof">Read the proof</a><a href="#cost">Compare the costs</a></nav>
+<noscript><p>JavaScript is off. The complete article, examples and cost table follow below.</p><style>#try{display:none}</style></noscript>
+<div id="try">
+<div class="controls" aria-label="Dimension"><button id="b2" aria-pressed="true">2 bits · square</button><button id="b3" aria-pressed="false">3 bits · cube</button><button id="b4" aria-pressed="false">4 bits · two cubes</button></div>
+<div class="grid">
+<section class="sheet"><h2>Actual boundary assignments</h2>
+<div class="legend"><span class="even"><span class="dot"></span>A · even parity</span><span class="odd"><span class="dot"></span>C · odd parity</span></div>
+<svg id="geometry" viewBox="0 0 460 350" role="img" aria-label="Boolean cube with opposite parity vertices"></svg>
+<small><span id="guide"></span></small>
+</section>
+<section class="sheet"><h2>What the fold can see</h2>
+<p>Check a box to show a bit. Uncheck it to count all completions together.</p><div class="choices" id="choices"></div>
+<table><thead><tr><th scope="col">Visible bits</th><th scope="col" class="even">A count</th><th scope="col" class="odd">C count</th></tr></thead><tbody id="counts"></tbody></table>
+<p id="comparison" class="result" aria-live="polite"></p>
+</section></div>
+<section class="sheet" style="margin-top:16px"><h2>The missing relationship</h2>
+<p class="eq even" id="a"></p><p class="eq odd" id="b"></p>
+<p>Combine the two equations by XOR. Every variable cancels.</p><p class="eq" style="font-size:1.35em">0 = 1 → incompatible.</p>
+<p class="muted" id="size"></p></section>
+<p class="note"><strong>Scope.</strong> We reconstructed this example independently. Drago’s full review was unavailable. The equation is sufficient for these regions; an arbitrary SAT boundary need not be affine.</p>
+</div><article id="proof"><h2>Can every count agree when no point does?</h2>
+<p>One region accepts 00 and 11. The other accepts 01 and 10. Inspect the first bit alone. Each region shows one zero and one one. Inspect the second bit alone and you get exactly the same answer. Try to choose a whole point and there is no choice both regions accept.</p>
+<p>What disappeared was whether the bits agree. The two regions impose opposite equations on the very same coordinates.</p>
+<pre><code>A    x1 ⊕ x2 = 0    {00, 11}
+C    x1 ⊕ x2 = 1    {01, 10}
+XOR        0 = 1    no shared point</code></pre>
+<p>Two bits are minimal for disjoint nonempty sets with equal per-bit counts. At width one the per-bit counts give the whole set. At width three the effect survives looking at any pair of bits. Even vertices 000, 011, 101, 110 and odd vertices 001, 010, 100, 111 each show every two-bit pattern once.</p>
+<h2>The only way to disagree this completely</h2>
+<p>For k ≥ 1 let A and C be nonempty disjoint subsets of {0,1}ᵏ. For every coordinate i, delete i and count how many points in each set give each remaining tuple. If those two count functions agree for every i, then A and C are exactly the even and odd parity halves of the full cube, in either order. Conversely, the two halves agree on every proper coordinate projection, including multiplicities.</p>
+<p>Proof. Write d(b) = 1_A(b) − 1_C(b). Fixing all coordinates except i leaves a two-point fiber. The count equality on this fiber says</p>
+<pre><code>d(b) + d(b ⊕ eᵢ) = 0.</code></pre>
+<p>Each edge therefore reverses the sign of d. A path from the zero vertex to b flips one bit for each 1 in b, so d(b) = d(0) · (−1)^(sum of the bits of b). Nonemptiness and disjointness rule out d identically zero. Since these are sets, d(0) must be +1 or −1. Every vertex is accounted for.</p>
+<p>For the converse, fix r &lt; k visible coordinates. Flipping one hidden bit pairs the even and odd completions. Of 2^(k−r) completions, exactly 2^(k−r−1) lie on each side. This proves both directions.</p>
+<p>At k = 1 the omitted-coordinate table records only total size. That differs from keeping the single bit. For overlapping sets the additional possibility is A = C. For integer multiplicities only the difference is forced to be a constant times parity. The two sides may share mass. Matching single-bit counts alone at higher widths does not give the hypothesis.</p>
+<h2>What has to cross the boundary?</h2>
+<p>Let B name the shared variables. Let H and J be disjoint private variables, also disjoint from B. A consists of the b for which F(b,h) holds for some h. Define C from G(b,j) the same way. A caller can pin values on B. The join succeeds exactly when a point in A ∩ C obeys those pins. The two private witnesses then coexist. Counts here count distinct shared points, regardless of how many witnesses a point has.</p>
+<p>For a parity half, retain the named mask and right-hand side. A bare parity value loses which coordinates participate. A boundary-only CNF with no auxiliary variables needs exactly 2^(k−1) distinct full-width clauses in a minimum representation. A non-tautological shorter clause would exclude a subcube containing both parities. Each full-width clause excludes only one point, and excluding every opposite point suffices. This bound is specific to that representation.</p>
+<h2>When elimination works</h2>
+<p>The split is supplied. The recognizer groups clauses by variable support of width at most four. Each group must be completely covered by one or both full XOR encodings. Both opposite encodings on one support give a contradiction. Missing rows, unmatched extra clauses, unsupported widths, empty clauses and unsupported literal forms can cause a decline. Declining establishes no semantic classification of the region.</p>
+<p>On accepted input, eliminate private pivots over GF(2). Each pivot row solves for one private variable given the others. XORing it out leaves exactly the conditions for an extension, since reversing the saved rows reconstructs those variables. Keep the boundary rows on the original variable names, their source combinations and the lifting rows. Join both bases with the pins. A derived 0 = 1 certifies incompatibility. Otherwise reverse the frames and check the full assignment against the input clauses and pins.</p>
+<p>A second method asks whether a specific left point extends on the right. A failed query must give a boundary clause derived by resolution from the right alone. It excludes that point without losing any possible join. Repeating terminates because the boundary is finite. On opposite parity halves without pins, every such blocker excludes just one point. All 2^(k−1) left points must be tried. A useful failure explains why the type of question matters.</p>
+<h2>What the replay checked</h2>
+<p>There were 91 region pairs and 1,307 caller queries, including repeated pin patterns. The 79 small pairs comprised 18 parity pairs, 32 seeded affine pairs, 24 seeded CNF pairs and five controls. Each received both ordinary methods. Twelve larger chains received three pin patterns each and only the affine method. Recognition accepted 65 pairs and declined 26.</p>
+<pre><code>Method               SAT   UNSAT   Total
+Direct scan-DPLL     471     800   1,271
+Question + blocker   471     800   1,271
+Affine               404     679   1,083
+All deliveries     1,346   2,279   3,625</code></pre>
+<p>A delivery is one method&#x27;s answer to one query. The source checker exhaustively projected 71 cases and analytically checked 30 parity chains, with ten cases in both groups. It checked 14,044 local truth vectors, 2,440 boundary truth vectors, 35,756 block truth vectors and 4,450 source equations. Its 5,092 provenance rows required 703,015 equation reads. It checked 3,018 blocker certificates among 3,489 questions and visited 74,386 resolution nodes, including 47,765 resolution steps.</p>
+<p>The additional audit directly compared disjoint sets among all 273 nonempty relations at widths one through three. Each width had one unordered collision, precisely the parity pair. It also projected both sources of all 79 small pairs by direct enumeration, checked the left and right membership of every question and tested each learned blocker against every right point. The 1,307 queries include 1,219 distinct case and pin combinations.</p>
+<h2>The cost behind one XOR</h2>
+<p>In the unpinned opposite chains, the ten-bit case took 512 blockers or 14 extraction XORs followed by one join XOR. At 512 bits the two sources together had 4,080 clauses. Recognition read 12,240 literals in 1,020 groups and tested 8,160 expected rows. Preparing the bases used 1,020 pivot tests, 259,590 row-incidence tests and 1,018 row XORs. The join still used 512 pivot tests, one incidence test and one wide XOR. Estimated mask work was 16,767 words in preparation and 16 in the join. For each row XOR the counter takes the wider of the variable and provenance masks and rounds up to 64-bit words. Both masks are processed, so this estimate understates their combined width. It measures neither memory traffic nor elapsed time. The compatible unpinned companion used 1,019 lift rows.</p>
+<p>The 2^511 clauses per flat 512-bit region are a theoretical comparison. No such expansion or large ordinary run was attempted. Questions, wide XORs and verification steps have different costs. These counts establish no timing advantage, general recognition procedure, solver ranking or P versus NP conclusion.</p>
+<h2>Evidence and provenance</h2>
+<p>Stone 005, version 3, already treats exact projection across disjoint private interfaces and reuse of checked relations. The question here is more specific. If all leave-one-out counts agree, what can two disjoint sets possibly be? The sign change across each edge forces the answer.</p>
+<p>The proof above stands independently of the finite runs. The original checker and experiment files accompany the recorded evidence and verification counts. The additional audit includes the complete unpinned series. Run check.py and audit.py with Python 3.10 or later and assertions enabled. Run experiment.py only in a separate working copy because it writes evidence.json.</p>
+<p>This is an independent reconstruction prompted by a reported rejection of separate counts in THE OPEN GATE 001. Drago’s full review was unavailable. The examples, assumptions and proof here belong to this reconstruction. No historical priority or independent endorsement is claimed.</p>
+<p>Which other mixed constraints admit a compact, checkable description, and when is looking for one worth the cost?</p></article>
+<details id="cost" open><summary>Unpinned opposite halves · all 15 widths</summary><p>Counts cover both regions. A dash means the blocker method was not run. The last two columns count row XORs.</p>
+<div class="tablebox" tabindex="0" role="region" aria-label="Costs by width"><table><thead><tr><th>Bits</th><th>Clauses</th><th>Blockers</th><th>Extract</th><th>Join</th></tr></thead><tbody><tr><td>2</td><td>4</td><td>2</td><td>0</td><td>1</td></tr><tr><td>3</td><td>8</td><td>4</td><td>0</td><td>1</td></tr><tr><td>4</td><td>16</td><td>8</td><td>2</td><td>1</td></tr><tr><td>5</td><td>24</td><td>16</td><td>4</td><td>1</td></tr><tr><td>6</td><td>32</td><td>32</td><td>6</td><td>1</td></tr><tr><td>7</td><td>40</td><td>64</td><td>8</td><td>1</td></tr><tr><td>8</td><td>48</td><td>128</td><td>10</td><td>1</td></tr><tr><td>9</td><td>56</td><td>256</td><td>12</td><td>1</td></tr><tr><td>10</td><td>64</td><td>512</td><td>14</td><td>1</td></tr><tr><td>16</td><td>112</td><td>—</td><td>26</td><td>1</td></tr><tr><td>32</td><td>240</td><td>—</td><td>58</td><td>1</td></tr><tr><td>64</td><td>496</td><td>—</td><td>122</td><td>1</td></tr><tr><td>128</td><td>1,008</td><td>—</td><td>250</td><td>1</td></tr><tr><td>256</td><td>2,032</td><td>—</td><td>506</td><td>1</td></tr><tr><td>512</td><td>4,080</td><td>—</td><td>1,018</td><td>1</td></tr></tbody></table></div></details>
+<footer>Independent reconstruction · Aleksandr with ChatGPT · Interactive companion to v1. <a href="#top">Back to top</a></footer></main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), ns='http://www.w3.org/2000/svg';let k=2,selected=new Set([0]);
+const bits=(i,n)=>i.toString(2).padStart(n,'0'),parity=s=>[...s].reduce((a,b)=>a^Number(b),0),points=n=>Array.from({length:2**n},(_,i)=>bits(i,n));
+function S(tag,attrs,text){let e=document.createElementNS(ns,tag);for(let[a,b]of Object.entries(attrs))e.setAttribute(a,b);if(text!==undefined)e.textContent=text;$('geometry').append(e);return e}
+function redraw(){
+$('guide').textContent=k===2?'The four solid edges flip one bit. Each colored diagonal connects two points of one region and flips both bits.':k===3?'All twelve edges flip one bit. A crossing in the drawing is not a vertex.':'Two cubes show the two values of x₄. Eight dashed edges flip x₄. Only marked vertices are points.';
+for(let n of [2,3,4])$('b'+n).setAttribute('aria-pressed',String(n===k));
+const p=points(k), loc=s=>{let a=[...s].map(Number);if(k===2)return[105+250*a[0],285-210*a[1]];if(k===3)return[100+183*a[0]+57*a[2],270-173*a[1]-57*a[2]];return[36+108*a[0]+31*a[2]+244*a[3],208-108*a[1]-39*a[2]+51*a[3]]};
+$('geometry').replaceChildren();$('geometry').setAttribute('aria-label',k+'-bit hypercube with even and odd vertices');
+for(let s of p)for(let j=0;j<k;j++)if(s[j]==='0'){let t=s.slice(0,j)+'1'+s.slice(j+1);let[x1,y1]=loc(s),[x2,y2]=loc(t);S('line',{x1,y1,x2,y2,stroke:j===3?'#98aaa9':'#aab9b9','stroke-width':j===3?1.4:2.1,'stroke-dasharray':j===3?'5 6':'none'})}
+if(k===2)for(let c of [0,1]){let q=p.filter(s=>parity(s)===c),[x1,y1]=loc(q[0]),[x2,y2]=loc(q[1]);S('line',{x1,y1,x2,y2,stroke:c?'#a54323':'#076b6d','stroke-width':2.5,'stroke-dasharray':'8 7',opacity:.7})}
+for(let s of p){let[x,y]=loc(s),c=parity(s)?'#a54323':'#076b6d';S('circle',{'aria-label':s+(parity(s)?' odd, C':' even, A'),cx:x,cy:y,r:k===4?8:13,fill:c,stroke:'white','stroke-width':2});S('text',{x,y:y+(s[1]==='1'?-18:25),'text-anchor':'middle',fill:'#202c31','font-size':k===4?13:16,'font-family':'monospace','font-weight':600,'paint-order':'stroke',stroke:'white','stroke-width':4},s)}
+if(k===2)S('text',{x:230,y:337,'text-anchor':'middle',fill:'#425c63','font-size':13},'Dashed diagonals connect each region’s two points.');
+if(k===4){S('text',{x:106,y:262,'text-anchor':'middle',fill:'#425c63','font-size':13},'x₄ = 0');S('text',{x:350,y:315,'text-anchor':'middle',fill:'#425c63','font-size':13},'x₄ = 1')}
+$('choices').replaceChildren();for(let j=0;j<k;j++){let l=document.createElement('label'),cb=document.createElement('input');cb.type='checkbox';cb.checked=selected.has(j);cb.addEventListener('change',()=>{cb.checked?selected.add(j):selected.delete(j);counts()});l.append(cb,'x'+(j+1));$('choices').append(l)}
+let eq=Array.from({length:k},(_,j)=>'x'+(j+1)).join(' ⊕ ');$('a').textContent='A   '+eq+' = 0';$('b').textContent='C   '+eq+' = 1';$('size').textContent='Each side contains '+2**(k-1)+' points. One '+k+'-coordinate parity equation describes each relation exactly.';counts()
+}
+function counts(){let ids=[...selected].sort((a,b)=>a-b),map=new Map();for(let s of points(k)){let u=ids.map(j=>s[j]).join('')||'∅';if(!map.has(u))map.set(u,[0,0]);map.get(u)[parity(s)]++}
+let body=$('counts');body.replaceChildren();for(let [u,c] of [...map].sort((a,b)=>a[0].localeCompare(b[0]))){let tr=document.createElement('tr');for(let v of [u,...c]){let td=document.createElement('td');td.textContent=v;tr.append(td)}body.append(tr)}
+let equal=[...map.values()].every(([a,b])=>a===b);$('comparison').textContent=equal?'Every visible count matches. Reveal all bits to test whether a point is shared.':'Full assignments are visible. There is no common point.';
+}
+for(let n of [2,3,4])$('b'+n).addEventListener('click',()=>{k=n;selected=new Set(Array.from({length:n-1},(_,i)=>i));redraw()});redraw();
+</script></html>

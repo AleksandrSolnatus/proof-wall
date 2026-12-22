@@ -17,6 +17,20 @@
       "version": 1
     },
     {
+      "claim_scope": "The proof status applies only to the Boolean set theorem for k ≥ 1. The 3,625 checked method deliveries on 91 pairs are finite evidence about the implementation.",
+      "gardens": [],
+      "id": "what-the-fold-forgot",
+      "metadata": "exhibits/what-the-fold-forgot/v1/exhibit.json",
+      "package_sha256": "51cfeba129c2f283bdff13c72db969278ce9d1bfae8e56b7c68dc497cc2cf4a0",
+      "question": "Can two disjoint Boolean regions agree on every count after any single coordinate is hidden?",
+      "relations": [],
+      "sample": false,
+      "status": "mathematically-proved",
+      "title": "What the Fold Forgot",
+      "url": "exhibits/what-the-fold-forgot/v1/index.html",
+      "version": 1
+    },
+    {
       "claim_scope": "One exact counterexample refutes universal optimality of this input-order rule. The finite optimum check covers all eight assignments of these three jobs to two machines.",
       "gardens": [
         {

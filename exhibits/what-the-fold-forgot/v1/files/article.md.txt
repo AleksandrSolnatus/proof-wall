@@ -1,0 +1,75 @@
+# Can every count agree when no point does?
+
+One region accepts 00 and 11. The other accepts 01 and 10. Inspect the first bit alone. Each region shows one zero and one one. Inspect the second bit alone and you get exactly the same answer. Try to choose a whole point and there is no choice both regions accept.
+
+What disappeared was whether the bits agree. The two regions impose opposite equations on the very same coordinates.
+
+```
+A    x1 ⊕ x2 = 0    {00, 11}
+C    x1 ⊕ x2 = 1    {01, 10}
+XOR        0 = 1    no shared point
+```
+
+Two bits are minimal for disjoint nonempty sets with equal per-bit counts. At width one the per-bit counts give the whole set. At width three the effect survives looking at any pair of bits. Even vertices 000, 011, 101, 110 and odd vertices 001, 010, 100, 111 each show every two-bit pattern once.
+
+# The only way to disagree this completely
+
+For k ≥ 1 let A and C be nonempty disjoint subsets of {0,1}ᵏ. For every coordinate i, delete i and count how many points in each set give each remaining tuple. If those two count functions agree for every i, then A and C are exactly the even and odd parity halves of the full cube, in either order. Conversely, the two halves agree on every proper coordinate projection, including multiplicities.
+
+Proof. Write d(b) = 1_A(b) − 1_C(b). Fixing all coordinates except i leaves a two-point fiber. The count equality on this fiber says
+
+```
+d(b) + d(b ⊕ eᵢ) = 0.
+```
+
+Each edge therefore reverses the sign of d. A path from the zero vertex to b flips one bit for each 1 in b, so d(b) = d(0) · (−1)^(sum of the bits of b). Nonemptiness and disjointness rule out d identically zero. Since these are sets, d(0) must be +1 or −1. Every vertex is accounted for.
+
+For the converse, fix r < k visible coordinates. Flipping one hidden bit pairs the even and odd completions. Of 2^(k−r) completions, exactly 2^(k−r−1) lie on each side. This proves both directions.
+
+At k = 1 the omitted-coordinate table records only total size. That differs from keeping the single bit. For overlapping sets the additional possibility is A = C. For integer multiplicities only the difference is forced to be a constant times parity. The two sides may share mass. Matching single-bit counts alone at higher widths does not give the hypothesis.
+
+# What has to cross the boundary?
+
+Let B name the shared variables. Let H and J be disjoint private variables, also disjoint from B. A consists of the b for which F(b,h) holds for some h. Define C from G(b,j) the same way. A caller can pin values on B. The join succeeds exactly when a point in A ∩ C obeys those pins. The two private witnesses then coexist. Counts here count distinct shared points, regardless of how many witnesses a point has.
+
+For a parity half, retain the named mask and right-hand side. A bare parity value loses which coordinates participate. A boundary-only CNF with no auxiliary variables needs exactly 2^(k−1) distinct full-width clauses in a minimum representation. A non-tautological shorter clause would exclude a subcube containing both parities. Each full-width clause excludes only one point, and excluding every opposite point suffices. This bound is specific to that representation.
+
+# When elimination works
+
+The split is supplied. The recognizer groups clauses by variable support of width at most four. Each group must be completely covered by one or both full XOR encodings. Both opposite encodings on one support give a contradiction. Missing rows, unmatched extra clauses, unsupported widths, empty clauses and unsupported literal forms can cause a decline. Declining establishes no semantic classification of the region.
+
+On accepted input, eliminate private pivots over GF(2). Each pivot row solves for one private variable given the others. XORing it out leaves exactly the conditions for an extension, since reversing the saved rows reconstructs those variables. Keep the boundary rows on the original variable names, their source combinations and the lifting rows. Join both bases with the pins. A derived 0 = 1 certifies incompatibility. Otherwise reverse the frames and check the full assignment against the input clauses and pins.
+
+A second method asks whether a specific left point extends on the right. A failed query must give a boundary clause derived by resolution from the right alone. It excludes that point without losing any possible join. Repeating terminates because the boundary is finite. On opposite parity halves without pins, every such blocker excludes just one point. All 2^(k−1) left points must be tried. A useful failure explains why the type of question matters.
+
+# What the replay checked
+
+There were 91 region pairs and 1,307 caller queries, including repeated pin patterns. The 79 small pairs comprised 18 parity pairs, 32 seeded affine pairs, 24 seeded CNF pairs and five controls. Each received both ordinary methods. Twelve larger chains received three pin patterns each and only the affine method. Recognition accepted 65 pairs and declined 26.
+
+```
+Method               SAT   UNSAT   Total
+Direct scan-DPLL     471     800   1,271
+Question + blocker   471     800   1,271
+Affine               404     679   1,083
+All deliveries     1,346   2,279   3,625
+```
+
+A delivery is one method's answer to one query. The source checker exhaustively projected 71 cases and analytically checked 30 parity chains, with ten cases in both groups. It checked 14,044 local truth vectors, 2,440 boundary truth vectors, 35,756 block truth vectors and 4,450 source equations. Its 5,092 provenance rows required 703,015 equation reads. It checked 3,018 blocker certificates among 3,489 questions and visited 74,386 resolution nodes, including 47,765 resolution steps.
+
+The additional audit directly compared disjoint sets among all 273 nonempty relations at widths one through three. Each width had one unordered collision, precisely the parity pair. It also projected both sources of all 79 small pairs by direct enumeration, checked the left and right membership of every question and tested each learned blocker against every right point. The 1,307 queries include 1,219 distinct case and pin combinations.
+
+# The cost behind one XOR
+
+In the unpinned opposite chains, the ten-bit case took 512 blockers or 14 extraction XORs followed by one join XOR. At 512 bits the two sources together had 4,080 clauses. Recognition read 12,240 literals in 1,020 groups and tested 8,160 expected rows. Preparing the bases used 1,020 pivot tests, 259,590 row-incidence tests and 1,018 row XORs. The join still used 512 pivot tests, one incidence test and one wide XOR. Estimated mask work was 16,767 words in preparation and 16 in the join. For each row XOR the counter takes the wider of the variable and provenance masks and rounds up to 64-bit words. Both masks are processed, so this estimate understates their combined width. It measures neither memory traffic nor elapsed time. The compatible unpinned companion used 1,019 lift rows.
+
+The 2^511 clauses per flat 512-bit region are a theoretical comparison. No such expansion or large ordinary run was attempted. Questions, wide XORs and verification steps have different costs. These counts establish no timing advantage, general recognition procedure, solver ranking or P versus NP conclusion.
+
+# Evidence and provenance
+
+Stone 005, version 3, already treats exact projection across disjoint private interfaces and reuse of checked relations. The question here is more specific. If all leave-one-out counts agree, what can two disjoint sets possibly be? The sign change across each edge forces the answer.
+
+The proof above stands independently of the finite runs. The original checker and experiment files accompany the recorded evidence and verification counts. The additional audit includes the complete unpinned series. Run check.py and audit.py with Python 3.10 or later and assertions enabled. Run experiment.py only in a separate working copy because it writes evidence.json.
+
+This is an independent reconstruction prompted by a reported rejection of separate counts in THE OPEN GATE 001. Drago’s full review was unavailable. The examples, assumptions and proof here belong to this reconstruction. No historical priority or independent endorsement is claimed.
+
+Which other mixed constraints admit a compact, checkable description, and when is looking for one worth the cost?

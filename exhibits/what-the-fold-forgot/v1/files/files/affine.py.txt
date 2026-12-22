@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""Recognize complete small parity blocks from literal CNF, eliminate private bits,
+retain exact affine boundary constraints and source equation provenance, join/lift.
+No projected truth table is used. Non-affine input is declined, never approximated.
+"""
+from itertools import product
+from collections import defaultdict,Counter
+
+class Declined(Exception):pass
+
+def bit(v):return 1<<(v-1)
+def norm(c):return tuple(sorted(set(c),key=lambda l:(abs(l),l)))
+def vs(mask):
+ while mask:
+  low=mask&-mask;yield low.bit_length();mask^=low
+
+def encode(V,rhs):
+ return [list(-v if b else v for v,b in zip(V,z)) for z in product((0,1),repeat=len(V)) if sum(z)%2!=rhs]
+
+def recognize(F,region,start,w):
+ groups=defaultdict(dict)
+ for i,c in enumerate(F):
+  w['recognition_clause_reads']+=1;w['recognition_literal_reads']+=len(c)
+  n=norm(c)
+  if not n or len(n)>4 or len(n)!=len(c) or any(l==0 or -l in n for l in n):raise Declined('unsupported normalization/width/empty clause')
+  key=tuple(sorted(abs(l) for l in n));groups[key].setdefault(n,[]).append(i)
+ eqs=[]
+ for V,rows in sorted(groups.items()):
+  w['recognition_groups']+=1;found=[];union=set()
+  for rhs in (0,1):
+   forbidden={norm(c) for c in encode(V,rhs)};w['recognition_expected_rows']+=len(forbidden)
+   if forbidden<=rows.keys():
+    union|=forbidden;fids=sorted(i for c in forbidden for i in rows[c]);found.append((rhs,fids))
+  if union!=rows.keys() or not found:raise Declined('incomplete parity block or additional nonaffine clause on support '+str(V))
+  mask=sum(bit(v) for v in V)
+  for rhs,fids in found: eqs.append({'id':start+len(eqs),'region':region,'vars':list(V),'rhs':rhs,'source_ids':fids,'mask':mask})
+ return eqs
+
+def row(e):return (e['mask'],e['rhs'],1<<e['id'])
+
+def xor(a,b,w):
+ w['row_xors']+=1;w['mask_word_estimate']+=(max(a[0].bit_length(),b[0].bit_length(),a[2].bit_length(),b[2].bit_length())+63)//64
+ return (a[0]^b[0],a[1]^b[1],a[2]^b[2])
+
+def eliminate(rows,columns,w):
+ # Each pivot row is retained as a triangular lifting frame. This operation
+ # removes only chosen coordinates from the active relation (existential image).
+ R=list(rows);frames=[]
+ for v in columns:
+  found=None;bv=bit(v)
+  for i,r in enumerate(R):
+   w['pivot_tests']+=1
+   if r[0]&bv:found=i;break
+  if found is None:continue
+  p=R.pop(found);frames.append((v,p));out=[]
+  for r in R:
+   w['row_incidence_tests']+=1
+   out.append(xor(r,p,w) if r[0]&bv else r)
+  R=out
+ return R,frames
+
+def reduce_boundary(rows,B,w):
+ remaining,frames=eliminate(rows,B,w)
+ # Rows with 0=0 disappear; a 0=1 cert is the entire empty relation.
+ assert all(not r[0] for r in remaining)
+ bad=next((r for r in remaining if r[1]),None)
+ return [bad] if bad is not None else [r for _,r in frames]
+
+def prepare(F,region,B,private,start,w):
+ eqs=recognize(F,region,start,w)
+ scope=set(B)|set(private);assert not set(B)&set(private)
+ assert all(set(e['vars'])<=scope for e in eqs)
+ active,frames=eliminate([row(e) for e in eqs],private,w)
+ assert all(set(vs(r[0]))<=set(B) for r in active)
+ basis=reduce_boundary(active,B,w)
+ return eqs,basis,frames
+
+def lift(frames,A,w):
+ for v,r in reversed(frames):
+  assert not A&bit(v) # caller initializes all free coordinates to zero
+  val=(r[1]^((r[0]&A).bit_count()%2));w['lift_rows']+=1
+  if val:A|=bit(v)
+ return A
+
+def solve_join(L,R,B,pins,framesL,framesR,eqs,w):
+ pin_eqs=[{'id':len(eqs)+i,'region':'caller','vars':[abs(l)],'rhs':int(l>0),'mask':bit(abs(l)),'source_ids':[]} for i,l in enumerate(pins)]
+ remaining,join_frames=eliminate(list(L)+list(R)+[row(e) for e in pin_eqs],B,w)
+ bad=next((r for r in remaining if r[0]==0 and r[1]),None)
+ assert all(r[0]==0 for r in remaining)
+ if bad:return {'sat':False,'xor_certificate':bad[2],'caller_equations':pin_eqs}
+ A=lift(join_frames,0,w);A=lift(framesL,A,w);A=lift(framesR,A,w)
+ return {'sat':True,'assignment_mask':A,'caller_equations':pin_eqs}
+
+def chain(B,hidden,charge):
+ # exactly one parity relation on B, using width<=3 blocks on private running bits
+ if len(B)<=3:return encode(B,charge)
+ assert len(hidden)==len(B)-3
+ E=[([B[0],B[1],hidden[0]],0)]
+ for j in range(1,len(hidden)):E.append(([hidden[j-1],B[j+1],hidden[j]],0))
+ E.append(([hidden[-1],B[-2],B[-1]],charge))
+ return [c for V,rhs in E for c in encode(V,rhs)]

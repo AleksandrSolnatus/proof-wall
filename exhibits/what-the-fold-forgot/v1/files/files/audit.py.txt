@@ -1,0 +1,102 @@
+"""Bounded cross-check of the recorded examples. Python 3.10+, standard library."""
+from collections import Counter
+from itertools import combinations, product
+from pathlib import Path
+import json, sys
+if not __debug__:
+    raise SystemExit("Assertions required. Remove -O or PYTHONOPTIMIZE.")
+base = Path(__file__).parent
+data = json.loads((base/'evidence.json').read_bytes())
+receipt = json.loads((base/'verification.json').read_bytes())
+assert (len(data['small']),len(data['scale'])) == (79,12)
+
+# Compare all disjoint pairs directly. No signature grouping or solver imports.
+def project(S, keep):
+    return Counter(tuple(p[i] for i in keep) for p in S)
+examples = []
+for k in range(1,5):
+    V = list(product((0,1),repeat=k))
+    E = {p for p in V if sum(p)%2 == 0}
+    O = set(V) - E
+    for r in range(k):
+        for keep in combinations(range(k),r):
+            assert project(E,keep) == project(O,keep) == Counter(
+                {p:2**(k-r-1) for p in product((0,1), repeat=r)})
+    assert not E & O
+    if k == 4:
+        break
+    S = [set(s) for n in range(1,len(V)+1) for s in combinations(V,n)]
+    collisions = []
+    for a,c in combinations(S,2):
+        if a & c:
+            continue
+        if all(project(a,J)==project(c,J) for J in combinations(range(k), k-1)):
+            collisions.append((a,c))
+    assert len(collisions)==1 and collisions[0] in ((E,O),(O,E))
+    assert (project(E,[0]) == project(O,[0])) == (k>1)
+    examples.append(dict(width=k,nonempty_sets=len(S),unordered_collisions=len(collisions),
+                         even=sorted(''.join(map(str,p)) for p in E),
+                         odd=sorted(''.join(map(str,p)) for p in O)))
+
+def projection(F,B,H):
+    rows = set()
+    for z in product((0,1), repeat=len(B)+len(H)):
+        truth = {v if b else -v for v,b in zip(B+H,z)}
+        if all(truth.intersection(clause) for clause in F):
+            rows.add(frozenset(truth.intersection(set(B) | {-v for v in B})))
+    return rows
+
+arms=Counter()
+costs=[]
+nqueries=unique=blocked=left_checks=0
+for size in ('small','scale'):
+    for rec in data[size]:
+        c,a=rec['case'],rec['affine']
+        B,P=c['B'],c['pins']
+        k=len(B)
+        nqueries+=len(P)
+        unique+=len(set(map(tuple,P)))
+        assert all(len(set(map(abs,p)))==len(p) and set(map(abs,p))<=set(B) for p in P)
+        if size=='small':
+            assert len(rec['ordinary'])==len(P)
+            assert all(set(z)=={'direct','question'} for z in rec['ordinary'])
+            L=projection(c['F'],B,c['H'])
+            R=projection(c['G'],B,c['J'])
+        else:
+            assert 'ordinary' not in rec and a['accepted'] and c['kind']=='parity'
+            assert P==[[],[1],[-1]]
+        if a['accepted']:
+            assert len(a['queries'])==len(P)
+        for i,pins in enumerate(P):
+            ans = any(set(pins)<=s for s in L&R) if size=='small' else c['charge']==0
+            entries = dict(rec['ordinary'][i]) if size=='small' else {}
+            if a['accepted']:
+                entries['affine']=a['queries'][i]
+            for arm,z in entries.items():
+                assert z['sat'] is ans
+                arms[arm+('_sat' if ans else '_unsat')]+=1
+            if size=='small':
+                for q in entries['question']['questions']:
+                    tup=frozenset(v if (q['boundary_mask']>>(v-1))&1 else -v for v in B)
+                    assert tup in L and set(pins)<=tup
+                    assert (tup in R)==(q['answer']=='SAT')
+                    left_checks+=1
+                    if q['answer']=='UNSAT':
+                        assert not tup.intersection(q['blocker'])
+                        assert all(r.intersection(q['blocker']) for r in R)
+                        blocked+=1
+            if c['kind']=='parity' and c['charge']==1 and pins==[]:
+                count=len(entries['question']['blockers']) if size=='small' else None
+                if size=='small':
+                    assert count==2**(k-1)
+                prep=a['prep_work']
+                join=entries['affine']['work']
+                assert prep.get('row_xors',0)==2*max(k-3,0) and join['row_xors']==1
+                costs.append(dict(bits=k,source_clauses=len(c['F'])+len(c['G']),
+                                  blockers=count,extraction=prep,join=join))
+assert (nqueries,unique,sum(arms.values()),left_checks,blocked)==(1307,1219,3625,3489,3018)
+assert sum(arms.values())==receipt['counts']['deliveries']
+assert [r['bits'] for r in costs]==[*range(2,11),16,32,64,128,256,512]
+print(json.dumps(dict(examples=examples,projection_pairs_checked=79,queries=nqueries,
+    distinct_case_pin_pairs=unique,deliveries_by_arm=arms,deliveries=sum(arms.values()),
+    question_memberships=left_checks,blocker_checks=blocked,opposite_unpinned=costs),indent=2))

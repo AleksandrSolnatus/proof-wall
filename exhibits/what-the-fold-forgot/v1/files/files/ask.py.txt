@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""Demand-driven joint compatibility for arbitrary CNF. Each failed local
+question returns a resolution-derived clause over the separator, not a table.
+Exact but can ask exponentially many questions. Reference scan-DPLL only.
+"""
+from collections import Counter
+
+def norm(c):return tuple(sorted(set(c),key=lambda l:(abs(l),l)))
+class Engine:
+ def __init__(self,F):
+  self.F=[norm(c) for c in F];self.C=list(self.F);self.nodes=[{'source':i,'clause':list(c)} for i,c in enumerate(self.F)];self.w=Counter()
+  assert all(all(l and -l not in c for l in c) for c in self.F)
+ def resolve(self,i,j,v):
+  a,b=self.C[i],self.C[j]
+  if -v in a and v in b:i,j=j,i;a,b=b,a
+  assert v in a and -v in b
+  z=norm(set(a+b)-{v,-v});assert all(-l not in z for l in z)
+  k=len(self.nodes);self.nodes.append({'clause':list(z),'left':i,'right':j,'pivot':v});self.C.append(z);self.w['resolution_steps']+=1;return k
+ def node(self,ids,A):
+  self.w['search_nodes']+=1;units={};active=set();live=[]
+  for i in ids:
+   self.w['row_scans']+=1;r=[];sat=False
+   for l in self.C[i]:
+    self.w['literal_reads']+=1
+    if abs(l) in A:
+     if A[abs(l)]==(l>0):sat=True;break
+    else:r.append(l)
+   if sat:continue
+   if not r:return False,i
+   live.append(i);active.update(abs(l) for l in r)
+   if len(r)==1:units.setdefault(r[0],i)
+  if not live:return True,dict(A)
+  if units:
+   l=min(units,key=lambda l:(abs(l),l));self.w['units']+=1;sat,a=self.node(live,A|{abs(l):l>0})
+   if sat:return sat,a
+   return False,self.resolve(units[l],a,abs(l)) if -l in self.C[a] else a
+  v=min(active);self.w['branches']+=1;sat,a=self.node(live,A|{v:False})
+  if sat:return sat,a
+  if v not in self.C[a]:return False,a
+  sat,b=self.node(live,A|{v:True})
+  if sat:return sat,b
+  if -v not in self.C[b]:return False,b
+  return False,self.resolve(a,b,v)
+ def proof(self,root):
+  seen=set();S=[root]
+  while S:
+   i=S.pop()
+   if i in seen:continue
+   seen.add(i);a=self.nodes[i]
+   if 'left'in a:S.extend((a['left'],a['right']))
+  remap={j:i for i,j in enumerate(sorted(seen))};proof=[]
+  for j in sorted(seen):
+   a=dict(self.nodes[j])
+   if 'left'in a:a.update(left=remap[a['left']],right=remap[a['right']])
+   proof.append(a)
+  return {'proof':proof,'root':remap[root]}
+ def joint(self,n,pins):
+  A={abs(l):l>0 for l in pins};sat,res=self.node(list(range(len(self.F))),A)
+  if sat:return {'sat':True,'assignment_mask':sum(1<<(v-1) for v,b in res.items() if b)}
+  assert all(-l in pins for l in self.C[res]);return {'sat':False,**self.proof(res)}
+ def questions(self,n,split,B,pins):
+  left=list(range(split));right=list(range(split,len(self.F)));P={abs(l):l>0 for l in pins};asked=[];blockers=[];seen=set()
+  while True:
+   sat,a=self.node(left,P)
+   if not sat:
+    assert all(-l in pins for l in self.C[a]);return {'sat':False,**self.proof(a),'questions':asked,'blockers':blockers}
+   boundary={v:a.get(v,False) for v in B};key=sum(1<<(v-1) for v,b in boundary.items() if b)
+   assert key not in seen;seen.add(key);self.w['questions']+=1
+   sat,b=self.node(right,boundary)
+   if sat:
+    asked.append({'boundary_mask':key,'answer':'SAT'});values=a|b|boundary
+    return {'sat':True,'assignment_mask':sum(1<<(v-1) for v,val in values.items() if val),'questions':asked,'blockers':blockers}
+   z=self.C[b];assert all(abs(l) in B and boundary[abs(l)]!=(l>0) for l in z)
+   assert b not in left
+   receipt={'boundary_mask':key,'answer':'UNSAT','blocker':list(z),'certificate':self.proof(b)};asked.append(receipt);blockers.append(list(z));self.w['blockers']+=1;left.append(b)

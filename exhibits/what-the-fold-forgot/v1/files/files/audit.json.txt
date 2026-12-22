@@ -1,0 +1,370 @@
+{
+  "examples": [
+    {
+      "width": 1,
+      "nonempty_sets": 3,
+      "unordered_collisions": 1,
+      "even": [
+        "0"
+      ],
+      "odd": [
+        "1"
+      ]
+    },
+    {
+      "width": 2,
+      "nonempty_sets": 15,
+      "unordered_collisions": 1,
+      "even": [
+        "00",
+        "11"
+      ],
+      "odd": [
+        "01",
+        "10"
+      ]
+    },
+    {
+      "width": 3,
+      "nonempty_sets": 255,
+      "unordered_collisions": 1,
+      "even": [
+        "000",
+        "011",
+        "101",
+        "110"
+      ],
+      "odd": [
+        "001",
+        "010",
+        "100",
+        "111"
+      ]
+    }
+  ],
+  "projection_pairs_checked": 79,
+  "queries": 1307,
+  "distinct_case_pin_pairs": 1219,
+  "deliveries_by_arm": {
+    "direct_sat": 471,
+    "question_sat": 471,
+    "affine_sat": 404,
+    "direct_unsat": 800,
+    "question_unsat": 800,
+    "affine_unsat": 679
+  },
+  "deliveries": 3625,
+  "question_memberships": 3489,
+  "blocker_checks": 3018,
+  "opposite_unpinned": [
+    {
+      "bits": 2,
+      "source_clauses": 4,
+      "blockers": 2,
+      "extraction": {
+        "recognition_clause_reads": 4,
+        "recognition_literal_reads": 8,
+        "recognition_groups": 2,
+        "recognition_expected_rows": 8,
+        "pivot_tests": 2
+      },
+      "join": {
+        "pivot_tests": 2,
+        "row_incidence_tests": 1,
+        "row_xors": 1,
+        "mask_word_estimate": 1
+      }
+    },
+    {
+      "bits": 3,
+      "source_clauses": 8,
+      "blockers": 4,
+      "extraction": {
+        "recognition_clause_reads": 8,
+        "recognition_literal_reads": 24,
+        "recognition_groups": 2,
+        "recognition_expected_rows": 16,
+        "pivot_tests": 2
+      },
+      "join": {
+        "pivot_tests": 3,
+        "row_incidence_tests": 1,
+        "row_xors": 1,
+        "mask_word_estimate": 1
+      }
+    },
+    {
+      "bits": 4,
+      "source_clauses": 16,
+      "blockers": 8,
+      "extraction": {
+        "recognition_clause_reads": 16,
+        "recognition_literal_reads": 48,
+        "recognition_groups": 4,
+        "recognition_expected_rows": 32,
+        "pivot_tests": 4,
+        "row_incidence_tests": 2,
+        "row_xors": 2,
+        "mask_word_estimate": 2
+      },
+      "join": {
+        "pivot_tests": 4,
+        "row_incidence_tests": 1,
+        "row_xors": 1,
+        "mask_word_estimate": 1
+      }
+    },
+    {
+      "bits": 5,
+      "source_clauses": 24,
+      "blockers": 16,
+      "extraction": {
+        "recognition_clause_reads": 24,
+        "recognition_literal_reads": 72,
+        "recognition_groups": 6,
+        "recognition_expected_rows": 48,
+        "pivot_tests": 6,
+        "row_incidence_tests": 6,
+        "row_xors": 4,
+        "mask_word_estimate": 4
+      },
+      "join": {
+        "pivot_tests": 5,
+        "row_incidence_tests": 1,
+        "row_xors": 1,
+        "mask_word_estimate": 1
+      }
+    },
+    {
+      "bits": 6,
+      "source_clauses": 32,
+      "blockers": 32,
+      "extraction": {
+        "recognition_clause_reads": 32,
+        "recognition_literal_reads": 96,
+        "recognition_groups": 8,
+        "recognition_expected_rows": 64,
+        "pivot_tests": 8,
+        "row_incidence_tests": 12,
+        "row_xors": 6,
+        "mask_word_estimate": 6
+      },
+      "join": {
+        "pivot_tests": 6,
+        "row_incidence_tests": 1,
+        "row_xors": 1,
+        "mask_word_estimate": 1
+      }
+    },
+    {
+      "bits": 7,
+      "source_clauses": 40,
+      "blockers": 64,
+      "extraction": {
+        "recognition_clause_reads": 40,
+        "recognition_literal_reads": 120,
+        "recognition_groups": 10,
+        "recognition_expected_rows": 80,
+        "pivot_tests": 10,
+        "row_incidence_tests": 20,
+        "row_xors": 8,
+        "mask_word_estimate": 8
+      },
+      "join": {
+        "pivot_tests": 7,
+        "row_incidence_tests": 1,
+        "row_xors": 1,
+        "mask_word_estimate": 1
+      }
+    },
+    {
+      "bits": 8,
+      "source_clauses": 48,
+      "blockers": 128,
+      "extraction": {
+        "recognition_clause_reads": 48,
+        "recognition_literal_reads": 144,
+        "recognition_groups": 12,
+        "recognition_expected_rows": 96,
+        "pivot_tests": 12,
+        "row_incidence_tests": 30,
+        "row_xors": 10,
+        "mask_word_estimate": 10
+      },
+      "join": {
+        "pivot_tests": 8,
+        "row_incidence_tests": 1,
+        "row_xors": 1,
+        "mask_word_estimate": 1
+      }
+    },
+    {
+      "bits": 9,
+      "source_clauses": 56,
+      "blockers": 256,
+      "extraction": {
+        "recognition_clause_reads": 56,
+        "recognition_literal_reads": 168,
+        "recognition_groups": 14,
+        "recognition_expected_rows": 112,
+        "pivot_tests": 14,
+        "row_incidence_tests": 42,
+        "row_xors": 12,
+        "mask_word_estimate": 12
+      },
+      "join": {
+        "pivot_tests": 9,
+        "row_incidence_tests": 1,
+        "row_xors": 1,
+        "mask_word_estimate": 1
+      }
+    },
+    {
+      "bits": 10,
+      "source_clauses": 64,
+      "blockers": 512,
+      "extraction": {
+        "recognition_clause_reads": 64,
+        "recognition_literal_reads": 192,
+        "recognition_groups": 16,
+        "recognition_expected_rows": 128,
+        "pivot_tests": 16,
+        "row_incidence_tests": 56,
+        "row_xors": 14,
+        "mask_word_estimate": 14
+      },
+      "join": {
+        "pivot_tests": 10,
+        "row_incidence_tests": 1,
+        "row_xors": 1,
+        "mask_word_estimate": 1
+      }
+    },
+    {
+      "bits": 16,
+      "source_clauses": 112,
+      "blockers": null,
+      "extraction": {
+        "recognition_clause_reads": 112,
+        "recognition_literal_reads": 336,
+        "recognition_groups": 28,
+        "recognition_expected_rows": 224,
+        "pivot_tests": 28,
+        "row_incidence_tests": 182,
+        "row_xors": 26,
+        "mask_word_estimate": 26
+      },
+      "join": {
+        "pivot_tests": 16,
+        "row_incidence_tests": 1,
+        "row_xors": 1,
+        "mask_word_estimate": 1
+      }
+    },
+    {
+      "bits": 32,
+      "source_clauses": 240,
+      "blockers": null,
+      "extraction": {
+        "recognition_clause_reads": 240,
+        "recognition_literal_reads": 720,
+        "recognition_groups": 60,
+        "recognition_expected_rows": 480,
+        "pivot_tests": 60,
+        "row_incidence_tests": 870,
+        "row_xors": 58,
+        "mask_word_estimate": 85
+      },
+      "join": {
+        "pivot_tests": 32,
+        "row_incidence_tests": 1,
+        "row_xors": 1,
+        "mask_word_estimate": 1
+      }
+    },
+    {
+      "bits": 64,
+      "source_clauses": 496,
+      "blockers": null,
+      "extraction": {
+        "recognition_clause_reads": 496,
+        "recognition_literal_reads": 1488,
+        "recognition_groups": 124,
+        "recognition_expected_rows": 992,
+        "pivot_tests": 124,
+        "row_incidence_tests": 3782,
+        "row_xors": 122,
+        "mask_word_estimate": 303
+      },
+      "join": {
+        "pivot_tests": 64,
+        "row_incidence_tests": 1,
+        "row_xors": 1,
+        "mask_word_estimate": 2
+      }
+    },
+    {
+      "bits": 128,
+      "source_clauses": 1008,
+      "blockers": null,
+      "extraction": {
+        "recognition_clause_reads": 1008,
+        "recognition_literal_reads": 3024,
+        "recognition_groups": 252,
+        "recognition_expected_rows": 2016,
+        "pivot_tests": 252,
+        "row_incidence_tests": 15750,
+        "row_xors": 250,
+        "mask_word_estimate": 1119
+      },
+      "join": {
+        "pivot_tests": 128,
+        "row_incidence_tests": 1,
+        "row_xors": 1,
+        "mask_word_estimate": 4
+      }
+    },
+    {
+      "bits": 256,
+      "source_clauses": 2032,
+      "blockers": null,
+      "extraction": {
+        "recognition_clause_reads": 2032,
+        "recognition_literal_reads": 6096,
+        "recognition_groups": 508,
+        "recognition_expected_rows": 4064,
+        "pivot_tests": 508,
+        "row_incidence_tests": 64262,
+        "row_xors": 506,
+        "mask_word_estimate": 4287
+      },
+      "join": {
+        "pivot_tests": 256,
+        "row_incidence_tests": 1,
+        "row_xors": 1,
+        "mask_word_estimate": 8
+      }
+    },
+    {
+      "bits": 512,
+      "source_clauses": 4080,
+      "blockers": null,
+      "extraction": {
+        "recognition_clause_reads": 4080,
+        "recognition_literal_reads": 12240,
+        "recognition_groups": 1020,
+        "recognition_expected_rows": 8160,
+        "pivot_tests": 1020,
+        "row_incidence_tests": 259590,
+        "row_xors": 1018,
+        "mask_word_estimate": 16767
+      },
+      "join": {
+        "pivot_tests": 512,
+        "row_incidence_tests": 1,
+        "row_xors": 1,
+        "mask_word_estimate": 16
+      }
+    }
+  ]
+}

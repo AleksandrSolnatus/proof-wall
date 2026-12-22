@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+from pathlib import Path
+from itertools import product,combinations
+from collections import Counter
+from time import perf_counter_ns
+import random,json
+import affine
+from ask import Engine
+HERE=Path(__file__).parent
+
+def maskbits(vs,A):return tuple(int(bool(A&affine.bit(v))) for v in vs)
+def true_clause(c,A):return any(bool(A&affine.bit(abs(l)))==(l>0) for l in c)
+def prepare_case(k,name,F,G,H,J,pins,**kw):return {'name':name,'B':list(range(1,k+1)),'H':list(H),'J':list(J),'F':F,'G':G,'pins':pins,'n':max([k]+list(H)+list(J)),**kw}
+def seeded_pins(k,seed):
+ r=random.Random(seed);V=list(range(1,k+1));out=[[],V,[-v for v in V]]
+ for _ in range(6):out.append(sorted([v*r.choice((-1,1)) for v in r.sample(V,r.randrange(k+1))],key=abs))
+ return out
+
+def chain_case(k,charge,all_queries=False):
+ B=list(range(1,k+1));s=max(0,k-3);H=list(range(k+1,k+s+1));J=list(range(k+s+1,k+2*s+1))
+ pins=[[v*p for v,p in zip(B,z) if p] for z in product((-1,0,1),repeat=k)] if all_queries else seeded_pins(k,61000+k+charge)
+ return prepare_case(k,f'parity-{k}-{charge}',affine.chain(B,H,0),affine.chain(B,J,charge),H,J,pins,kind='parity',charge=charge)
+def affine_case(k,seed):
+ r=random.Random(seed);B=list(range(1,k+1));H=[k+1,k+2];J=[k+3,k+4]
+ def make(V):
+  E=[];seen=set()
+  for _ in range(r.randint(3,7)):
+   w=r.choice((2,3,4));z=tuple(sorted(r.sample(V,w)))
+   if z in seen:continue
+   seen.add(z);E.extend(affine.encode(z,r.randrange(2)))
+  return E
+ return prepare_case(k,f'affine-{k}-{seed}',make(B+H),make(B+J),H,J,seeded_pins(k,seed+50000),kind='random-affine')
+def cnf_case(k,seed):
+ r=random.Random(seed);B=list(range(1,k+1));H=[k+1,k+2];J=[k+3,k+4]
+ def make(V):
+  E=[];seen=set();m=r.randint(8,18)
+  while len(E)<m:
+   w=r.choice((2,3,4));z=tuple(v*r.choice((-1,1)) for v in sorted(r.sample(V,w)))
+   if z in seen:continue
+   seen.add(z);E.append(list(z))
+  return E
+ return prepare_case(k,f'cnf-{k}-{seed}',make(B+H),make(B+J),H,J,seeded_pins(k,seed+70000),kind='random-cnf')
+
+def run_case(c,ask=True):
+ B,H,J,F,G=c['B'],c['H'],c['J'],c['F'],c['G'];record={'case':c};work=Counter();t=perf_counter_ns()
+ try:
+  E,L,LF=affine.prepare(F,'left',B,H,0,work);Q,R,RF=affine.prepare(G,'right',B,J,len(E),work);eqs=E+Q
+  prep=perf_counter_ns()-t;queries=[]
+  for pins in c['pins']:
+   w=Counter();start=perf_counter_ns();a=affine.solve_join(L,R,B,pins,LF,RF,eqs,w);a['work']=dict(w);a['ns']=perf_counter_ns()-start;queries.append(a)
+  record['affine']={'accepted':True,'equations':eqs,'L':L,'R':R,'LF':LF,'RF':RF,'prep_work':dict(work),'prep_ns':prep,'queries':queries}
+ except affine.Declined as e:record['affine']={'accepted':False,'reason':str(e),'prep_work':dict(work),'prep_ns':perf_counter_ns()-t}
+ if ask:
+  out=[]
+  for pins in c['pins']:
+   a={}
+   for arm in ('direct','question'):
+    t=perf_counter_ns();engine=Engine(F+G);r=engine.joint(c['n'],pins) if arm=='direct' else engine.questions(c['n'],len(F),B,pins);r['work']=dict(engine.w);r['ns']=perf_counter_ns()-t;a[arm]=r
+   assert a['direct']['sat']==a['question']['sat']
+   if record['affine']['accepted']:assert record['affine']['queries'][len(out)]['sat']==a['direct']['sat']
+   out.append(a)
+  record['ordinary']=out
+ return record
+
+def main():
+ cases=[]
+ for k in (2,3,4,5):
+  for ch in (0,1):cases.append(chain_case(k,ch,True))
+ for k in (6,7,8,9,10):
+  for ch in (0,1):
+   c=chain_case(k,ch);c['pins']=[[],[1],[-1]];cases.append(c)
+ for k in (3,4,5,6):
+  for seed in range(8):cases.append(affine_case(k,21000+100*k+seed))
+ for k in (3,4,5):
+  for seed in range(8):cases.append(cnf_case(k,39000+100*k+seed))
+ # Nonaffine, empty, private-only UNSAT and duplicated/complete dual-parity controls.
+ cases.append(prepare_case(2,'non-affine-OR',[[1,2]],[[-1,-2]],[],[],[[],[1],[-1],[1,2],[-1,-2]],kind='nonaffine'))
+ cases.append(prepare_case(2,'both-parity-blocks',affine.encode([1,2],0)+affine.encode([1,2],1),affine.encode([1,2],0),[],[],[[],[1],[-1]],kind='dual-block'))
+ cases.append(prepare_case(2,'private-conflict',[[3],[-3]],affine.encode([1,2],0),[3],[],[[],[1],[-1]],kind='private-unsat'))
+ cases.append(prepare_case(2,'empty-clause',[[]],[],[],[],[[],[1],[-1]],kind='empty'))
+ cases.append(prepare_case(2,'empty-regions',[],[],[],[],[[],[1],[-1]],kind='empty'))
+ records=[]
+ for i,c in enumerate(cases):
+  records.append(run_case(c));
+  if (i+1)%10==0:print('small cases',i+1,flush=True)
+ # Large source-recognition and affine joining: no table expansion or oracle calls.
+ scale=[]
+ for k in (16,32,64,128,256,512):
+  for ch in (0,1):
+   c=chain_case(k,ch);c['pins']=[[],[1],[-1]];scale.append(run_case(c,ask=False));print('scale',k,ch,flush=True)
+ (HERE/'evidence.json').write_text(json.dumps({'small':records,'scale':scale},separators=(',',':'))+'\n')
+if __name__=='__main__':main()
