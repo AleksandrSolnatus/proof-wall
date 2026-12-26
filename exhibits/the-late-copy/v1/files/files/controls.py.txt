@@ -1,0 +1,37 @@
+"""Check the adjacent shortcut convention and the family of blind continuations."""
+from paper import P,C,ambiguous,grouped,fold,run,reach,network,order_log,histories,winners,check
+
+
+def control():
+    answer=[0,0]
+    for group in ambiguous(grouped(7)).values():
+        x,y=set(),set()
+        for s in group:
+            graph=network(s,P,C)
+            for a,b,t in s.seams:
+                if b==a+1:
+                    graph[a].append((b,t,C))
+                    graph[b].append((a,t,C))
+            left,right=s.launches
+            w=winners((reach(graph,0,left),reach(graph,6,right)))
+            (x if s.path[0]>0 else y).add(w)
+        answer[0]+=int({w[3] for w in x}.isdisjoint(w[3] for w in y))
+        answer[1]+=int(x.isdisjoint(y))
+    check(answer==[4,28])
+    print('Including parallel fast links between touching original neighbors:',answer)
+    count=0
+    for n in range(8,12):
+        stacks=set()
+        for tail in histories(n-6):
+            a,b=[fold(n,start+(-1,1,-1,1)+tail) for start in ((1,-1),(-1,1))]
+            stacks.add(a.stack)
+            ta,tb=run(a),run(b)
+            check(a.stack==b.stack and order_log(a,ta)==order_log(b,tb))
+            check(ta[0][0]+P<a.flips[1][0] and tb[0][0]+P==b.flips[1][0])
+            count+=1
+        check(len(stacks)==len(grouped(n-6)))
+    print('PASS blind-prefix and turnover comparisons on',count,'common suffixes')
+
+
+if __name__=='__main__':
+    control()

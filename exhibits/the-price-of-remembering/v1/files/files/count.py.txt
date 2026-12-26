@@ -1,0 +1,12 @@
+from itertools import product, combinations_with_replacement
+cells=list(product(range(3),repeat=2))
+target=[2,0,1,0,1,2,1,2,0]
+tables=[t for t in product(range(3),repeat=9) if all(t[3*x+y]<=t[3*u+v] for x,y in cells for u,v in cells if x<=u and y<=v)]
+masks=set(sum(1<<i for i in range(9) if t[i]==target[i]) for t in tables)
+print(len(tables),'monotone tables;',len(masks),'distinct correctness masks')
+possible={0}
+for n in range(1,4):
+    possible={m|p for m in masks for p in possible}
+    best=max(m.bit_count() for m in possible)
+    print(n,'messages:',best,'of 9')
+    assert best==6+n

@@ -1,0 +1,35 @@
+## Which clock belongs to the pond?
+
+Watch the water for a few seconds. Time passes on your screen. Has the pond itself taken another step?
+
+A committed tick marks a completed update to the simulated world. A moving display can keep drawing the last completed state. To check continuity, compare records at the same committed tick.
+
+## Three journeys on a Mac
+
+One run went straight through. A second restarted from saved state. A third brought in another client. Each left a digest, a short fingerprint of its saved snapshot, at 35 selected ticks from 30 through 4000. The restarts happened at rest. Some snapshots still had inputs waiting in a queue.
+
+At each of those 35 ticks, all three recorded digests agree. Pick a tick in the comparison and read across the rows. Then move to another tick. The question is whether the journeys agree with one another at that moment. A changing pond can have a different fingerprint at the next moment.
+
+The comparison uses the tick and three digests from each archived checkpoint. The accompanying review also reports that all 42 listed archive hashes matched. That check concerns the files themselves. The experiment sampled 35 checkpoints.
+
+## Another entrance at tick 19
+
+On December 21 a visitor opened a disposable test pond in Safari on a physical iPhone. The visit record identifies Slow Pond, Living Pond, Field notes and Cutaway. It records tick 19 and revision 0. The visit was read-only.
+
+Tick 19 comes before the first Mac comparison. The phone reached the fixture. No full state digest was compared across devices, and the original continuing pond was outside that visit.
+
+## A test for the return journey
+
+- Record the same committed tick and full snapshot digest on the host and phone.
+- Disconnect the phone. Let the host commit another tick and save its digest.
+- Reconnect. Compare the two records at that exact tick. Keep elapsed screen time in a separate field.
+
+If the tick numbers differ, first establish which update each device is showing. If the numbers agree but the digests differ, retain both snapshots and find the first field that changed.
+
+## Read or repeat
+
+Save comparisons.json and compare.py together under those names. Run the command below with assertions enabled. It checks the recorded rows for distinct ordered ticks and agreement across the three digests. It leaves the original simulation and the phone session untouched.
+
+```
+python3 compare.py
+```

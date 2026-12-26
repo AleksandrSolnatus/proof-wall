@@ -1,0 +1,17 @@
+from paper import histories,fold,run,four,P,order_log
+from collections import defaultdict
+from itertools import product
+groups=defaultdict(lambda:[[],[]])
+for h in histories(7):
+    s=fold(7,h)
+    groups[s.stack][h[0]<0].append(s)
+pairs=[(a,b) for a,b in groups.values() if a and b]
+assert (len(groups),len(pairs),sum(len(a)*len(b) for a,b in pairs))==(140,44,212)
+for inclusive,expected in [(False,44),(True,16)]:
+    def bits(s): return four(s,run(s),P,inclusive)
+    resolved=sum(all(bits(x)!=bits(y) for x,y in product(a,b)) for a,b in pairs)
+    assert resolved==expected
+    print('inclusive',inclusive,'resolved',resolved,'of 44 stacks')
+a,b=[fold(8,h+(-1,1,-1,1,1)) for h in [(1,-1),(-1,1)]]
+assert a.stack==b.stack and order_log(a,run(a))==order_log(b,run(b))
+print('Eight panels, equal local orders:',a.stack)

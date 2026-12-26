@@ -1,0 +1,48 @@
+## Three squares decide the price
+
+Take two colors, each chosen from red, pearl and blue, in that order. The row gives the first input and the column gives the second. Your job is to return the color in their square.
+
+```
+        Red   Pearl Blue
+Red     Blue  Red   Pearl
+Pearl   Red   Pearl Blue
+Blue    Pearl Blue  Red
+```
+
+Trace the diagonal from the top left. Both inputs rise together. The required answers go the other way, from blue through pearl to red.
+
+A reader has one rule for each message it can receive. Hold the message fixed. Raising either input may keep the answer level or raise it. This is the monotonicity condition. A separate selector can see both inputs and choose the message freely.
+
+## Why one message covers at most one diagonal square
+
+Suppose a single message got two diagonal squares right. Moving from the earlier square to the later one would raise both inputs and lower the answer. The rule forbids that. Each message can therefore cover at most one of the three diagonal squares.
+
+There are only six other squares. One message can get at most seven answers right. Two messages can get at most eight. Exact agreement needs at least three. Here is how to reach every bound.
+
+## Build the three readers
+
+- One message, 7 of 9. Merge the two inputs. Pearl returns the other input, equal colors stay put, and opposite extremes produce pearl. This gets all six off-diagonal squares and the middle square right.
+- Two messages, 8 of 9. For red with red, ask for a constant blue answer. Use the merge everywhere else. Only blue with blue still fails.
+- Three messages, 9 of 9. Send blue for red with red, red for blue with blue, and pearl everywhere else. Merge the inputs, then merge that result with the message twice.
+
+Try red with red in the last reader. Merging the two reds gives red. The first blue message moves red to pearl. Using that same blue again moves pearl to blue. Everywhere off the diagonal, the pearl message leaves the original merge untouched.
+
+The score gives each pair equal weight. The price counts distinct messages. Selecting a message, computing an answer and storing a physical signal may each have costs of their own.
+
+## What the checks establish
+
+Ceiling.agda proves the fixed-circuit ceiling and exhibits a circuit that reaches it. In ReceiptCount.agda, Lower proves that exact answers require three pairwise distinct diagonal messages. The two-message upper bound follows by the pigeonhole argument above. The file checks the eight successes and the remaining miss separately. It also proves exactness and fixed-message monotonicity for the three-message construction.
+
+A second check ranges over all 19,683 possible answer tables. Of these, 175 are monotone and produce 79 distinct sets of correct squares. Since the selector sees both inputs, it can use any offered table that succeeds on that square. Taking unions of the sets gives the same three optima.
+
+## Read or repeat
+
+The recorded checks appear in check.txt. Save count.py in a fresh folder for the enumeration. Save all nine Agda text files together, removing the final .txt from each listed name. The recorded proof check used Agda 2.6.4.3.
+
+```
+python3 count.py
+agda --safe --no-libraries ReceiptCount.agda
+agda --safe --no-libraries Ceiling.agda
+```
+
+What changes if the selector gets to see only the first color?

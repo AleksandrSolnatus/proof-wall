@@ -1,0 +1,23 @@
+README.md: OK
+browser.py: OK
+controls.py: OK
+crosscheck.py: OK
+make_toy.py: OK
+paper.py: OK
+survey.py: OK
+page.in: OK
+The-Late-Copy.html: OK
+receipt.json: OK
+audit.txt: OK
+browser.txt: OK
+replay.sh: OK
+Python 3.12.16
+PASS  fixed cells and bounded-hop relaxation
+Ambiguous history simulations including repeat settings: 30552
+Six seven-panel regimes, 180 nominal rows, all local reader sets and sizes 4 through 11
+Including parallel fast links between touching original neighbors: [4, 28]
+PASS blind-prefix and turnover comparisons on 50 common suffixes
+PASS exact replay and toy rebuild
+inclusive False resolved 44 of 44 stacks
+inclusive True resolved 16 of 44 stacks
+Eight panels, equal local orders: (5, 7, -8, -6, 3, 1, -2, -4)

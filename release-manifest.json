@@ -1,9 +1,17 @@
 {
-  "exhibits": 57,
+  "exhibits": 60,
   "files": {
     ".nojekyll": {
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "assets/illustrated.css": {
+      "bytes": 1886,
+      "sha256": "73f17c28ce04aa72be2f6df06ecd63bcb358ce280d374164c5e94af4a23b03cc"
+    },
+    "assets/investigations.css": {
+      "bytes": 6195,
+      "sha256": "8443d5076dcadd66d4dc10cf69a2269df1ad46acc256402ca79a002e4102cb56"
     },
     "assets/wall.css": {
       "bytes": 7844,
@@ -1817,6 +1825,42 @@
       "bytes": 4621,
       "sha256": "17b277826d3f34df482888fde12664deb41c1bd96663dea646325b0b09d8e24f"
     },
+    "exhibits/one-pond-two-entrances/v1/exhibit.json": {
+      "bytes": 4372,
+      "sha256": "11b834bd40e3db469db8c8826c938aac20a658cbf29ec6791449281b34c1bb96"
+    },
+    "exhibits/one-pond-two-entrances/v1/explore.js": {
+      "bytes": 10217,
+      "sha256": "2617751d053f56d6f081409a1bded691f8bf216d10377857104ba1eddebae869"
+    },
+    "exhibits/one-pond-two-entrances/v1/files/article.md.txt": {
+      "bytes": 2433,
+      "sha256": "7e1bed336544bd7273b6d562476ba5e91ff10b15ac53dc69b72e375f0aadeb5f"
+    },
+    "exhibits/one-pond-two-entrances/v1/files/files/check.txt.txt": {
+      "bytes": 65,
+      "sha256": "0dd1f4e0e032f051150dd7dabe9584d3ce887a32a5a9879f58a2a9ad7bd2ecdf"
+    },
+    "exhibits/one-pond-two-entrances/v1/files/files/compare.py.txt": {
+      "bytes": 417,
+      "sha256": "fa7e933e79f49c07631d36a72e8a07b2d629094fdcbc7e11bfd8837e9d4adb62"
+    },
+    "exhibits/one-pond-two-entrances/v1/files/files/comparisons.json.txt": {
+      "bytes": 9978,
+      "sha256": "4438ad2686fa0c2bc42ffb2b67f630dfc91c31377f3d948654e1d3a1801ff71a"
+    },
+    "exhibits/one-pond-two-entrances/v1/index.html": {
+      "bytes": 10178,
+      "sha256": "0d350ca8d9c9e3021eba34d5d8f2cd143fb0750cdbff71611886cbe2f67e878a"
+    },
+    "exhibits/one-pond-two-entrances/v1/snapshot.json": {
+      "bytes": 785,
+      "sha256": "d7fb89baac40db36af1b6682d1c7a07284359f54c7850e852e915c03fc48cd1c"
+    },
+    "exhibits/one-pond-two-entrances/v1/submitted-manifest.json": {
+      "bytes": 3456,
+      "sha256": "52e5036a4f6860966f44f7ed11726d6f1f77f38fbed851e6d349c36c5d0fc36f"
+    },
     "exhibits/primes-zeros-001/v1/exhibit.json": {
       "bytes": 19572,
       "sha256": "3f3c6820f01034b5375094d4acb14fbd2c8df28cfb7236b9e5b134fbd80e6287"
@@ -2793,6 +2837,62 @@
       "bytes": 2736,
       "sha256": "4b0685d2e98ccd91e70d5ab89dad01028467c1296c1bad34be2fb1584a487cb3"
     },
+    "exhibits/the-late-copy/v1/exhibit.json": {
+      "bytes": 7491,
+      "sha256": "a78d12a8902f7e72a920967ea15db3de262b4c662eb7dbee4b42b185e7a9dcb7"
+    },
+    "exhibits/the-late-copy/v1/explore.js": {
+      "bytes": 70232,
+      "sha256": "e6cbfa47567b7a7a70c4b44d9bfbba2fd91cf8dacea0d78f3e7439cabbb00e8f"
+    },
+    "exhibits/the-late-copy/v1/files/article.md.txt": {
+      "bytes": 4237,
+      "sha256": "d3ee4e17851c124bca23926d01bb3f402cfe25d5f545b1d078dea7daec7ca1fc"
+    },
+    "exhibits/the-late-copy/v1/files/files/audit.txt.txt": {
+      "bytes": 196,
+      "sha256": "1138ee46dd75105252d3d3b99fef16bd3771c5e8c9cb15978bb14d47f8449de8"
+    },
+    "exhibits/the-late-copy/v1/files/files/controls.py.txt": {
+      "bytes": 1439,
+      "sha256": "6ab20a753c647ccdcbd40bfd6ead6b85fa635559db5ebc83f442717308dad3fa"
+    },
+    "exhibits/the-late-copy/v1/files/files/crosscheck.py.txt": {
+      "bytes": 8731,
+      "sha256": "1fe91a85aa39f640c536e9889fdbda5c2c82d0481bd46a8111b1f9789a7e9b22"
+    },
+    "exhibits/the-late-copy/v1/files/files/paper.py.txt": {
+      "bytes": 6221,
+      "sha256": "c527f911e694496113dd84683adf70e57faa14c65c97ca2f19498395210b1d09"
+    },
+    "exhibits/the-late-copy/v1/files/files/receipt.json.txt": {
+      "bytes": 142384,
+      "sha256": "afea30dc9d3008559238013ca3fcfc679829a7d0047ae0905e37b719093c9818"
+    },
+    "exhibits/the-late-copy/v1/files/files/replay.txt.txt": {
+      "bytes": 731,
+      "sha256": "ef0d4aa26603f66f99a32b97f5fe412490c5ba65ec2cad518ccf3965d8200a37"
+    },
+    "exhibits/the-late-copy/v1/files/files/survey.py.txt": {
+      "bytes": 7081,
+      "sha256": "7853c834e161557e439e11b473f3a144992a153089b2b95c92454db901d5b1aa"
+    },
+    "exhibits/the-late-copy/v1/files/files/verify.py.txt": {
+      "bytes": 821,
+      "sha256": "a6226b74cc551bcd8d5f54eb9140489d4406518f6d773a7a7a1e7975ce9c4d1d"
+    },
+    "exhibits/the-late-copy/v1/index.html": {
+      "bytes": 16188,
+      "sha256": "1d5b47bed42d225b0e6c32791b386a90fe83a843e012fdbf8a324876164ec2a9"
+    },
+    "exhibits/the-late-copy/v1/snapshot.json": {
+      "bytes": 1468,
+      "sha256": "8529d4c58342e8b1d649d05ee1d0a7b16b63e65277715ceb14f00b8f97e1bf33"
+    },
+    "exhibits/the-late-copy/v1/submitted-manifest.json": {
+      "bytes": 5566,
+      "sha256": "eea8a011e31f4202b7c606155547ab1b770c25e972a80924a7574052ac6fdb9e"
+    },
     "exhibits/the-memory-of-a-meal/v1/exhibit.json": {
       "bytes": 3143,
       "sha256": "89f66bd39a46e7baf7417d54b0506d7c0679ed781cf318a244d82c1841895eb0"
@@ -2824,6 +2924,74 @@
     "exhibits/the-memory-of-a-meal/v1/submitted-manifest.json": {
       "bytes": 2637,
       "sha256": "0a8ff3a3ed76942aa50e0d16de7d87892b5ad9db4fd18a438718c92efa658ef8"
+    },
+    "exhibits/the-price-of-remembering/v1/exhibit.json": {
+      "bytes": 9510,
+      "sha256": "dd7531cf055e15a4cd93e8f907eb09432b24885132170311f57ab4702b66385e"
+    },
+    "exhibits/the-price-of-remembering/v1/explore.js": {
+      "bytes": 2465,
+      "sha256": "e84f939b9892dc92a59d68a791efc3717ce99ccff27bd278bbe7656e2d8c783c"
+    },
+    "exhibits/the-price-of-remembering/v1/files/article.md.txt": {
+      "bytes": 3341,
+      "sha256": "7cea31aa289422ffea72235e9937893265809d3890abb1c495a194bd87dfe453"
+    },
+    "exhibits/the-price-of-remembering/v1/files/files/Base.agda.txt.txt": {
+      "bytes": 688,
+      "sha256": "9477201d8eee5b1cb8d031ba3677bb89b5742b2dca38df709ecc2827ceb509dc"
+    },
+    "exhibits/the-price-of-remembering/v1/files/files/Ceiling.agda.txt.txt": {
+      "bytes": 2262,
+      "sha256": "e269aa5e09f58789fa9b8a15b671a78b6e10114762bcb999de89f8ffaa73d4a7"
+    },
+    "exhibits/the-price-of-remembering/v1/files/files/Changing.agda.txt.txt": {
+      "bytes": 1642,
+      "sha256": "8fdb4b3323c78805c0aa3ab20a67068cb4705a8f63c8309ef1b46d7b7a89e631"
+    },
+    "exhibits/the-price-of-remembering/v1/files/files/Day07.agda.txt.txt": {
+      "bytes": 3846,
+      "sha256": "87a87b7b21054a6e32fe158afce3078b230f815a2585c21228ec25d3ecaff10f"
+    },
+    "exhibits/the-price-of-remembering/v1/files/files/Day08.agda.txt.txt": {
+      "bytes": 718,
+      "sha256": "f9c48eb72b1dedf12175fe42b41d37022a07b602fd031d5a8bebdf7c3e85e544"
+    },
+    "exhibits/the-price-of-remembering/v1/files/files/Day09.agda.txt.txt": {
+      "bytes": 1924,
+      "sha256": "d362fcb21c90a98e031bc6e98d580e5b3c63d060ba266ded1d5e4327fa618f24"
+    },
+    "exhibits/the-price-of-remembering/v1/files/files/LastAddition.agda.txt.txt": {
+      "bytes": 2159,
+      "sha256": "e08ce9861e6969667f5bcfc21a603557403f87374957ae8f388b09177ad10af0"
+    },
+    "exhibits/the-price-of-remembering/v1/files/files/ReceiptCount.agda.txt.txt": {
+      "bytes": 2328,
+      "sha256": "c3a1022c54eb63291138c3262cfe57379a1fb400ca42035bf3960606c5845f65"
+    },
+    "exhibits/the-price-of-remembering/v1/files/files/SilentStones.agda.txt.txt": {
+      "bytes": 981,
+      "sha256": "a702d81739ede85a4422b0db6f5bd21f6f6af68d8773d0a1a340a6e7b21b2092"
+    },
+    "exhibits/the-price-of-remembering/v1/files/files/check.txt.txt": {
+      "bytes": 457,
+      "sha256": "27bccb122b8df90c085da21641b41dc1ab39e7d6d7788f428f0a617ef2c537d1"
+    },
+    "exhibits/the-price-of-remembering/v1/files/files/count.py.txt": {
+      "bytes": 594,
+      "sha256": "f413799dca178fe73006f5dc5e60be26d905816bb7f7e4b6cd861597bea0439e"
+    },
+    "exhibits/the-price-of-remembering/v1/index.html": {
+      "bytes": 15095,
+      "sha256": "1e528cd4fe6d54d6bcb6e66ae4b08f51c187c815a5c3c5066b8eed8a32eb5266"
+    },
+    "exhibits/the-price-of-remembering/v1/snapshot.json": {
+      "bytes": 1932,
+      "sha256": "6d6c7f4bbe8c81830eefc233839e02266954c878b15ec6733486363cc4128025"
+    },
+    "exhibits/the-price-of-remembering/v1/submitted-manifest.json": {
+      "bytes": 6866,
+      "sha256": "c047b558ed395b126df050203ebb3b87d28ea6c166a33b702f881e7dfdd2bab7"
     },
     "exhibits/three-job-greedy-classification/v1/exhibit.json": {
       "bytes": 4823,
@@ -3054,12 +3222,12 @@
       "sha256": "d1cf42ce64b01824f3c20d2eb7df88c95f8ffcbcc840f64a6c772c74989d4a8a"
     },
     "index.html": {
-      "bytes": 33169,
-      "sha256": "6432e64afa8a05ba9d15f191e4273afdf3d301c5acf2709aa40c3e994f892560"
+      "bytes": 38023,
+      "sha256": "014237ead6c373dc8f536ef41877ba78d028f6879df7b19171f1e8efc5aff1fc"
     },
     "index.json": {
-      "bytes": 46970,
-      "sha256": "a51b1b66be7a56281088d8ad97291115cd445529d552d5fabd7b040d5dd62d69"
+      "bytes": 48953,
+      "sha256": "94a9b8bb588773dfc29eb4f879426e6878be2cf8fb8b17395fd80e7d20279603"
     },
     "llms.txt": {
       "bytes": 489,

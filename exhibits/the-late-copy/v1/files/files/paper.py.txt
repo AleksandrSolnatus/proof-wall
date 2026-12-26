@@ -1,0 +1,204 @@
+"""Clock-free readouts on clocked test inputs. Python 3.10+, integer arithmetic.
+Panels in code are zero-based except in signed stacks, printable names and receipts.
+"""
+from collections import defaultdict
+from dataclasses import dataclass
+from heapq import heappop, heappush
+
+U = 256                         # ticks per unit
+P, C = 2*U, U//4
+
+
+def check(ok, message='control failed'):
+    if not ok:
+        raise ValueError(message)
+
+
+def label(h):
+    return ' '.join(('L' if x>0 else 'R')+str(abs(x)) for x in h)
+
+
+def histories(n):
+    if n == 1:
+        yield ()
+    for w in range(1, n//2+1):
+        for h in histories(n-w):
+            yield (w,)+h
+            yield (-w,)+h
+
+
+@dataclass(frozen=True)
+class Strip:
+    stack: tuple
+    path: tuple
+    seams: tuple
+    flips: tuple
+    launches: tuple
+
+
+def fold(n, h):
+    check(type(n) is int and n >= 2)
+    columns = [(i+1,) for i in range(n)]
+    seams = []
+    flips = [[] for _ in range(n)]
+    starts = [None, None]
+    for step, move in enumerate(h, 1):
+        check(type(move) is int and 0 < 2*abs(move) <= len(columns))
+        if move < 0:
+            columns.reverse()
+        w = abs(move)
+        for k in range(w):
+            flap = columns[k]
+            land = columns[2*w-1-k]
+            i,j = sorted((abs(flap[-1])-1, abs(land[-1])-1))
+            seams.append((i, j, step*U))
+            if i == 0 and starts[0] is None:
+                starts[0] = step*U
+            if j == n-1 and starts[1] is None:
+                starts[1] = step*U
+            for panel in flap:
+                flips[abs(panel)-1].append(step*U)
+            columns[2*w-1-k] = land + tuple(-q for q in reversed(flap))
+        columns = columns[w:]
+        if move < 0:
+            columns.reverse()
+    check(len(columns)==1 and len(seams)==n-1 and None not in starts)
+    return Strip(columns[0],h,tuple(seams),tuple(map(tuple,flips)),tuple(starts))
+
+
+def grouped(n):
+    groups = defaultdict(list)
+    for h in histories(n):
+        s = fold(n,h)
+        groups[s.stack].append(s)
+    return groups
+
+
+def ambiguous(groups):
+    return {k:g for k,g in groups.items() if len({s.path[0]>0 for s in g})==2}
+
+
+def network(s,p,c):
+    n = len(s.stack)
+    edges = [[] for _ in s.stack]
+    for i in range(1,n):
+        edges[i].append((i-1,0,p))
+        edges[i-1].append((i,0,p))
+    if c is not None:
+        for i,j,t in s.seams:
+            if j-i > 1:
+                edges[i].append((j,t,c))
+                edges[j].append((i,t,c))
+    return edges
+
+
+def reach(edges, source, launch):
+    # A later departure cannot help on a waiting edge.
+    first = [float('inf')]*len(edges)
+    first[source] = launch
+    q = [(launch,source)]
+    while q:
+        t,i = heappop(q)
+        if t != first[i]:
+            continue
+        for j,g,d in edges[i]:
+            offer = max(t,g)+d
+            if offer < first[j]:
+                first[j] = offer
+                heappush(q,(offer,j))
+    return tuple(first)
+
+
+def run(s,p=P,c=C):
+    edges = network(s,p,c)
+    return (reach(edges,0,s.launches[0]), reach(edges,len(edges)-1,s.launches[1]))
+
+
+def winners(times):
+    return ''.join('L' if a<b else 'R' if b<a else '=' for a,b in zip(*times))
+
+
+def seam_times(s, short_only=False):
+    gates = [0]*len(s.stack)
+    for i,j,t in s.seams:
+        if not short_only or j-i > 1:
+            gates[i] = max(gates[i],t)
+            gates[j] = max(gates[j],t)
+    return gates
+
+
+def paper_arrivals(times,p):
+    reached = list(map(min,zip(*times)))
+    return [min(reached[j] for j in (i-1,i+1) if 0<=j<len(reached))+p
+            for i in range(len(reached))]
+
+
+def mark(s,times,p,echo=False,short_only=False,inclusive=False):
+    stamps = paper_arrivals(times,p) if echo else map(min,zip(*times))
+    return ''.join(str(int(t<=u if inclusive else t<u))
+                   for t,u in zip(stamps,seam_times(s,short_only)))
+
+
+def four(s,times,p, inclusive=False):
+    check(len(s.stack)==7)
+    word = winners(times)
+    m = mark(s,times,p,True,inclusive=inclusive)
+    return ''.join(str(int(m[i]=='1' or word[i]==('R' if i<3 else 'L')))
+                   for i in (1,2,4,5))
+
+
+def three(s,times,p):
+    check(len(s.stack)==7)
+    gates = seam_times(s)
+    def wing(i, arrival, far):
+        if arrival == gates[i]:
+            return '1'
+        return '2' if arrival>gates[i] and arrival>=far else '0'
+    l,r = times
+    return (wing(2,l[1]+p,r[2]) + str(int(l[2]+p<r[4]+p))
+            + wing(4,r[5]+p,l[4]))
+
+
+def order_log(s,times,p=P,c=C,mode='traffic'):
+    """Every comparison local. Simultaneous events form a sorted batch.
+    first = two first arrivals and all local seam openings.
+    traffic also records which link each copy used, including stale copies.
+    """
+    check(mode in ('first','traffic'))
+    events = [defaultdict(list) for _ in s.stack]
+    for i,j,t in s.seams:
+        events[i][t].append('touch '+str(j+1))
+        events[j][t].append('touch '+str(i+1))
+    edges = network(s,p,c)
+    for color,ts in zip('LR',times):
+        for i,t in enumerate(ts):
+            events[i][t].append(color)
+            if mode=='traffic':
+                for j,g,d in edges[i]:
+                    events[j][max(g,t)+d].append(color+' from '+str(i+1))
+    return tuple(tuple(tuple(sorted(ev[t])) for t in sorted(ev)) for ev in events)
+
+
+def motion_bit(s,times,p=P):
+    # One extra event that the traffic observer does not receive.
+    return bool(s.flips[1] and times[0][0]+p == s.flips[1][0])
+
+
+def forced_wait(s,times,p,c):
+    """At the first arrival batch of a color, were ALL incoming copies held?
+    This uses one transmitted flag on each shortcut copy. Launch is never held.
+    """
+    edges = network(s,p,c)
+    flags=[]
+    for home,arr in zip((0,len(edges)-1),times):
+        row=[]
+        for i,t in enumerate(arr):
+            held=[arr[j]<g for j,g,d in edges[i] if max(arr[j],g)+d==t]
+            check(bool(held)==(i!=home))
+            row.append(bool(held) and all(held))
+        flags.append(row)
+    a,b=flags
+    any_color=''.join(str(int(x or y)) for x,y in zip(a,b))
+    earliest=''.join(str(int(x if w=='L' else y if w=='R' else x and y))
+                     for w,x,y in zip(winners(times),a,b))
+    return earliest,any_color

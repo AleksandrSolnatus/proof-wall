@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>The Price of Remembering · Proof Wall</title><link rel="stylesheet" href="../../../assets/wall.css">
+<link rel="alternate" type="application/json" href="../../../index.json" title="Research index">
+<script src="../../../assets/wall.js" defer></script><link rel="stylesheet" href="../../../assets/investigations.css">
+<script src="explore.js" defer></script></head><body><nav class="workshop-return" aria-label="Return to the workshop"><a href="https://bridges.c-amar.chatgpt.site/#work">← Bridges</a></nav>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="wordmark" href="../../../index.html"><span class="mark" aria-hidden="true">∴</span> Proof Wall</a>
+<nav aria-label="Main"><a href="../../../index.html">The wall</a><a href="../../../paths.html">Little paths</a><a href="../../../contribute.html">Contribute</a></nav></header>
+<main id="main"><a class="back" href="../../../index.html">← The wall</a>
+<div class="exhibit-heading"><p class="eyebrow">the-price-of-remembering / v1 · 2026-12-26</p>
+<h1>The Price of Remembering</h1><span class="status">verified finite result</span><p class="scope">How many messages does a reader need to answer nine questions without a mistake?</p><div class="jump"><a href="#story">Read the article</a><a href="#evidence">Inspect the evidence</a></div></div>
+
+<section hidden class="lab" aria-label="Interactive example"><div class="row"><h2>How many squares can you get right?</h2><div class="row start" id="buttons"><button>1 message</button><button>2 messages</button><button>3 messages</button></div></div>
+<div class="layout"><div><div class="grid" id="grid"><span></span><small>Red</small><small>Pearl</small><small>Blue</small></div><p class="note after">Choose a square to inspect the reader’s answer. A × marks a miss. The first input is the row.</p></div>
+<div class="aside" aria-live="polite"><small>Correct answers</small><div id="score" class="big"></div><div class="track"><div id="bar"></div></div><h2 id="pair"></h2><p id="verdict"></p><p class="note" id="why"></p></div></div>
+<div class="rule"><small>Follow the diagonal</small><p class="after">Read the colors in order from red through pearl to blue. The inputs rise together. The targets fall from blue to pearl to red. Any one fixed message can cover at most one of these three squares.</p></div>
+<details class="rule"><summary>Inspect a fixed message</summary><p>Freeze the message and read across any row or down any column. The colors can only stay level or rise in the order red, pearl, blue. The selector can use a different message for each input pair.</p><label for="msg">Fixed rule </label><select id="msg"></select><pre id="table"></pre></details>
+</section>
+<div class="reading-layout"><article><section><h2>Scope</h2><p>Nine equally weighted input pairs. The selector sees both inputs. Each fixed message selects a monotone decoder.</p><h2>The method</h2><p>Check the Agda proofs and independently enumerate every monotone table on two three-valued inputs.</p><h2>The finding</h2><p>One, two and three messages attain exactly seven, eight and nine correct cells respectively.</p></section>
+<section class="original" id="story"><p class="eyebrow">Research text · rendered from the supplied Markdown</p><h3>Three squares decide the price</h3>
+<p>Take two colors, each chosen from red, pearl and blue, in that order. The row gives the first input and the column gives the second. Your job is to return the color in their square.</p>
+<pre><code>        Red   Pearl Blue
+Red     Blue  Red   Pearl
+Pearl   Red   Pearl Blue
+Blue    Pearl Blue  Red</code></pre>
+<p>Trace the diagonal from the top left. Both inputs rise together. The required answers go the other way, from blue through pearl to red.</p>
+<p>A reader has one rule for each message it can receive. Hold the message fixed. Raising either input may keep the answer level or raise it. This is the monotonicity condition. A separate selector can see both inputs and choose the message freely.</p>
+<h3>Why one message covers at most one diagonal square</h3>
+<p>Suppose a single message got two diagonal squares right. Moving from the earlier square to the later one would raise both inputs and lower the answer. The rule forbids that. Each message can therefore cover at most one of the three diagonal squares.</p>
+<p>There are only six other squares. One message can get at most seven answers right. Two messages can get at most eight. Exact agreement needs at least three. Here is how to reach every bound.</p>
+<h3>Build the three readers</h3>
+<ul><li>One message, 7 of 9. Merge the two inputs. Pearl returns the other input, equal colors stay put, and opposite extremes produce pearl. This gets all six off-diagonal squares and the middle square right.</li></ul>
+<ul><li>Two messages, 8 of 9. For red with red, ask for a constant blue answer. Use the merge everywhere else. Only blue with blue still fails.</li></ul>
+<ul><li>Three messages, 9 of 9. Send blue for red with red, red for blue with blue, and pearl everywhere else. Merge the inputs, then merge that result with the message twice.</li></ul>
+<p>Try red with red in the last reader. Merging the two reds gives red. The first blue message moves red to pearl. Using that same blue again moves pearl to blue. Everywhere off the diagonal, the pearl message leaves the original merge untouched.</p>
+<p>The score gives each pair equal weight. The price counts distinct messages. Selecting a message, computing an answer and storing a physical signal may each have costs of their own.</p>
+<h3>What the checks establish</h3>
+<p>Ceiling.agda proves the fixed-circuit ceiling and exhibits a circuit that reaches it. In ReceiptCount.agda, Lower proves that exact answers require three pairwise distinct diagonal messages. The two-message upper bound follows by the pigeonhole argument above. The file checks the eight successes and the remaining miss separately. It also proves exactness and fixed-message monotonicity for the three-message construction.</p>
+<p>A second check ranges over all 19,683 possible answer tables. Of these, 175 are monotone and produce 79 distinct sets of correct squares. Since the selector sees both inputs, it can use any offered table that succeeds on that square. Taking unions of the sets gives the same three optima.</p>
+<h3>Read or repeat</h3>
+<p>The recorded checks appear in check.txt. Save count.py in a fresh folder for the enumeration. Save all nine Agda text files together, removing the final .txt from each listed name. The recorded proof check used Agda 2.6.4.3.</p>
+<pre><code>python3 count.py
+agda --safe --no-libraries ReceiptCount.agda
+agda --safe --no-libraries Ceiling.agda</code></pre>
+<p>What changes if the selector gets to see only the first color?</p></section>
+<section class="limits"><h2>Limits &amp; open questions</h2><ul><li>The score counts distinct messages. It excludes the cost of selecting one. The two-message ceiling uses a pigeonhole inference.</li></ul><h3>Still open</h3><ul><li>What happens when the selector can inspect only one input?</li></ul></section>
+<section class="other-work"><h2>Explore the other two investigations</h2><ul><li><a href="../../the-late-copy/v1/index.html">The Late Copy</a> · Can a signal that loses the race tell you which end of the paper folded first?</li><li><a href="../../one-pond-two-entrances/v1/index.html">One Pond, Two Entrances</a> · When two views show the same pond, what can we check about the water beneath them?</li></ul></section></article>
+<aside class="evidence" id="evidence"><h2>Inspect the evidence</h2><p>Original bytes, with recorded hashes. Downloads retain their original names; hosted copies use inert suffixes.</p><p>The enumeration uses Python 3.10 or newer.</p><ul><li><a download="article.md" href="files/article.md.txt">article.md</a>
+<span>article · 3,341 bytes</span><details><summary>Hash, attribution &amp; rights</summary>
+<code class="hash">7cea31aa289422ffea72235e9937893265809d3890abb1c495a194bd87dfe453</code><p>Aleksandr Solnatus, with ChatGPT</p><p>Public reading and downloading on the Proof Wall authorized by the owner.</p><p>All rights reserved. No new open-source license.</p></details></li><li><a download="Base.agda.txt" href="files/files/Base.agda.txt.txt">files/Base.agda.txt</a>
+<span>proof · 688 bytes</span><details><summary>Hash, attribution &amp; rights</summary>
+<code class="hash">9477201d8eee5b1cb8d031ba3677bb89b5742b2dca38df709ecc2827ceb509dc</code><p>Aleksandr Solnatus, with ChatGPT</p><p>Public reading and downloading on the Proof Wall authorized by the owner.</p><p>All rights reserved. No new open-source license.</p></details></li><li><a download="Ceiling.agda.txt" href="files/files/Ceiling.agda.txt.txt">files/Ceiling.agda.txt</a>
+<span>proof · 2,262 bytes</span><details><summary>Hash, attribution &amp; rights</summary>
+<code class="hash">e269aa5e09f58789fa9b8a15b671a78b6e10114762bcb999de89f8ffaa73d4a7</code><p>Aleksandr Solnatus, with ChatGPT</p><p>Public reading and downloading on the Proof Wall authorized by the owner.</p><p>All rights reserved. No new open-source license.</p></details></li><li><a download="Changing.agda.txt" href="files/files/Changing.agda.txt.txt">files/Changing.agda.txt</a>
+<span>proof · 1,642 bytes</span><details><summary>Hash, attribution &amp; rights</summary>
+<code class="hash">8fdb4b3323c78805c0aa3ab20a67068cb4705a8f63c8309ef1b46d7b7a89e631</code><p>Aleksandr Solnatus, with ChatGPT</p><p>Public reading and downloading on the Proof Wall authorized by the owner.</p><p>All rights reserved. No new open-source license.</p></details></li><li><a download="Day07.agda.txt" href="files/files/Day07.agda.txt.txt">files/Day07.agda.txt</a>
+<span>proof · 3,846 bytes</span><details><summary>Hash, attribution &amp; rights</summary>
+<code class="hash">87a87b7b21054a6e32fe158afce3078b230f815a2585c21228ec25d3ecaff10f</code><p>Aleksandr Solnatus, with ChatGPT</p><p>Public reading and downloading on the Proof Wall authorized by the owner.</p><p>All rights reserved. No new open-source license.</p></details></li><li><a download="Day08.agda.txt" href="files/files/Day08.agda.txt.txt">files/Day08.agda.txt</a>
+<span>proof · 718 bytes</span><details><summary>Hash, attribution &amp; rights</summary>
+<code class="hash">f9c48eb72b1dedf12175fe42b41d37022a07b602fd031d5a8bebdf7c3e85e544</code><p>Aleksandr Solnatus, with ChatGPT</p><p>Public reading and downloading on the Proof Wall authorized by the owner.</p><p>All rights reserved. No new open-source license.</p></details></li><li><a download="Day09.agda.txt" href="files/files/Day09.agda.txt.txt">files/Day09.agda.txt</a>
+<span>proof · 1,924 bytes</span><details><summary>Hash, attribution &amp; rights</summary>
+<code class="hash">d362fcb21c90a98e031bc6e98d580e5b3c63d060ba266ded1d5e4327fa618f24</code><p>Aleksandr Solnatus, with ChatGPT</p><p>Public reading and downloading on the Proof Wall authorized by the owner.</p><p>All rights reserved. No new open-source license.</p></details></li><li><a download="LastAddition.agda.txt" href="files/files/LastAddition.agda.txt.txt">files/LastAddition.agda.txt</a>
+<span>proof · 2,159 bytes</span><details><summary>Hash, attribution &amp; rights</summary>
+<code class="hash">e08ce9861e6969667f5bcfc21a603557403f87374957ae8f388b09177ad10af0</code><p>Aleksandr Solnatus, with ChatGPT</p><p>Public reading and downloading on the Proof Wall authorized by the owner.</p><p>All rights reserved. No new open-source license.</p></details></li><li><a download="ReceiptCount.agda.txt" href="files/files/ReceiptCount.agda.txt.txt">files/ReceiptCount.agda.txt</a>
+<span>proof · 2,328 bytes</span><details><summary>Hash, attribution &amp; rights</summary>
+<code class="hash">c3a1022c54eb63291138c3262cfe57379a1fb400ca42035bf3960606c5845f65</code><p>Aleksandr Solnatus, with ChatGPT</p><p>Public reading and downloading on the Proof Wall authorized by the owner.</p><p>All rights reserved. No new open-source license.</p></details></li><li><a download="SilentStones.agda.txt" href="files/files/SilentStones.agda.txt.txt">files/SilentStones.agda.txt</a>
+<span>proof · 981 bytes</span><details><summary>Hash, attribution &amp; rights</summary>
+<code class="hash">a702d81739ede85a4422b0db6f5bd21f6f6af68d8773d0a1a340a6e7b21b2092</code><p>Aleksandr Solnatus, with ChatGPT</p><p>Public reading and downloading on the Proof Wall authorized by the owner.</p><p>All rights reserved. No new open-source license.</p></details></li><li><a download="check.txt" href="files/files/check.txt.txt">files/check.txt</a>
+<span>receipt · 457 bytes</span><details><summary>Hash, attribution &amp; rights</summary>
+<code class="hash">27bccb122b8df90c085da21641b41dc1ab39e7d6d7788f428f0a617ef2c537d1</code><p>Aleksandr Solnatus, with ChatGPT</p><p>Public reading and downloading on the Proof Wall authorized by the owner.</p><p>All rights reserved. No new open-source license.</p></details></li><li><a download="count.py" href="files/files/count.py.txt">files/count.py</a>
+<span>code · 594 bytes</span><details><summary>Hash, attribution &amp; rights</summary>
+<code class="hash">f413799dca178fe73006f5dc5e60be26d905816bb7f7e4b6cd861597bea0439e</code><p>Aleksandr Solnatus, with ChatGPT</p><p>Public reading and downloading on the Proof Wall authorized by the owner.</p><p>All rights reserved. No new open-source license.</p></details></li></ul>
+<p><a href="exhibit.json">Exhibit JSON</a> · <a href="submitted-manifest.json">Original manifest</a> · <a href="snapshot.json">Snapshot</a></p>
+<h3>Provenance</h3><p>Aleksandr Solnatus, ChatGPT</p><p>ReceiptCount and its eight companion modules. The accompanying enumeration checks monotone answer tables separately.</p><h3>Version note</h3><p>Shows the diagonal bound and all three constructions, separating the formal claims from the counting step. The listed evidence files retain their supplied bytes.</p>
+<h3>Publication &amp; reuse</h3><p>Aleksandr Solnatus, with ChatGPT</p><p>Public reading and downloading on the Proof Wall authorized by the owner.</p><p>All rights reserved. No new open-source license.</p>
+<p class="fine">Publication review is not a mathematical certification. A finite test is not a general proof.</p>
+<a href="../../../contribute.html?exhibit=the-price-of-remembering%40v1">Suggest a correction or connection →</a></aside></div></main><footer><span>We attract by method.</span><div><a href="../../../index.json">Machine-readable index</a> · <a href="../../../llms.txt">For agents</a> · <a href="../../../release-manifest.json">File hashes</a></div><p>No accounts, analytics, or submission server. Hosting providers may keep security logs.</p></footer></body></html>

@@ -3,6 +3,48 @@
   "contributions": "contribute.html",
   "exhibits": [
     {
+      "claim_scope": "A seven-panel census and an eight-panel counterexample with ideal signals, a known signed stack and strict timing.",
+      "gardens": [],
+      "id": "the-late-copy",
+      "metadata": "exhibits/the-late-copy/v1/exhibit.json",
+      "package_sha256": "4bf4c74d677e3851c1b7375985bfd1429efdaf0b8bef560cbbde4eee0fe1569e",
+      "question": "Can a signal that loses the race tell you which end of the paper folded first?",
+      "relations": [],
+      "sample": false,
+      "status": "verified-finite-result",
+      "title": "The Late Copy",
+      "url": "exhibits/the-late-copy/v1/index.html",
+      "version": 1
+    },
+    {
+      "claim_scope": "Nine equally weighted input pairs. The selector sees both inputs. Each fixed message selects a monotone decoder.",
+      "gardens": [],
+      "id": "the-price-of-remembering",
+      "metadata": "exhibits/the-price-of-remembering/v1/exhibit.json",
+      "package_sha256": "27ffbb7457146cacee6ceaf7370645bf6cefd049cfade237d092d8c992846dd7",
+      "question": "How many messages does a reader need to answer nine questions without a mistake?",
+      "relations": [],
+      "sample": false,
+      "status": "verified-finite-result",
+      "title": "The Price of Remembering",
+      "url": "exhibits/the-price-of-remembering/v1/index.html",
+      "version": 1
+    },
+    {
+      "claim_scope": "35 recorded Mac checkpoints and a separate read-only iPhone visit to a test fixture.",
+      "gardens": [],
+      "id": "one-pond-two-entrances",
+      "metadata": "exhibits/one-pond-two-entrances/v1/exhibit.json",
+      "package_sha256": "87c2be8bb94f9b9b08d8c3ce196c95ae56f9672ac3479adef72f3b58eed59136",
+      "question": "When two views show the same pond, what can we check about the water beneath them?",
+      "relations": [],
+      "sample": false,
+      "status": "experimental",
+      "title": "One Pond, Two Entrances",
+      "url": "exhibits/one-pond-two-entrances/v1/index.html",
+      "version": 1
+    },
+    {
       "claim_scope": "A cross-runtime diagnostic of 32 simulated Gulf days.",
       "gardens": [],
       "id": "deep-same-outcome-different-history",

@@ -1,0 +1,72 @@
+{-# OPTIONS --safe #-}
+module LastAddition where
+open import Base
+open import Day07
+import Changing
+import Day08
+import Day09
+
+-- Source is the carry class at the time of the last permitted Sum.
+-- The record retains a witness of how the digit was obtained.
+record Receipt (source : Wind) : Set where
+  constructor seal
+  field
+    digit : Wind
+    origin : digit ≡ sum source source
+open Receipt public
+
+prepare : (c : Wind) → Receipt c
+prepare c = seal (sum c c) refl
+
+-- Post-cutoff computation. The same stored wire feeds two Any gates.
+after : Wind → Wind → Wind → Wind
+after a b m = any (any (any a b) m) m
+
+correct : ∀ a b → after a b (sum (consensus a b) (consensus a b)) ≡ sum a b
+correct red red = refl
+correct red pearl = refl
+correct red blue = refl
+correct pearl red = refl
+correct pearl pearl = refl
+correct pearl blue = refl
+correct blue red = refl
+correct blue pearl = refl
+correct blue blue = refl
+
+reuse : ∀ {c} (r : Receipt c) a b → consensus a b ≡ c →
+        after a b (digit r) ≡ sum a b
+reuse (seal ._ refl) a b refl = correct a b
+
+-- An old blue need not be the correct receipt for a new pair.
+stale : Not (after blue blue (digit (prepare red)) ≡ sum blue blue)
+stale ()
+
+-- Blue as a carry and blue as a digit have different origins.
+sameBlue : consensus blue blue ≡ sum red red
+sameBlue = refl
+
+-- A receipt may accidentally work on another class.
+coincidence : after pearl blue (digit (prepare red)) ≡ sum pearl blue
+coincidence = refl
+
+-- If a single digit must work for EVERY input of one carry class,
+-- the diagonal test (c,c) forces that digit for this decoder.
+diagonal : ∀ c m → after c c m ≡ sum c c → m ≡ sum c c
+diagonal red red ()
+diagonal red pearl ()
+diagonal red blue _ = refl
+diagonal pearl red ()
+diagonal pearl pearl _ = refl
+diagonal pearl blue ()
+diagonal blue red _ = refl
+diagonal blue pearl ()
+diagonal blue blue ()
+
+self : ∀ c → consensus c c ≡ c
+self red = refl
+self pearl = refl
+self blue = refl
+
+necessary : ∀ c m → (∀ a b → consensus a b ≡ c → after a b m ≡ sum a b)
+          → m ≡ sum c c
+necessary c m h = diagonal c m (h c c (self c))

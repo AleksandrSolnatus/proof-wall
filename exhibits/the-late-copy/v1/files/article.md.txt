@@ -1,0 +1,59 @@
+## The copy that lost the race
+
+Two people fold a strip of seven panels from opposite ends. They hand you identical stacks. You can see every panel number and which face is up. You even know which color reached each panel first. All seven answers agree, including a tie in the middle.
+
+Watch panel 3. The left color takes a shortcut from panel 1 and wins at 4¼ in both histories. A second copy of that same color travels along the paper from panel 2. In one history it arrives at 5. In the other it arrives at 6, just as panel 6 touches panel 3.
+
+Cover the clock. At the instant of contact, was the second copy already there?
+
+In the first history, yes. In the second, no. The winner hid the difference. The late copy kept it.
+
+## Try the two folds
+
+Start with the panels face up and numbered from left to right. L1 flips the leftmost column onto its neighbor. R1 does the same from the right. Each line below is one complete history.
+
+```
+A    L1 R1 R1 L1 L1 R1
+B    R1 L1 R1 L1 L1 R1
+```
+
+Read from the table up. Both stacks are +4 +2 −1 −3 +6 −7 −5. A minus sign means the panel is face down.
+
+Read panels 2, 3, 5 and 6 in order. A panel prints 1 if a copy of either color arrived along the original paper strictly before a later local face contact, or if the color from the more distant end won outright. Otherwise it prints 0. A prints 1101. B prints 1001. Only panel 3 changes.
+
+## What counts as a signal
+
+Each fold takes one time unit. A legal fold turns over a block of outer columns onto the same number of adjacent columns without overhang. The first face contact at each end launches its color. A color travels between original neighbors in 2 units. Contact between original non-neighbors opens a permanent shortcut costing ¼ unit. A contact between original neighbors still counts as a touch.
+
+A panel forwards each color once along each link, including back toward the sender. A link that opens later carries any color already there. Later copies are audible even when they trigger no further sends. Events at the same instant form one batch.
+
+## Why the tie matters
+
+The census found 280 histories and 140 signed stacks. For 96 stacks the first end follows from the stack alone. The other 44 contain 180 histories and 212 pairs that share a stack but start from opposite ends.
+
+- All seven winners resolve 20 of the 44 stacks.
+- The four printed bits together with the stack separate all 212 pairs and resolve all 44 stacks.
+- Let an arrival at contact count as early and 80 pairs become indistinguishable. Only 16 stacks remain resolved.
+
+Four bits count the final readouts. The local memory, known stack and lookup table are additional resources. The lookup recovers a starting end. Several sequences can start there.
+
+## A limit at eight
+
+Try L1 R1 R1 L1 R1 L1 L1 and then exchange the first two moves. Both stacks finish at +5 +7 −8 −6 +3 +1 −2 −4. Every panel records the same local order of incoming signals and contacts, including ties. The record omits absolute times, comparisons between clocks and motion inside a packet.
+
+One extra observation separates this pair. At panel 2 the paper signal arrives at 3 or 4. The panel first turns over at 4 in both histories. Did the signal beat the turn?
+
+## Check the evidence
+
+The file receipt.json contains the seven-panel records and the eight-panel witness. Times use 256 ticks per fold. The replay log records the upstream checks, including a toy rebuild. The toy and its build tools are outside this selection. The model reconstructs earlier conventions from descriptions and six matching summary scores. The missing earlier archive leaves their exact equivalence open.
+
+For a local check, save the evidence files together under their listed names. With Python 3.10 or newer, run the commands below from that folder with assertions enabled. The first check shares the simulator. Compare the next two outputs with receipt.json and audit.txt respectively. The last command tests alternate contacts and common continuations.
+
+```
+python3 -B verify.py
+python3 -B survey.py
+python3 -B crosscheck.py
+python3 -B controls.py
+```
+
+This is an ideal signal model. Can a physical reader reliably distinguish an arrival just before contact from one at contact?

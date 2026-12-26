@@ -1,0 +1,43 @@
+{-# OPTIONS --safe #-}
+module Day09 where
+open import Base
+-- Rooms A, B and C. B private, C communal. A alone writes a key.
+-- B and C keep empty slots, so A's own key is the only possible blocker.
+data Door : Set where B C : Door
+data Result : Set where denied : Result
+                        accepted : Door → Result
+write : Door → Door → Result
+write B B = denied
+write C B = accepted B
+write _ C = accepted C
+countsAgainstMe : write B B ≡ denied
+countsAgainstMe = refl
+data Trip : Door → Door → Set where
+  stay : ∀ {s} → Trip s s
+  checkIn : ∀ {s t u} → write s t ≡ accepted t → Trip t u → Trip s u
+detour : Trip B B
+detour = checkIn {t = C} refl (checkIn {t = B} refl stay)
+ledger : ∀ {s u} → Trip s u → List Door
+ledger stay = []
+ledger (checkIn {t = t} allowed tail) = t ∷ ledger tail
+receipt : ledger detour ≡ (C ∷ B ∷ [])
+receipt = refl
+differentHistory : Not (ledger detour ≡ ledger (stay {B}))
+differentHistory ()
+-- General zipper. For an arbitrary private destination d, a post-write
+-- holder is either the writer at the new target or an old holder.
+module Zipper (Room : Set) (writer target : Room)
+              (Old : Room → Room → Set)
+              (Private : Room → Set)
+              (unique : ∀ d a b → Private d → Old d a → Old d b → a ≡ b)
+              (free : ∀ a → Private target → Old target a → Empty) where
+  data After (d a : Room) : Set where
+    retained : Not (a ≡ writer) → Old d a → After d a
+    new : d ≡ target → a ≡ writer → After d a
+  safe : ∀ d a b → Private d → After d a → After d b → a ≡ b
+  safe d a b priv (retained _ p) (retained _ q) = unique d a b priv p q
+  safe .target a b priv (retained _ p) (new refl _) with free a priv p
+  ... | ()
+  safe .target a b priv (new refl _) (retained _ q) with free b priv q
+  ... | ()
+  safe d a b priv (new _ p) (new _ q) = step p (sym q)

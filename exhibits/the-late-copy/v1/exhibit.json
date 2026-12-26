@@ -1,0 +1,186 @@
+{
+  "article": "article.md",
+  "artifact_type": "experiment",
+  "claim_scope": "A seven-panel census and an eight-panel counterexample with ideal signals, a known signed stack and strict timing.",
+  "date": "2026-12-26",
+  "downloads": [
+    {
+      "bytes": 4237,
+      "original_path": "article.md",
+      "sha256": "d3ee4e17851c124bca23926d01bb3f402cfe25d5f545b1d078dea7daec7ca1fc",
+      "url": "files/article.md.txt"
+    },
+    {
+      "bytes": 196,
+      "original_path": "files/audit.txt",
+      "sha256": "1138ee46dd75105252d3d3b99fef16bd3771c5e8c9cb15978bb14d47f8449de8",
+      "url": "files/files/audit.txt.txt"
+    },
+    {
+      "bytes": 1439,
+      "original_path": "files/controls.py",
+      "sha256": "6ab20a753c647ccdcbd40bfd6ead6b85fa635559db5ebc83f442717308dad3fa",
+      "url": "files/files/controls.py.txt"
+    },
+    {
+      "bytes": 8731,
+      "original_path": "files/crosscheck.py",
+      "sha256": "1fe91a85aa39f640c536e9889fdbda5c2c82d0481bd46a8111b1f9789a7e9b22",
+      "url": "files/files/crosscheck.py.txt"
+    },
+    {
+      "bytes": 6221,
+      "original_path": "files/paper.py",
+      "sha256": "c527f911e694496113dd84683adf70e57faa14c65c97ca2f19498395210b1d09",
+      "url": "files/files/paper.py.txt"
+    },
+    {
+      "bytes": 142384,
+      "original_path": "files/receipt.json",
+      "sha256": "afea30dc9d3008559238013ca3fcfc679829a7d0047ae0905e37b719093c9818",
+      "url": "files/files/receipt.json.txt"
+    },
+    {
+      "bytes": 731,
+      "original_path": "files/replay.txt",
+      "sha256": "ef0d4aa26603f66f99a32b97f5fe412490c5ba65ec2cad518ccf3965d8200a37",
+      "url": "files/files/replay.txt.txt"
+    },
+    {
+      "bytes": 7081,
+      "original_path": "files/survey.py",
+      "sha256": "7853c834e161557e439e11b473f3a144992a153089b2b95c92454db901d5b1aa",
+      "url": "files/files/survey.py.txt"
+    },
+    {
+      "bytes": 821,
+      "original_path": "files/verify.py",
+      "sha256": "a6226b74cc551bcd8d5f54eb9140489d4406518f6d773a7a7a1e7975ce9c4d1d",
+      "url": "files/files/verify.py.txt"
+    }
+  ],
+  "files": [
+    {
+      "attribution": "Aleksandr Solnatus, with ChatGPT",
+      "bytes": 4237,
+      "license": "All rights reserved. No new open-source license.",
+      "media_type": "text/markdown",
+      "path": "article.md",
+      "rights": "Public reading and downloading on the Proof Wall authorized by the owner.",
+      "role": "article",
+      "sha256": "d3ee4e17851c124bca23926d01bb3f402cfe25d5f545b1d078dea7daec7ca1fc"
+    },
+    {
+      "attribution": "Aleksandr Solnatus, with ChatGPT",
+      "bytes": 196,
+      "license": "All rights reserved. No new open-source license.",
+      "media_type": "text/plain",
+      "path": "files/audit.txt",
+      "rights": "Public reading and downloading on the Proof Wall authorized by the owner.",
+      "role": "receipt",
+      "sha256": "1138ee46dd75105252d3d3b99fef16bd3771c5e8c9cb15978bb14d47f8449de8"
+    },
+    {
+      "attribution": "Aleksandr Solnatus, with ChatGPT",
+      "bytes": 1439,
+      "license": "All rights reserved. No new open-source license.",
+      "media_type": "text/x-python",
+      "path": "files/controls.py",
+      "rights": "Public reading and downloading on the Proof Wall authorized by the owner.",
+      "role": "code",
+      "sha256": "6ab20a753c647ccdcbd40bfd6ead6b85fa635559db5ebc83f442717308dad3fa"
+    },
+    {
+      "attribution": "Aleksandr Solnatus, with ChatGPT",
+      "bytes": 8731,
+      "license": "All rights reserved. No new open-source license.",
+      "media_type": "text/x-python",
+      "path": "files/crosscheck.py",
+      "rights": "Public reading and downloading on the Proof Wall authorized by the owner.",
+      "role": "code",
+      "sha256": "1fe91a85aa39f640c536e9889fdbda5c2c82d0481bd46a8111b1f9789a7e9b22"
+    },
+    {
+      "attribution": "Aleksandr Solnatus, with ChatGPT",
+      "bytes": 6221,
+      "license": "All rights reserved. No new open-source license.",
+      "media_type": "text/x-python",
+      "path": "files/paper.py",
+      "rights": "Public reading and downloading on the Proof Wall authorized by the owner.",
+      "role": "code",
+      "sha256": "c527f911e694496113dd84683adf70e57faa14c65c97ca2f19498395210b1d09"
+    },
+    {
+      "attribution": "Aleksandr Solnatus, with ChatGPT",
+      "bytes": 142384,
+      "license": "All rights reserved. No new open-source license.",
+      "media_type": "application/json",
+      "path": "files/receipt.json",
+      "rights": "Public reading and downloading on the Proof Wall authorized by the owner.",
+      "role": "data",
+      "sha256": "afea30dc9d3008559238013ca3fcfc679829a7d0047ae0905e37b719093c9818"
+    },
+    {
+      "attribution": "Aleksandr Solnatus, with ChatGPT",
+      "bytes": 731,
+      "license": "All rights reserved. No new open-source license.",
+      "media_type": "text/plain",
+      "path": "files/replay.txt",
+      "rights": "Public reading and downloading on the Proof Wall authorized by the owner.",
+      "role": "receipt",
+      "sha256": "ef0d4aa26603f66f99a32b97f5fe412490c5ba65ec2cad518ccf3965d8200a37"
+    },
+    {
+      "attribution": "Aleksandr Solnatus, with ChatGPT",
+      "bytes": 7081,
+      "license": "All rights reserved. No new open-source license.",
+      "media_type": "text/x-python",
+      "path": "files/survey.py",
+      "rights": "Public reading and downloading on the Proof Wall authorized by the owner.",
+      "role": "code",
+      "sha256": "7853c834e161557e439e11b473f3a144992a153089b2b95c92454db901d5b1aa"
+    },
+    {
+      "attribution": "Aleksandr Solnatus, with ChatGPT",
+      "bytes": 821,
+      "license": "All rights reserved. No new open-source license.",
+      "media_type": "text/x-python",
+      "path": "files/verify.py",
+      "rights": "Public reading and downloading on the Proof Wall authorized by the owner.",
+      "role": "code",
+      "sha256": "a6226b74cc551bcd8d5f54eb9140489d4406518f6d773a7a7a1e7975ce9c4d1d"
+    }
+  ],
+  "finding": "Four bits separate 212 opposite-start pairs at seven panels. At eight panels even the full local traffic orders can coincide.",
+  "gardens": [],
+  "id": "the-late-copy",
+  "limitations": [
+    "The four bits exclude the local memory, stack and decoder. The model uses paper delay 2 and shortcut delay ¼. No physical test was performed."
+  ],
+  "method": "Enumerate legal folds and compare four local readouts within each signed stack.",
+  "open_questions": [
+    "Can a physical reader reliably distinguish a tie from an earlier arrival?"
+  ],
+  "package_sha256": "4bf4c74d677e3851c1b7375985bfd1429efdaf0b8bef560cbbde4eee0fe1569e",
+  "provenance": {
+    "authors": [
+      "Aleksandr Solnatus",
+      "ChatGPT"
+    ],
+    "change_note": "Clarifies contact timing, the known stack, and what counts toward four bits. The listed evidence files retain their supplied bytes.",
+    "origin": "Seven in the Dark, The Late Copy. Source revision ab93405605607cf0cccc76630051b6feffe4630a. Selected simulation files and recorded checks."
+  },
+  "publication": {
+    "attribution": "Aleksandr Solnatus, with ChatGPT",
+    "intent": "request-review",
+    "license": "All rights reserved. No new open-source license.",
+    "rights": "Public reading and downloading on the Proof Wall authorized by the owner."
+  },
+  "question": "Can a signal that loses the race tell you which end of the paper folded first?",
+  "relations": [],
+  "sample": false,
+  "schema_version": 1,
+  "status": "verified-finite-result",
+  "title": "The Late Copy",
+  "version": 1
+}

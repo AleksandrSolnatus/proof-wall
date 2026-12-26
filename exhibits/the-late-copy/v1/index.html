@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>The Late Copy · Proof Wall</title><link rel="stylesheet" href="../../../assets/wall.css">
+<link rel="alternate" type="application/json" href="../../../index.json" title="Research index">
+<script src="../../../assets/wall.js" defer></script><link rel="stylesheet" href="../../../assets/investigations.css">
+<script src="explore.js" defer></script></head><body><nav class="workshop-return" aria-label="Return to the workshop"><a href="https://bridges.c-amar.chatgpt.site/#work">← Bridges</a></nav>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="wordmark" href="../../../index.html"><span class="mark" aria-hidden="true">∴</span> Proof Wall</a>
+<nav aria-label="Main"><a href="../../../index.html">The wall</a><a href="../../../paths.html">Little paths</a><a href="../../../contribute.html">Contribute</a></nav></header>
+<main id="main"><a class="back" href="../../../index.html">← The wall</a>
+<div class="exhibit-heading"><p class="eyebrow">the-late-copy / v1 · 2026-12-26</p>
+<h1>The Late Copy</h1><span class="status">verified finite result</span><p class="scope">Can a signal that loses the race tell you which end of the paper folded first?</p><div class="jump"><a href="#story">Read the article</a><a href="#evidence">Inspect the evidence</a></div></div>
+
+<section hidden class="lab" aria-label="Interactive example"><div class="row"><h2>Did the copy beat the touch?</h2><div class="row start"><button id="strict" aria-pressed="true">Strictly before</button><button id="ties" aria-pressed="false">Count a tie</button></div></div>
+<div class="layout"><div>
+<div class="row"><small>Panel 3 · two histories</small><button id="clock" aria-pressed="false">Hide times</button></div>
+<svg class="timeline" viewBox="0 0 430 190" role="img" aria-label="At panel 3 both shortcuts arrive at 4.25. A paper copy arrives at 5 in A and at contact time 6 in B.">
+<rect x="370" y="22" width="12" height="140" fill="#f5d5c2"/><path d="M64 63H410 M64 135H410" stroke="#99aeaa" stroke-width="2"/><path d="M376 22V162" stroke="#ab421f" stroke-dasharray="3 3" stroke-width="2"/>
+<g fill="#173038" font-family="system-ui" font-size="16" font-weight="600"><text x="9" y="69">A</text><text x="9" y="141">B</text><text x="376" y="16" text-anchor="middle" fill="#a53d1a">Touch</text></g>
+<g fill="#172f36"><path d="M96 53l10 10-10 10-10-10zM96 125l10 10-10 10-10-10z"/></g>
+<g fill="#006b62" stroke="white" stroke-width="2"><circle cx="216" cy="63" r="10"/><circle id="tieDot" cx="376" cy="135" r="10" fill="#ac421e"/></g>
+<g font-family="system-ui" fill="#26434b" font-size="16" text-anchor="middle"><text x="96" y="40">Winner</text><text x="216" y="40">Paper</text><text x="287" y="116">Paper + touch</text></g>
+<g id="times" fill="#425b62" font-family="monospace" text-anchor="middle" font-size="16"><text x="96" y="90">4.25</text><text x="216" y="90">5</text><text x="397" y="88">6</text><text x="96" y="163">4.25</text><text x="397" y="165">6</text></g></svg>
+<div class="duo"><div><small>A · Left first</small><span id="a" class="bits"></span></div><div><small>B · Right first</small><span id="b" class="bits"></span></div></div>
+<p class="note after">Both histories give the same signed stack. Read panels 2, 3, 5 and 6. The underlined bit belongs to panel 3.</p></div>
+<div class="aside" aria-live="polite"><small>Ambiguous stacks resolved</small><div class="big" id="score"></div><div class="track"><div id="bar"></div></div><p id="result"></p><p id="census" class="note"></p></div></div>
+<details class="rule"><summary>Inspect the 44 stacks</summary><p>Each row uses a known stack, read from the table up. A stack is resolved when the two starting ends have no four-bit word in common.</p><label for="stack">Signed stack </label><select id="stack" class="paper"></select><div id="dict" aria-live="polite"></div></details>
+<details class="rule"><summary>What changes at eight panels?</summary><p>Compare L1 R1 R1 L1 R1 L1 L1 with R1 L1 R1 L1 R1 L1 L1. At each panel the two histories give the same record. Choose one to see its event batches. Events on a line are simultaneous. L and R denote the two colors. “From” names the sending panel.</p><label for="panel">Panel </label><select id="panel"></select><pre id="log"></pre><p>Panel 2 turns at 4. Its paper signal arrives at 3 in A and 4 in B. A sensor that detects turnover would separate this pair.</p></details>
+</section>
+<div class="reading-layout"><article><section><h2>Scope</h2><p>A seven-panel census and an eight-panel counterexample with ideal signals, a known signed stack and strict timing.</p><h2>The method</h2><p>Enumerate legal folds and compare four local readouts within each signed stack.</p><h2>The finding</h2><p>Four bits separate 212 opposite-start pairs at seven panels. At eight panels even the full local traffic orders can coincide.</p></section>
+<section class="original" id="story"><p class="eyebrow">Research text · rendered from the supplied Markdown</p><h3>The copy that lost the race</h3>
+<p>Two people fold a strip of seven panels from opposite ends. They hand you identical stacks. You can see every panel number and which face is up. You even know which color reached each panel first. All seven answers agree, including a tie in the middle.</p>
+<p>Watch panel 3. The left color takes a shortcut from panel 1 and wins at 4¼ in both histories. A second copy of that same color travels along the paper from panel 2. In one history it arrives at 5. In the other it arrives at 6, just as panel 6 touches panel 3.</p>
+<p>Cover the clock. At the instant of contact, was the second copy already there?</p>
+<p>In the first history, yes. In the second, no. The winner hid the difference. The late copy kept it.</p>
+<h3>Try the two folds</h3>
+<p>Start with the panels face up and numbered from left to right. L1 flips the leftmost column onto its neighbor. R1 does the same from the right. Each line below is one complete history.</p>
+<pre><code>A    L1 R1 R1 L1 L1 R1
+B    R1 L1 R1 L1 L1 R1</code></pre>
+<p>Read from the table up. Both stacks are +4 +2 −1 −3 +6 −7 −5. A minus sign means the panel is face down.</p>
+<p>Read panels 2, 3, 5 and 6 in order. A panel prints 1 if a copy of either color arrived along the original paper strictly before a later local face contact, or if the color from the more distant end won outright. Otherwise it prints 0. A prints 1101. B prints 1001. Only panel 3 changes.</p>
+<h3>What counts as a signal</h3>
+<p>Each fold takes one time unit. A legal fold turns over a block of outer columns onto the same number of adjacent columns without overhang. The first face contact at each end launches its color. A color travels between original neighbors in 2 units. Contact between original non-neighbors opens a permanent shortcut costing ¼ unit. A contact between original neighbors still counts as a touch.</p>
+<p>A panel forwards each color once along each link, including back toward the sender. A link that opens later carries any color already there. Later copies are audible even when they trigger no further sends. Events at the same instant form one batch.</p>
+<h3>Why the tie matters</h3>
+<p>The census found 280 histories and 140 signed stacks. For 96 stacks the first end follows from the stack alone. The other 44 contain 180 histories and 212 pairs that share a stack but start from opposite ends.</p>
+<ul><li>All seven winners resolve 20 of the 44 stacks.</li></ul>
+<ul><li>The four printed bits together with the stack separate all 212 pairs and resolve all 44 stacks.</li></ul>
+<ul><li>Let an arrival at contact count as early and 80 pairs become indistinguishable. Only 16 stacks remain resolved.</li></ul>
+<p>Four bits count the final readouts. The local memory, known stack and lookup table are additional resources. The lookup recovers a starting end. Several sequences can start there.</p>
+<h3>A limit at eight</h3>
+<p>Try L1 R1 R1 L1 R1 L1 L1 and then exchange the first two moves. Both stacks finish at +5 +7 −8 −6 +3 +1 −2 −4. Every panel records the same local order of incoming signals and contacts, including ties. The record omits absolute times, comparisons between clocks and motion inside a packet.</p>
+<p>One extra observation separates this pair. At panel 2 the paper signal arrives at 3 or 4. The panel first turns over at 4 in both histories. Did the signal beat the turn?</p>
+<h3>Check the evidence</h3>
+<p>The file receipt.json contains the seven-panel records and the eight-panel witness. Times use 256 ticks per fold. The replay log records the upstream checks, including a toy rebuild. The toy and its build tools are outside this selection. The model reconstructs earlier conventions from descriptions and six matching summary scores. The missing earlier archive leaves their exact equivalence open.</p>
+<p>For a local check, save the evidence files together under their listed names. With Python 3.10 or newer, run the commands below from that folder with assertions enabled. The first check shares the simulator. Compare the next two outputs with receipt.json and audit.txt respectively. The last command tests alternate contacts and common continuations.</p>
+<pre><code>python3 -B verify.py
+python3 -B survey.py
+python3 -B crosscheck.py
+python3 -B controls.py</code></pre>
+<p>This is an ideal signal model. Can a physical reader reliably distinguish an arrival just before contact from one at contact?</p></section>
+<section class="limits"><h2>Limits &amp; open questions</h2><ul><li>The four bits exclude the local memory, stack and decoder. The model uses paper delay 2 and shortcut delay ¼. No physical test was performed.</li></ul><h3>Still open</h3><ul><li>Can a physical reader reliably distinguish a tie from an earlier arrival?</li></ul></section>
+<section class="other-work"><h2>Explore the other two investigations</h2><ul><li><a href="../../the-price-of-remembering/v1/index.html">The Price of Remembering</a> · How many messages does a reader need to answer nine questions without a mistake?</li><li><a href="../../one-pond-two-entrances/v1/index.html">One Pond, Two Entrances</a> · When two views show the same pond, what can we check about the water beneath them?</li></ul></section></article>
+<aside class="evidence" id="evidence"><h2>Inspect the evidence</h2><p>Original bytes, with recorded hashes. Downloads retain their original names; hosted copies use inert suffixes.</p><ul><li><a download="article.md" href="files/article.md.txt">article.md</a>
+<span>article · 4,237 bytes</span><details><summary>Hash, attribution &amp; rights</summary>
+<code class="hash">d3ee4e17851c124bca23926d01bb3f402cfe25d5f545b1d078dea7daec7ca1fc</code><p>Aleksandr Solnatus, with ChatGPT</p><p>Public reading and downloading on the Proof Wall authorized by the owner.</p><p>All rights reserved. No new open-source license.</p></details></li><li><a download="audit.txt" href="files/files/audit.txt.txt">files/audit.txt</a>
+<span>receipt · 196 bytes</span><details><summary>Hash, attribution &amp; rights</summary>
+<code class="hash">1138ee46dd75105252d3d3b99fef16bd3771c5e8c9cb15978bb14d47f8449de8</code><p>Aleksandr Solnatus, with ChatGPT</p><p>Public reading and downloading on the Proof Wall authorized by the owner.</p><p>All rights reserved. No new open-source license.</p></details></li><li><a download="controls.py" href="files/files/controls.py.txt">files/controls.py</a>
+<span>code · 1,439 bytes</span><details><summary>Hash, attribution &amp; rights</summary>
+<code class="hash">6ab20a753c647ccdcbd40bfd6ead6b85fa635559db5ebc83f442717308dad3fa</code><p>Aleksandr Solnatus, with ChatGPT</p><p>Public reading and downloading on the Proof Wall authorized by the owner.</p><p>All rights reserved. No new open-source license.</p></details></li><li><a download="crosscheck.py" href="files/files/crosscheck.py.txt">files/crosscheck.py</a>
+<span>code · 8,731 bytes</span><details><summary>Hash, attribution &amp; rights</summary>
+<code class="hash">1fe91a85aa39f640c536e9889fdbda5c2c82d0481bd46a8111b1f9789a7e9b22</code><p>Aleksandr Solnatus, with ChatGPT</p><p>Public reading and downloading on the Proof Wall authorized by the owner.</p><p>All rights reserved. No new open-source license.</p></details></li><li><a download="paper.py" href="files/files/paper.py.txt">files/paper.py</a>
+<span>code · 6,221 bytes</span><details><summary>Hash, attribution &amp; rights</summary>
+<code class="hash">c527f911e694496113dd84683adf70e57faa14c65c97ca2f19498395210b1d09</code><p>Aleksandr Solnatus, with ChatGPT</p><p>Public reading and downloading on the Proof Wall authorized by the owner.</p><p>All rights reserved. No new open-source license.</p></details></li><li><a download="receipt.json" href="files/files/receipt.json.txt">files/receipt.json</a>
+<span>data · 142,384 bytes</span><details><summary>Hash, attribution &amp; rights</summary>
+<code class="hash">afea30dc9d3008559238013ca3fcfc679829a7d0047ae0905e37b719093c9818</code><p>Aleksandr Solnatus, with ChatGPT</p><p>Public reading and downloading on the Proof Wall authorized by the owner.</p><p>All rights reserved. No new open-source license.</p></details></li><li><a download="replay.txt" href="files/files/replay.txt.txt">files/replay.txt</a>
+<span>receipt · 731 bytes</span><details><summary>Hash, attribution &amp; rights</summary>
+<code class="hash">ef0d4aa26603f66f99a32b97f5fe412490c5ba65ec2cad518ccf3965d8200a37</code><p>Aleksandr Solnatus, with ChatGPT</p><p>Public reading and downloading on the Proof Wall authorized by the owner.</p><p>All rights reserved. No new open-source license.</p></details></li><li><a download="survey.py" href="files/files/survey.py.txt">files/survey.py</a>
+<span>code · 7,081 bytes</span><details><summary>Hash, attribution &amp; rights</summary>
+<code class="hash">7853c834e161557e439e11b473f3a144992a153089b2b95c92454db901d5b1aa</code><p>Aleksandr Solnatus, with ChatGPT</p><p>Public reading and downloading on the Proof Wall authorized by the owner.</p><p>All rights reserved. No new open-source license.</p></details></li><li><a download="verify.py" href="files/files/verify.py.txt">files/verify.py</a>
+<span>code · 821 bytes</span><details><summary>Hash, attribution &amp; rights</summary>
+<code class="hash">a6226b74cc551bcd8d5f54eb9140489d4406518f6d773a7a7a1e7975ce9c4d1d</code><p>Aleksandr Solnatus, with ChatGPT</p><p>Public reading and downloading on the Proof Wall authorized by the owner.</p><p>All rights reserved. No new open-source license.</p></details></li></ul>
+<p><a href="exhibit.json">Exhibit JSON</a> · <a href="submitted-manifest.json">Original manifest</a> · <a href="snapshot.json">Snapshot</a></p>
+<h3>Provenance</h3><p>Aleksandr Solnatus, ChatGPT</p><p>Seven in the Dark, The Late Copy. Source revision ab93405605607cf0cccc76630051b6feffe4630a. Selected simulation files and recorded checks.</p><h3>Version note</h3><p>Clarifies contact timing, the known stack, and what counts toward four bits. The listed evidence files retain their supplied bytes.</p>
+<h3>Publication &amp; reuse</h3><p>Aleksandr Solnatus, with ChatGPT</p><p>Public reading and downloading on the Proof Wall authorized by the owner.</p><p>All rights reserved. No new open-source license.</p>
+<p class="fine">Publication review is not a mathematical certification. A finite test is not a general proof.</p>
+<a href="../../../contribute.html?exhibit=the-late-copy%40v1">Suggest a correction or connection →</a></aside></div></main><footer><span>We attract by method.</span><div><a href="../../../index.json">Machine-readable index</a> · <a href="../../../llms.txt">For agents</a> · <a href="../../../release-manifest.json">File hashes</a></div><p>No accounts, analytics, or submission server. Hosting providers may keep security logs.</p></footer></body></html>

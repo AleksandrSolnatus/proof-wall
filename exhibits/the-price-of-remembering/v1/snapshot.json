@@ -1,0 +1,57 @@
+{
+  "files": {
+    "article.md": {
+      "bytes": 3341,
+      "sha256": "7cea31aa289422ffea72235e9937893265809d3890abb1c495a194bd87dfe453"
+    },
+    "exhibit.json": {
+      "bytes": 6866,
+      "sha256": "c047b558ed395b126df050203ebb3b87d28ea6c166a33b702f881e7dfdd2bab7"
+    },
+    "files/Base.agda.txt": {
+      "bytes": 688,
+      "sha256": "9477201d8eee5b1cb8d031ba3677bb89b5742b2dca38df709ecc2827ceb509dc"
+    },
+    "files/Ceiling.agda.txt": {
+      "bytes": 2262,
+      "sha256": "e269aa5e09f58789fa9b8a15b671a78b6e10114762bcb999de89f8ffaa73d4a7"
+    },
+    "files/Changing.agda.txt": {
+      "bytes": 1642,
+      "sha256": "8fdb4b3323c78805c0aa3ab20a67068cb4705a8f63c8309ef1b46d7b7a89e631"
+    },
+    "files/Day07.agda.txt": {
+      "bytes": 3846,
+      "sha256": "87a87b7b21054a6e32fe158afce3078b230f815a2585c21228ec25d3ecaff10f"
+    },
+    "files/Day08.agda.txt": {
+      "bytes": 718,
+      "sha256": "f9c48eb72b1dedf12175fe42b41d37022a07b602fd031d5a8bebdf7c3e85e544"
+    },
+    "files/Day09.agda.txt": {
+      "bytes": 1924,
+      "sha256": "d362fcb21c90a98e031bc6e98d580e5b3c63d060ba266ded1d5e4327fa618f24"
+    },
+    "files/LastAddition.agda.txt": {
+      "bytes": 2159,
+      "sha256": "e08ce9861e6969667f5bcfc21a603557403f87374957ae8f388b09177ad10af0"
+    },
+    "files/ReceiptCount.agda.txt": {
+      "bytes": 2328,
+      "sha256": "c3a1022c54eb63291138c3262cfe57379a1fb400ca42035bf3960606c5845f65"
+    },
+    "files/SilentStones.agda.txt": {
+      "bytes": 981,
+      "sha256": "a702d81739ede85a4422b0db6f5bd21f6f6af68d8773d0a1a340a6e7b21b2092"
+    },
+    "files/check.txt": {
+      "bytes": 457,
+      "sha256": "27bccb122b8df90c085da21641b41dc1ab39e7d6d7788f428f0a617ef2c537d1"
+    },
+    "files/count.py": {
+      "bytes": 594,
+      "sha256": "f413799dca178fe73006f5dc5e60be26d905816bb7f7e4b6cd861597bea0439e"
+    }
+  },
+  "package_sha256": "27ffbb7457146cacee6ceaf7370645bf6cefd049cfade237d092d8c992846dd7"
+}

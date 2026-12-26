@@ -1,0 +1,3 @@
+PASS  fixed cells and bounded-hop relaxation
+Ambiguous history simulations including repeat settings: 30552
+Six seven-panel regimes, 180 nominal rows, all local reader sets and sizes 4 through 11

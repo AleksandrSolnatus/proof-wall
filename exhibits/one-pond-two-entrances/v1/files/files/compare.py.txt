@@ -1,0 +1,9 @@
+import json,re
+from pathlib import Path
+rows=json.loads(Path('comparisons.json').read_text())
+ticks=[r['tick'] for r in rows]
+assert len(rows)==len(set(ticks))==35 and ticks==sorted(ticks)
+for r in rows:
+    assert re.fullmatch('[a-f0-9]{64}',r['restart'])
+    assert r['uninterrupted']==r['restart']==r['secondClient'],r['tick']
+print('35/35 recorded digests agree across three runs, ticks',ticks[0],'to',ticks[-1])

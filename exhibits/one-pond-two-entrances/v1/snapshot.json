@@ -1,0 +1,25 @@
+{
+  "files": {
+    "article.md": {
+      "bytes": 2433,
+      "sha256": "7e1bed336544bd7273b6d562476ba5e91ff10b15ac53dc69b72e375f0aadeb5f"
+    },
+    "exhibit.json": {
+      "bytes": 3456,
+      "sha256": "52e5036a4f6860966f44f7ed11726d6f1f77f38fbed851e6d349c36c5d0fc36f"
+    },
+    "files/check.txt": {
+      "bytes": 65,
+      "sha256": "0dd1f4e0e032f051150dd7dabe9584d3ce887a32a5a9879f58a2a9ad7bd2ecdf"
+    },
+    "files/compare.py": {
+      "bytes": 417,
+      "sha256": "fa7e933e79f49c07631d36a72e8a07b2d629094fdcbc7e11bfd8837e9d4adb62"
+    },
+    "files/comparisons.json": {
+      "bytes": 9978,
+      "sha256": "4438ad2686fa0c2bc42ffb2b67f630dfc91c31377f3d948654e1d3a1801ff71a"
+    }
+  },
+  "package_sha256": "87c2be8bb94f9b9b08d8c3ce196c95ae56f9672ac3479adef72f3b58eed59136"
+}

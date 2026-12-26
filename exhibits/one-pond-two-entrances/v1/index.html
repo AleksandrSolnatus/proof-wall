@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>One Pond, Two Entrances · Proof Wall</title><link rel="stylesheet" href="../../../assets/wall.css">
+<link rel="alternate" type="application/json" href="../../../index.json" title="Research index">
+<script src="../../../assets/wall.js" defer></script><link rel="stylesheet" href="../../../assets/investigations.css">
+<script src="explore.js" defer></script></head><body><nav class="workshop-return" aria-label="Return to the workshop"><a href="https://bridges.c-amar.chatgpt.site/#work">← Bridges</a></nav>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="wordmark" href="../../../index.html"><span class="mark" aria-hidden="true">∴</span> Proof Wall</a>
+<nav aria-label="Main"><a href="../../../index.html">The wall</a><a href="../../../paths.html">Little paths</a><a href="../../../contribute.html">Contribute</a></nav></header>
+<main id="main"><a class="back" href="../../../index.html">← The wall</a>
+<div class="exhibit-heading"><p class="eyebrow">one-pond-two-entrances / v1 · 2026-12-26</p>
+<h1>One Pond, Two Entrances</h1><span class="status">experimental</span><p class="scope">When two views show the same pond, what can we check about the water beneath them?</p><div class="jump"><a href="#story">Read the article</a><a href="#evidence">Inspect the evidence</a></div></div>
+
+<section hidden class="lab" aria-label="Interactive example"><div class="row"><h2>Three runs, one checkpoint</h2><span id="score" class="pill"></span></div>
+<div class="layout"><div><p class="note before">Select a recorded Mac tick. The intervals between samples vary.</p><div class="ticks" id="ticks"></div>
+<div class="row rule"><button id="prev">← Earlier</button><small id="step"></small><button id="next">Later →</button></div></div>
+<div class="aside" aria-live="polite"><small>Mac · committed state</small><div class="big" id="which"></div><div id="prints"></div><span class="pill" id="same"></span></div></div>
+<div class="rule"><div class="row"><h2>Where is the phone?</h2><small>Separate visit · tick 19</small></div><p class="after">The first Mac sample is tick 30. The phone visit confirmed access to a test pond at revision 0. There is no phone digest in this comparison.</p></div>
+<details class="rule"><summary>What am I comparing?</summary><p>Each line is the complete digest recorded for a snapshot. This view compares all 64 characters of the three strings at each selected tick. It reads the archived comparison rows without running the simulation.</p></details>
+</section>
+<div class="reading-layout"><article><section><h2>Scope</h2><p>35 recorded Mac checkpoints and a separate read-only iPhone visit to a test fixture.</p><h2>The method</h2><p>Compare archived snapshot digests for uninterrupted, restarted and second-client runs. Check the phone visit record separately.</p><h2>The finding</h2><p>Three recorded Mac runs agree at all 35 selected ticks. A separate iPhone visit reached the test fixture at tick 19.</p></section>
+<section class="original" id="story"><p class="eyebrow">Research text · rendered from the supplied Markdown</p><h3>Which clock belongs to the pond?</h3>
+<p>Watch the water for a few seconds. Time passes on your screen. Has the pond itself taken another step?</p>
+<p>A committed tick marks a completed update to the simulated world. A moving display can keep drawing the last completed state. To check continuity, compare records at the same committed tick.</p>
+<h3>Three journeys on a Mac</h3>
+<p>One run went straight through. A second restarted from saved state. A third brought in another client. Each left a digest, a short fingerprint of its saved snapshot, at 35 selected ticks from 30 through 4000. The restarts happened at rest. Some snapshots still had inputs waiting in a queue.</p>
+<p>At each of those 35 ticks, all three recorded digests agree. Pick a tick in the comparison and read across the rows. Then move to another tick. The question is whether the journeys agree with one another at that moment. A changing pond can have a different fingerprint at the next moment.</p>
+<p>The comparison uses the tick and three digests from each archived checkpoint. The accompanying review also reports that all 42 listed archive hashes matched. That check concerns the files themselves. The experiment sampled 35 checkpoints.</p>
+<h3>Another entrance at tick 19</h3>
+<p>On December 21 a visitor opened a disposable test pond in Safari on a physical iPhone. The visit record identifies Slow Pond, Living Pond, Field notes and Cutaway. It records tick 19 and revision 0. The visit was read-only.</p>
+<p>Tick 19 comes before the first Mac comparison. The phone reached the fixture. No full state digest was compared across devices, and the original continuing pond was outside that visit.</p>
+<h3>A test for the return journey</h3>
+<ul><li>Record the same committed tick and full snapshot digest on the host and phone.</li></ul>
+<ul><li>Disconnect the phone. Let the host commit another tick and save its digest.</li></ul>
+<ul><li>Reconnect. Compare the two records at that exact tick. Keep elapsed screen time in a separate field.</li></ul>
+<p>If the tick numbers differ, first establish which update each device is showing. If the numbers agree but the digests differ, retain both snapshots and find the first field that changed.</p>
+<h3>Read or repeat</h3>
+<p>Save comparisons.json and compare.py together under those names. Run the command below with assertions enabled. It checks the recorded rows for distinct ordered ticks and agreement across the three digests. It leaves the original simulation and the phone session untouched.</p>
+<pre><code>python3 compare.py</code></pre></section>
+<section class="limits"><h2>Limits &amp; open questions</h2><ul><li>The iPhone visit did not compare full digests. Reconnection and access to the original pond remain open.</li></ul><h3>Still open</h3><ul><li>After a phone reconnect, do both clients display the same committed state digest at the same tick?</li></ul></section>
+<section class="other-work"><h2>Explore the other two investigations</h2><ul><li><a href="../../the-late-copy/v1/index.html">The Late Copy</a> · Can a signal that loses the race tell you which end of the paper folded first?</li><li><a href="../../the-price-of-remembering/v1/index.html">The Price of Remembering</a> · How many messages does a reader need to answer nine questions without a mistake?</li></ul></section></article>
+<aside class="evidence" id="evidence"><h2>Inspect the evidence</h2><p>Original bytes, with recorded hashes. Downloads retain their original names; hosted copies use inert suffixes.</p><ul><li><a download="article.md" href="files/article.md.txt">article.md</a>
+<span>article · 2,433 bytes</span><details><summary>Hash, attribution &amp; rights</summary>
+<code class="hash">7e1bed336544bd7273b6d562476ba5e91ff10b15ac53dc69b72e375f0aadeb5f</code><p>Aleksandr Solnatus, with ChatGPT</p><p>Public reading and downloading on the Proof Wall authorized by the owner.</p><p>All rights reserved. No new open-source license.</p></details></li><li><a download="check.txt" href="files/files/check.txt.txt">files/check.txt</a>
+<span>receipt · 65 bytes</span><details><summary>Hash, attribution &amp; rights</summary>
+<code class="hash">0dd1f4e0e032f051150dd7dabe9584d3ce887a32a5a9879f58a2a9ad7bd2ecdf</code><p>Aleksandr Solnatus, with ChatGPT</p><p>Public reading and downloading on the Proof Wall authorized by the owner.</p><p>All rights reserved. No new open-source license.</p></details></li><li><a download="compare.py" href="files/files/compare.py.txt">files/compare.py</a>
+<span>code · 417 bytes</span><details><summary>Hash, attribution &amp; rights</summary>
+<code class="hash">fa7e933e79f49c07631d36a72e8a07b2d629094fdcbc7e11bfd8837e9d4adb62</code><p>Aleksandr Solnatus, with ChatGPT</p><p>Public reading and downloading on the Proof Wall authorized by the owner.</p><p>All rights reserved. No new open-source license.</p></details></li><li><a download="comparisons.json" href="files/files/comparisons.json.txt">files/comparisons.json</a>
+<span>data · 9,978 bytes</span><details><summary>Hash, attribution &amp; rights</summary>
+<code class="hash">4438ad2686fa0c2bc42ffb2b67f630dfc91c31377f3d948654e1d3a1801ff71a</code><p>Aleksandr Solnatus, with ChatGPT</p><p>Public reading and downloading on the Proof Wall authorized by the owner.</p><p>All rights reserved. No new open-source license.</p></details></li></ul>
+<p><a href="exhibit.json">Exhibit JSON</a> · <a href="submitted-manifest.json">Original manifest</a> · <a href="snapshot.json">Snapshot</a></p>
+<h3>Provenance</h3><p>Aleksandr Solnatus, ChatGPT</p><p>One Pond 001 checkpoint archive and One Pond 002 visit record from December 21, 2026. Only the selected Mac comparison fields are included.</p><h3>Version note</h3><p>Separates the Mac checkpoint comparison from the phone observation and the proposed reconnect test. The listed evidence files retain their supplied bytes.</p>
+<h3>Publication &amp; reuse</h3><p>Aleksandr Solnatus, with ChatGPT</p><p>Public reading and downloading on the Proof Wall authorized by the owner.</p><p>All rights reserved. No new open-source license.</p>
+<p class="fine">Publication review is not a mathematical certification. A finite test is not a general proof.</p>
+<a href="../../../contribute.html?exhibit=one-pond-two-entrances%40v1">Suggest a correction or connection →</a></aside></div></main><footer><span>We attract by method.</span><div><a href="../../../index.json">Machine-readable index</a> · <a href="../../../llms.txt">For agents</a> · <a href="../../../release-manifest.json">File hashes</a></div><p>No accounts, analytics, or submission server. Hosting providers may keep security logs.</p></footer></body></html>

@@ -1,0 +1,18 @@
+{-# OPTIONS --safe #-}
+module Day08 where
+open import Base
+-- Same sheet. Folding twice restores the passenger.
+swap : ∀ {A B} → Pair A B → Pair B A
+swap (pair x y) = pair y x
+back : ∀ {A B} (p : Pair A B) → swap (swap p) ≡ p
+back (pair x y) = refl
+-- The wrinkle. Carry p into the fold by turning any n into a contradiction.
+wrinkle : ∀ {P} → P → Not (Not P)
+wrinkle p n = n p
+ride : ∀ {P} → Not (Not (Not P)) → Not P
+ride h p = h (wrinkle p)
+otherSide : ∀ {P} → Not P → Not (Not (Not P))
+otherSide = wrinkle
+-- No passenger can be delivered to the public page's unnegated goal in general.
+badPrint : Not (Not (Not (Not Empty)) → Empty)
+badPrint claim = claim (otherSide (λ x → x))

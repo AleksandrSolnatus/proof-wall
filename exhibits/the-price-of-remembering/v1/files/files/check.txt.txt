@@ -1,0 +1,15 @@
+175 monotone tables; 79 distinct correctness masks
+1 messages: 7 of 9
+2 messages: 8 of 9
+3 messages: 9 of 9
+Agda version 2.6.4.3
+Checking ReceiptCount (ReceiptCount.agda).
+ Checking Base (Base.agda).
+ Checking Day07 (Day07.agda).
+ Checking LastAddition (LastAddition.agda).
+  Checking Changing (Changing.agda).
+   Checking SilentStones (SilentStones.agda).
+  Checking Day08 (Day08.agda).
+  Checking Day09 (Day09.agda).
+Checking Ceiling (Ceiling.agda).
+PASS

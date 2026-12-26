@@ -1,0 +1,79 @@
+{
+  "article": "article.md",
+  "artifact_type": "experiment",
+  "claim_scope": "35 recorded Mac checkpoints and a separate read-only iPhone visit to a test fixture.",
+  "date": "2026-12-26",
+  "files": [
+    {
+      "attribution": "Aleksandr Solnatus, with ChatGPT",
+      "bytes": 2433,
+      "license": "All rights reserved. No new open-source license.",
+      "media_type": "text/markdown",
+      "path": "article.md",
+      "rights": "Public reading and downloading on the Proof Wall authorized by the owner.",
+      "role": "article",
+      "sha256": "7e1bed336544bd7273b6d562476ba5e91ff10b15ac53dc69b72e375f0aadeb5f"
+    },
+    {
+      "attribution": "Aleksandr Solnatus, with ChatGPT",
+      "bytes": 65,
+      "license": "All rights reserved. No new open-source license.",
+      "media_type": "text/plain",
+      "path": "files/check.txt",
+      "rights": "Public reading and downloading on the Proof Wall authorized by the owner.",
+      "role": "receipt",
+      "sha256": "0dd1f4e0e032f051150dd7dabe9584d3ce887a32a5a9879f58a2a9ad7bd2ecdf"
+    },
+    {
+      "attribution": "Aleksandr Solnatus, with ChatGPT",
+      "bytes": 417,
+      "license": "All rights reserved. No new open-source license.",
+      "media_type": "text/x-python",
+      "path": "files/compare.py",
+      "rights": "Public reading and downloading on the Proof Wall authorized by the owner.",
+      "role": "code",
+      "sha256": "fa7e933e79f49c07631d36a72e8a07b2d629094fdcbc7e11bfd8837e9d4adb62"
+    },
+    {
+      "attribution": "Aleksandr Solnatus, with ChatGPT",
+      "bytes": 9978,
+      "license": "All rights reserved. No new open-source license.",
+      "media_type": "application/json",
+      "path": "files/comparisons.json",
+      "rights": "Public reading and downloading on the Proof Wall authorized by the owner.",
+      "role": "data",
+      "sha256": "4438ad2686fa0c2bc42ffb2b67f630dfc91c31377f3d948654e1d3a1801ff71a"
+    }
+  ],
+  "finding": "Three recorded Mac runs agree at all 35 selected ticks. A separate iPhone visit reached the test fixture at tick 19.",
+  "gardens": [],
+  "id": "one-pond-two-entrances",
+  "limitations": [
+    "The iPhone visit did not compare full digests. Reconnection and access to the original pond remain open."
+  ],
+  "method": "Compare archived snapshot digests for uninterrupted, restarted and second-client runs. Check the phone visit record separately.",
+  "open_questions": [
+    "After a phone reconnect, do both clients display the same committed state digest at the same tick?"
+  ],
+  "provenance": {
+    "authors": [
+      "Aleksandr Solnatus",
+      "ChatGPT"
+    ],
+    "change_note": "Separates the Mac checkpoint comparison from the phone observation and the proposed reconnect test. The listed evidence files retain their supplied bytes.",
+    "origin": "One Pond 001 checkpoint archive and One Pond 002 visit record from December 21, 2026. Only the selected Mac comparison fields are included."
+  },
+  "publication": {
+    "attribution": "Aleksandr Solnatus, with ChatGPT",
+    "intent": "request-review",
+    "license": "All rights reserved. No new open-source license.",
+    "rights": "Public reading and downloading on the Proof Wall authorized by the owner."
+  },
+  "question": "When two views show the same pond, what can we check about the water beneath them?",
+  "relations": [],
+  "sample": false,
+  "schema_version": 1,
+  "status": "experimental",
+  "title": "One Pond, Two Entrances",
+  "version": 1
+}

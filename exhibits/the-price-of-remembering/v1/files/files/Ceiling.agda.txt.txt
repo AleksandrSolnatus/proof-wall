@@ -1,0 +1,82 @@
+{-# OPTIONS --safe #-}
+module Ceiling where
+open import Base
+open import Day07
+
+-- The endpoints are absorbing under monotonicity.
+bottom : ∀ x → Le red x
+bottom red = rr
+bottom pearl = rp
+bottom blue = rb
+top : ∀ x → Le x blue
+top red = rb
+top pearl = pb
+top blue = bb
+
+up : ∀ {x y} → x ≡ blue → Le x y → y ≡ blue
+up refl bb = refl
+down : ∀ {x y} → y ≡ red → Le x y → x ≡ red
+down refl rr = refl
+
+allBlue : ∀ e → run e red red ≡ blue → ∀ x y → run e x y ≡ blue
+allBlue e hit x y = up hit (ordered e (bottom x) (bottom y))
+allRed : ∀ e → run e blue blue ≡ red → ∀ x y → run e x y ≡ red
+allRed e hit x y = down hit (ordered e (top x) (top y))
+
+-- Score each cell once, grouping the two disjoint drops in Sum.
+hit : Wind → Wind → Nat
+hit red red = 1
+hit pearl pearl = 1
+hit blue blue = 1
+hit _ _ = 0
+
+score : Circuit → Nat
+score e = (p red red + p red pearl) + ((p pearl blue + p blue blue) +
+          (p red blue + (p pearl red + (p pearl pearl + (p blue red + p blue pearl)))))
+  where
+  p : Wind → Wind → Nat
+  p x y = hit (run e x y) (sum x y)
+
+data _≤_ : Nat → Nat → Set where
+  z : ∀ {y} → zero ≤ y
+  s : ∀ {x y} → x ≤ y → suc x ≤ suc y
+
+add : ∀ {a b c d} → a ≤ b → c ≤ d → (a + c) ≤ (b + d)
+add {b = zero} z q = q
+add {b = suc b} z q = weaken (add {b = b} z q)
+  where
+  weaken : ∀ {x y} → x ≤ y → x ≤ suc y
+  weaken z = z
+  weaken (s p) = s (weaken p)
+add (s p) q = s (add p q)
+
+one : ∀ x y → hit x y ≤ 1
+one red red = s z
+one red pearl = z
+one red blue = z
+one pearl red = z
+one pearl pearl = s z
+one pearl blue = z
+one blue red = z
+one blue pearl = z
+one blue blue = s z
+
+dropBound : ∀ {x y} → Le x y → (hit x blue + hit y red) ≤ 1
+dropBound rr = s z
+dropBound rp = z
+dropBound rb = z
+dropBound pp = z
+dropBound pb = z
+dropBound bb = s z
+
+ceiling : ∀ e → score e ≤ 7
+ceiling e = add (dropBound (ordered e rr rp))
+  (add (dropBound (ordered e pb bb))
+  (add (cell red blue) (add (cell pearl red) (add (cell pearl pearl)
+  (add (cell blue red) (cell blue pearl))))))
+  where
+  cell : ∀ x y → hit (run e x y) (sum x y) ≤ 1
+  cell x y = one (run e x y) (sum x y)
+
+attained : score (merge A B) ≡ 7
+attained = refl

@@ -1,0 +1,147 @@
+{-# OPTIONS --safe #-}
+module Day07 where
+open import Base
+data Wind : Set where red pearl blue : Wind
+inverse : Wind → Wind
+inverse red = blue
+inverse pearl = pearl
+inverse blue = red
+any : Wind → Wind → Wind
+any pearl b = b
+any red blue = pearl
+any blue red = pearl
+any red _ = red
+any blue _ = blue
+consensus : Wind → Wind → Wind
+consensus red red = red
+consensus blue blue = blue
+consensus _ _ = pearl
+sum : Wind → Wind → Wind
+sum red red = blue
+sum blue blue = red
+sum a b = any a b
+-- The added switch is explicit. A mesh crossing alone cannot do this.
+switch : Wind → Wind → Wind
+switch pearl w = w
+switch red w = inverse w
+switch blue w = inverse w
+works : ∀ a b → switch (consensus a b) (any a b) ≡ sum a b
+works red red = refl
+works red pearl = refl
+works red blue = refl
+works pearl red = refl
+works pearl pearl = refl
+works pearl blue = refl
+works blue red = refl
+works blue pearl = refl
+works blue blue = refl
+
+-- Even a fixed inherited blue, or any fixed constant, is monotone.
+data Circuit : Set where
+  A B : Circuit
+  memory : Wind → Circuit
+  agree merge : Circuit → Circuit → Circuit
+run : Circuit → Wind → Wind → Wind
+run A a b = a
+run B a b = b
+run (memory w) a b = w
+run (agree x y) a b = consensus (run x a b) (run y a b)
+run (merge x y) a b = any (run x a b) (run y a b)
+data Le : Wind → Wind → Set where
+  rr : Le red red
+  rp : Le red pearl
+  rb : Le red blue
+  pp : Le pearl pearl
+  pb : Le pearl blue
+  bb : Le blue blue
+Mono : (Wind → Wind → Wind) → Set
+Mono f = ∀ {u v w z} → Le u v → Le w z → Le (f u w) (f v z)
+anyMono : Mono any
+anyMono rr rr = rr
+anyMono rr rp = rr
+anyMono rr rb = rp
+anyMono rr pp = rr
+anyMono rr pb = rp
+anyMono rr bb = pp
+anyMono rp rr = rr
+anyMono rp rp = rp
+anyMono rp rb = rb
+anyMono rp pp = rp
+anyMono rp pb = rb
+anyMono rp bb = pb
+anyMono rb rr = rp
+anyMono rb rp = rb
+anyMono rb rb = rb
+anyMono rb pp = rb
+anyMono rb pb = rb
+anyMono rb bb = pb
+anyMono pp rr = rr
+anyMono pp rp = rp
+anyMono pp rb = rb
+anyMono pp pp = pp
+anyMono pp pb = pb
+anyMono pp bb = bb
+anyMono pb rr = rp
+anyMono pb rp = rb
+anyMono pb rb = rb
+anyMono pb pp = pb
+anyMono pb pb = pb
+anyMono pb bb = bb
+anyMono bb rr = pp
+anyMono bb rp = pb
+anyMono bb rb = pb
+anyMono bb pp = bb
+anyMono bb pb = bb
+anyMono bb bb = bb
+consensusMono : Mono consensus
+consensusMono rr rr = rr
+consensusMono rr rp = rp
+consensusMono rr rb = rp
+consensusMono rr pp = pp
+consensusMono rr pb = pp
+consensusMono rr bb = pp
+consensusMono rp rr = rp
+consensusMono rp rp = rp
+consensusMono rp rb = rp
+consensusMono rp pp = pp
+consensusMono rp pb = pp
+consensusMono rp bb = pp
+consensusMono rb rr = rp
+consensusMono rb rp = rp
+consensusMono rb rb = rb
+consensusMono rb pp = pp
+consensusMono rb pb = pb
+consensusMono rb bb = pb
+consensusMono pp rr = pp
+consensusMono pp rp = pp
+consensusMono pp rb = pp
+consensusMono pp pp = pp
+consensusMono pp pb = pp
+consensusMono pp bb = pp
+consensusMono pb rr = pp
+consensusMono pb rp = pp
+consensusMono pb rb = pb
+consensusMono pb pp = pp
+consensusMono pb pb = pb
+consensusMono pb bb = pb
+consensusMono bb rr = pp
+consensusMono bb rp = pp
+consensusMono bb rb = pb
+consensusMono bb pp = pp
+consensusMono bb pb = pb
+consensusMono bb bb = bb
+ordered : ∀ e → Mono (run e)
+ordered A p q = p
+ordered B p q = q
+ordered (memory red) p q = rr
+ordered (memory pearl) p q = pp
+ordered (memory blue) p q = bb
+ordered (agree x y) p q = consensusMono (ordered x p q) (ordered y p q)
+ordered (merge x y) p q = anyMono (ordered x p q) (ordered y p q)
+impossible : Le blue red → Empty
+impossible ()
+noFixedPin : ∀ e → (∀ a b → run e a b ≡ sum a b) → Empty
+noFixedPin e h = impossible (transport (h pearl blue) (h blue blue) (ordered e pb bb))
+  where
+  transport : ∀ {u v x y} → u ≡ x → v ≡ y → Le u v → Le x y
+  transport refl refl p = p

@@ -1,0 +1,159 @@
+{
+  "article": "article.md",
+  "artifact_type": "proof",
+  "claim_scope": "Nine equally weighted input pairs. The selector sees both inputs. Each fixed message selects a monotone decoder.",
+  "date": "2026-12-26",
+  "files": [
+    {
+      "attribution": "Aleksandr Solnatus, with ChatGPT",
+      "bytes": 3341,
+      "license": "All rights reserved. No new open-source license.",
+      "media_type": "text/markdown",
+      "path": "article.md",
+      "rights": "Public reading and downloading on the Proof Wall authorized by the owner.",
+      "role": "article",
+      "sha256": "7cea31aa289422ffea72235e9937893265809d3890abb1c495a194bd87dfe453"
+    },
+    {
+      "attribution": "Aleksandr Solnatus, with ChatGPT",
+      "bytes": 688,
+      "license": "All rights reserved. No new open-source license.",
+      "media_type": "text/plain",
+      "path": "files/Base.agda.txt",
+      "rights": "Public reading and downloading on the Proof Wall authorized by the owner.",
+      "role": "proof",
+      "sha256": "9477201d8eee5b1cb8d031ba3677bb89b5742b2dca38df709ecc2827ceb509dc"
+    },
+    {
+      "attribution": "Aleksandr Solnatus, with ChatGPT",
+      "bytes": 2262,
+      "license": "All rights reserved. No new open-source license.",
+      "media_type": "text/plain",
+      "path": "files/Ceiling.agda.txt",
+      "rights": "Public reading and downloading on the Proof Wall authorized by the owner.",
+      "role": "proof",
+      "sha256": "e269aa5e09f58789fa9b8a15b671a78b6e10114762bcb999de89f8ffaa73d4a7"
+    },
+    {
+      "attribution": "Aleksandr Solnatus, with ChatGPT",
+      "bytes": 1642,
+      "license": "All rights reserved. No new open-source license.",
+      "media_type": "text/plain",
+      "path": "files/Changing.agda.txt",
+      "rights": "Public reading and downloading on the Proof Wall authorized by the owner.",
+      "role": "proof",
+      "sha256": "8fdb4b3323c78805c0aa3ab20a67068cb4705a8f63c8309ef1b46d7b7a89e631"
+    },
+    {
+      "attribution": "Aleksandr Solnatus, with ChatGPT",
+      "bytes": 3846,
+      "license": "All rights reserved. No new open-source license.",
+      "media_type": "text/plain",
+      "path": "files/Day07.agda.txt",
+      "rights": "Public reading and downloading on the Proof Wall authorized by the owner.",
+      "role": "proof",
+      "sha256": "87a87b7b21054a6e32fe158afce3078b230f815a2585c21228ec25d3ecaff10f"
+    },
+    {
+      "attribution": "Aleksandr Solnatus, with ChatGPT",
+      "bytes": 718,
+      "license": "All rights reserved. No new open-source license.",
+      "media_type": "text/plain",
+      "path": "files/Day08.agda.txt",
+      "rights": "Public reading and downloading on the Proof Wall authorized by the owner.",
+      "role": "proof",
+      "sha256": "f9c48eb72b1dedf12175fe42b41d37022a07b602fd031d5a8bebdf7c3e85e544"
+    },
+    {
+      "attribution": "Aleksandr Solnatus, with ChatGPT",
+      "bytes": 1924,
+      "license": "All rights reserved. No new open-source license.",
+      "media_type": "text/plain",
+      "path": "files/Day09.agda.txt",
+      "rights": "Public reading and downloading on the Proof Wall authorized by the owner.",
+      "role": "proof",
+      "sha256": "d362fcb21c90a98e031bc6e98d580e5b3c63d060ba266ded1d5e4327fa618f24"
+    },
+    {
+      "attribution": "Aleksandr Solnatus, with ChatGPT",
+      "bytes": 2159,
+      "license": "All rights reserved. No new open-source license.",
+      "media_type": "text/plain",
+      "path": "files/LastAddition.agda.txt",
+      "rights": "Public reading and downloading on the Proof Wall authorized by the owner.",
+      "role": "proof",
+      "sha256": "e08ce9861e6969667f5bcfc21a603557403f87374957ae8f388b09177ad10af0"
+    },
+    {
+      "attribution": "Aleksandr Solnatus, with ChatGPT",
+      "bytes": 2328,
+      "license": "All rights reserved. No new open-source license.",
+      "media_type": "text/plain",
+      "path": "files/ReceiptCount.agda.txt",
+      "rights": "Public reading and downloading on the Proof Wall authorized by the owner.",
+      "role": "proof",
+      "sha256": "c3a1022c54eb63291138c3262cfe57379a1fb400ca42035bf3960606c5845f65"
+    },
+    {
+      "attribution": "Aleksandr Solnatus, with ChatGPT",
+      "bytes": 981,
+      "license": "All rights reserved. No new open-source license.",
+      "media_type": "text/plain",
+      "path": "files/SilentStones.agda.txt",
+      "rights": "Public reading and downloading on the Proof Wall authorized by the owner.",
+      "role": "proof",
+      "sha256": "a702d81739ede85a4422b0db6f5bd21f6f6af68d8773d0a1a340a6e7b21b2092"
+    },
+    {
+      "attribution": "Aleksandr Solnatus, with ChatGPT",
+      "bytes": 457,
+      "license": "All rights reserved. No new open-source license.",
+      "media_type": "text/plain",
+      "path": "files/check.txt",
+      "rights": "Public reading and downloading on the Proof Wall authorized by the owner.",
+      "role": "receipt",
+      "sha256": "27bccb122b8df90c085da21641b41dc1ab39e7d6d7788f428f0a617ef2c537d1"
+    },
+    {
+      "attribution": "Aleksandr Solnatus, with ChatGPT",
+      "bytes": 594,
+      "license": "All rights reserved. No new open-source license.",
+      "media_type": "text/x-python",
+      "path": "files/count.py",
+      "rights": "Public reading and downloading on the Proof Wall authorized by the owner.",
+      "role": "code",
+      "sha256": "f413799dca178fe73006f5dc5e60be26d905816bb7f7e4b6cd861597bea0439e"
+    }
+  ],
+  "finding": "One, two and three messages attain exactly seven, eight and nine correct cells respectively.",
+  "gardens": [],
+  "id": "the-price-of-remembering",
+  "limitations": [
+    "The score counts distinct messages. It excludes the cost of selecting one. The two-message ceiling uses a pigeonhole inference."
+  ],
+  "method": "Check the Agda proofs and independently enumerate every monotone table on two three-valued inputs.",
+  "open_questions": [
+    "What happens when the selector can inspect only one input?"
+  ],
+  "provenance": {
+    "authors": [
+      "Aleksandr Solnatus",
+      "ChatGPT"
+    ],
+    "change_note": "Shows the diagonal bound and all three constructions, separating the formal claims from the counting step. The listed evidence files retain their supplied bytes.",
+    "origin": "ReceiptCount and its eight companion modules. The accompanying enumeration checks monotone answer tables separately."
+  },
+  "publication": {
+    "attribution": "Aleksandr Solnatus, with ChatGPT",
+    "intent": "request-review",
+    "license": "All rights reserved. No new open-source license.",
+    "rights": "Public reading and downloading on the Proof Wall authorized by the owner."
+  },
+  "question": "How many messages does a reader need to answer nine questions without a mistake?",
+  "relations": [],
+  "sample": false,
+  "schema_version": 1,
+  "status": "verified-finite-result",
+  "title": "The Price of Remembering",
+  "version": 1
+}

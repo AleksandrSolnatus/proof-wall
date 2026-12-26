@@ -1,0 +1,25 @@
+{-# OPTIONS --safe #-}
+module SilentStones where
+open import Base
+-- Two fives. Movement and the observer's reading have different types.
+data Who : Set where east west : Who
+five : Who → Nat
+five east = 5
+five west = 5
+observe : Pair Who Who → Pair Nat Nat
+observe (pair a b) = pair (five a) (five b)
+moved : Not (pair east west ≡ pair west east)
+moved ()
+unchanged : observe (pair east west) ≡ observe (pair west east)
+unchanged = refl
+
+-- The square. Natural-valued snapshots and a general coordinated step.
+edges : Nat → Nat → Nat → Nat → List Nat
+edges a b c d = (a + b) ∷ (b + c) ∷ (c + d) ∷ (d + a) ∷ []
+oneStep : ∀ a b → a + suc b ≡ suc (a + b)
+oneStep zero b = refl
+oneStep (suc a) b = ap suc (oneStep a b)
+slide : ∀ a b c d → edges a (suc b) c (suc d) ≡ edges (suc a) b (suc c) d
+slide a b c d rewrite oneStep a b | oneStep c d | oneStep b c | oneStep d a = refl
+fourStones : edges 2 5 5 3 ≡ edges 3 4 6 2
+fourStones = slide 2 4 5 2

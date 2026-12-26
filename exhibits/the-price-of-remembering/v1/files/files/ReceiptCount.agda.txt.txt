@@ -1,0 +1,66 @@
+{-# OPTIONS --safe #-}
+module ReceiptCount where
+open import Base
+open import Day07
+import LastAddition as L
+
+-- The selector may inspect both inputs freely. For a fixed message
+-- the decoder must be monotone in the two ordinary inputs.
+module Lower (M : Set) (send : Wind → Wind → M)
+             (decode : M → Wind → Wind → Wind)
+             (mono : ∀ m → Mono (decode m))
+             (exact : ∀ a b → decode (send a b) a b ≡ sum a b) where
+  tag : Wind → M
+  tag x = send x x
+
+  collision : ∀ {x y} → Le x y → tag x ≡ tag y → Le (sum x x) (sum y y)
+  collision {x} {y} p eq rewrite sym (exact x x) | sym (exact y y) =
+    move eq (mono (tag x) p p)
+    where
+    move : ∀ {m n} → m ≡ n → Le (decode m x x) (decode m y y) →
+                             Le (decode m x x) (decode n y y)
+    move refl h = h
+
+  red-pearl : Not (tag red ≡ tag pearl)
+  red-pearl eq with collision rp eq
+  ... | ()
+  red-blue : Not (tag red ≡ tag blue)
+  red-blue eq = impossible (collision rb eq)
+  pearl-blue : Not (tag pearl ≡ tag blue)
+  pearl-blue eq with collision pb eq
+  ... | ()
+
+-- Three messages suffice. The input-dependent preparation is explicit.
+-- Only Any and a stored digit occur in the decoder.
+prepare : Wind → Wind → Wind
+prepare a b = L.digit (L.prepare (consensus a b))
+decoder : Wind → Circuit
+decoder m = merge (merge (merge A B) (memory m)) (memory m)
+exact-three : ∀ a b → run (decoder (prepare a b)) a b ≡ sum a b
+exact-three = L.correct
+monotone-three : ∀ m → Mono (run (decoder m))
+monotone-three m = ordered (decoder m)
+
+-- With two messages at least one diagonal cell must fail by Lower.
+-- Here only blue-blue fails.
+flag : Wind → Wind → Bool
+flag red red = true
+flag _ _ = false
+choice : Bool → Circuit
+choice true = memory blue
+choice false = merge A B
+two : Wind → Wind → Wind
+two x y = run (choice (flag x y)) x y
+exceptBB : ∀ x y → Not (Pair (x ≡ blue) (y ≡ blue)) → two x y ≡ sum x y
+exceptBB red red _ = refl
+exceptBB red pearl _ = refl
+exceptBB red blue _ = refl
+exceptBB pearl red _ = refl
+exceptBB pearl pearl _ = refl
+exceptBB pearl blue _ = refl
+exceptBB blue red _ = refl
+exceptBB blue pearl _ = refl
+exceptBB blue blue h with h (pair refl refl)
+... | ()
+missBB : Not (two blue blue ≡ sum blue blue)
+missBB ()

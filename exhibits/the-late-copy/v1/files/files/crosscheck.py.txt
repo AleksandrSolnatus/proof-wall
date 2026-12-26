@@ -1,0 +1,182 @@
+"""Second author-side calculation. No imports from the simulator.
+Fixed tabletop locations, signed adjacency differences and synchronous relaxation.
+"""
+import json
+from itertools import combinations
+from pathlib import Path
+from collections import defaultdict
+
+U=256
+
+
+def require(test, name):
+    if not test:
+        raise RuntimeError(name)
+
+
+def strips(n):
+    # At each reflection the old adjacencies survive unsigned. Difference the sets.
+    def visit(cols, path, saved, flip):
+        l,r=min(cols),max(cols)
+        if l==r:
+            yield cols[l],path,saved,flip
+            return
+        for left in [True,False]:
+            for w in range(1,(r-l+1)//2+1):
+                axis=2*(l+w)-1 if left else 2*(r-w)+1
+                positions={}; airtime=flip
+                for x,word in cols.items():
+                    moving=(x<l+w if left else x>r-w)
+                    at=axis-x if moving else x
+                    if moving:
+                        if not airtime and 2 in map(abs,word):
+                            airtime=U*(len(path)+1)
+                        word=tuple(map(int.__neg__,word[::-1]))
+                    positions.setdefault(at,{})[moving]=word
+                end={x:zs[False]+zs.get(True,()) for x,zs in positions.items()}
+                edges={tuple(sorted((abs(a),abs(b)))) for word in end.values() for a,b in zip(word,word[1:])}
+                require(saved.keys()<=edges,'lost contact')
+                stamps={ab:saved.get(ab,U*(len(path)+1)) for ab in edges}
+                yield from visit(end,path+(('L' if left else 'R')+str(w),),stamps,airtime)
+    yield from visit({i:(i,) for i in range(1,n+1)},(),{},None)
+
+
+def propagate(n,t,p,c):
+    direct={(x,x+1):0 for x in range(1,n)}
+    if c:
+        direct.update({ij:v for ij,v in t.items() if ij not in direct})
+    A={s:[10**8]*(n+1) for s in (1,n)}
+    for s in A:
+        A[s][s]=min(v for ij,v in t.items() if s in ij)
+    for _ in range(n-1):
+        for d in A.values():
+            prev=d[:]
+            for (i,j),g in direct.items():
+                cost=c if g else p
+                d[i]=min(d[i],max(prev[j],g)+cost)
+                d[j]=min(d[j],max(prev[i],g)+cost)
+    return A[1],A[n],direct
+
+
+def record(n,t,p,c,a,b,links,full):
+    logs=[{} for i in range(n+1)]
+    for (i,j),v in t.items():
+        logs[i][('gate',j)]=logs[j][('gate',i)]=v
+    for side,d in enumerate((a,b)):
+        for i in range(1,n+1):
+            logs[i][('first',side)]=d[i]
+        if full:
+            for (i,j),g in links.items():
+                logs[i][(side,j)]=max(g,d[j])+(c if g else p)
+                logs[j][(side,i)]=max(g,d[i])+(c if g else p)
+    out=[]
+    for log in logs[1:]:
+        rank={v:i for i,v in enumerate(sorted(set(log.values())))}
+        out.append(frozenset((k,rank[v]) for k,v in log.items()))
+    return tuple(out)
+
+
+def main():
+    receipt=json.loads(Path('receipt.json').read_text())
+    saved={v['path']:v for v in receipt['nominal_seven']}
+    run_count=0
+    for row in receipt['growth']:
+        n=row['n']
+        by=defaultdict(list)
+        for stack,path,t,f in strips(n):
+            by[stack].append((' '.join(path),t,f))
+        require(len(by)==row['stacks'] and sum(map(len,by.values()))==row['histories'],'census')
+        pools={k:v for k,v in by.items() if len({h[0] for h,_,_ in v})>1}
+        require(len(pools)==row['ambiguous'],'ambiguous')
+        failures=lost=after=0
+        for stack,v in pools.items():
+            ids=defaultdict(lambda:[[],[]])
+            for h,t,f in v:
+                a,b,links=propagate(n,t,512,64)
+                key=record(n,t,512,64,a,b,links,True)
+                ids[key][int(h[0]=='R')].append(f==a[1]+512)
+                run_count+=1
+            failures+=sum(len(x)*len(y) for x,y in ids.values())
+            lost+=any(x and y for x,y in ids.values())
+            after+=any(set(x)&set(y) for x,y in ids.values())
+        require((failures,lost,after)==(row['blind_pairs'],row['blind_stacks'],
+                                      row['still_blind_with_panel2_coincidence']),'growth')
+        if n!=7:
+            continue
+        for case in receipt['seven']:
+            p,c=case['p'],case['c']
+            bad={k:set() for k in case['stacks_resolved']}
+            pairs={k:0 for k in bad}
+            diffs={k:set() for k in case['seating']}
+            for stack,v in pools.items():
+                groups=[[],[]]
+                for h,t,f in v:
+                    a,b,links=propagate(7,t,p,c)
+                    w=''.join('=LR'[(a[i]<b[i])+2*(b[i]<a[i])] for i in range(1,8))
+                    far=[None,b,b,b,[],a,a,a]
+                    vals=defaultdict(list)
+                    for i in range(1,8):
+                        gate=max([0]+[r for ij,r in t.items() if i in ij])
+                        here=min(a[i],b[i])
+                        wave=min(min(a[j],b[j]) for j in (i-1,i+1) if j in range(1,8))+p
+                        vals['usual'].append(here<gate)
+                        vals['echo'].append(wave<gate)
+                        vals['short'].append(any(i in ij and ij[1]-ij[0]>1 and r>here for ij,r in t.items()))
+                        if i in (2,3,5,6):
+                            vals['four'].append(wave<gate or far[i][i]==here and w[i-1]!='=')
+                            vals['le'].append(wave<=gate or far[i][i]==here and w[i-1]!='=')
+                        if i in (3,5):
+                            inward=(a[2] if i==3 else b[6])+p
+                            vals['three'].append(1 if inward==gate else
+                                0 if inward<min(gate,far[i][i]) else 2 if inward>gate and far[i][i]<=inward else 0)
+                        if i==4:
+                            vals['three'].append(int(a[3]<b[5]))
+                    def digits(key):
+                        return ''.join(str(int(i)) for i in vals[key])
+                    # Collect all unheld arrivals, including tied alternatives.
+                    sent=[]
+                    for start,T in ((1,a),(7,b)):
+                        clean={start}
+                        for (i,j),g in links.items():
+                            for x,y in ((i,j),(j,i)):
+                                if T[x]>=g and T[x]+(c if g else p)==T[y]:
+                                    clean.add(y)
+                        sent.append(clean)
+                    for i in range(1,8):
+                        left,right=(i not in v for v in sent)
+                        vals['fast'].append((a[i]>b[i] or left) and (b[i]>a[i] or right))
+                        vals['either'].append(left or right)
+                    result=dict(wait_fast=(w,digits('fast')),wait_either=(w,digits('either')),center=w[3],winner=w,wait_shortcuts=(w,digits('short')),
+                                wait_all=(w,digits('usual')),first=record(7,t,p,c,a,b,links,False),
+                                paper_alone=digits('echo'),paper_and_winner=tuple(zip(w,digits('echo'))),
+                                traffic=record(7,t,p,c,a,b,links,True),
+                                four=digits('four'),three=digits('three'),inclusive_four=digits('le'))
+                    groups[int(h[0]=='R')].append(result)
+                    if (p,c)==(512,64):
+                        r=saved[h]
+                        require((r['left'],r['right'],tuple(r['stack']),r['four'],r['three'],r['wait_fast'],r['wait_either'])==
+                                (a[1:],b[1:],stack,result['four'],result['three'],digits('fast'),digits('either')),'row '+h)
+                    run_count+=1
+                for x in groups[0]:
+                    for y in groups[1]:
+                        for k in bad:
+                            if x[k]==y[k]:
+                                bad[k].add(stack)
+                                pairs[k]+=1
+                        for k in diffs:
+                            diffs[k].add(frozenset(i+1 for i in range(7) if x[k][i]!=y[k][i]))
+            for k in bad:
+                require(len(bad[k])+case['stacks_resolved'][k]==44 and
+                        pairs[k]==case['opposite_collisions'][k],'scores '+k)
+            for k,distances in diffs.items():
+                valid=[list(s) for size in range(8) for s in combinations(range(1,8),size)
+                       if all(d.intersection(s) for d in distances)]
+                smallest=[s for s in valid if len(s)==len(valid[0])]
+                require(smallest==case['seating'][k]['smallest'],'minimum '+k)
+    print('PASS  fixed cells and bounded-hop relaxation')
+    print('Ambiguous history simulations including repeat settings:',run_count)
+    print('Six seven-panel regimes, 180 nominal rows, all local reader sets and sizes 4 through 11')
+
+
+if __name__=='__main__':
+    main()

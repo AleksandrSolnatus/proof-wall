@@ -1,0 +1,152 @@
+"""Deterministic census and finite proof certificates. Generates on stdout."""
+from collections import Counter,defaultdict
+from itertools import combinations, product
+import json
+from paper import (U,P,C,fold,grouped,ambiguous,run,winners,mark,order_log,
+                   four,three,forced_wait,paper_arrivals,seam_times,motion_bit,check,label)
+
+
+def disjoint(rows):
+    return {v for s,v in rows if s.path[0]>0}.isdisjoint(v for s,v in rows if s.path[0]<0)
+
+
+def diff(x,y):
+    return tuple(i+1 for i,(a,b) in enumerate(zip(x,y)) if a!=b)
+
+
+def seven(groups,p=P,c=C):
+    wins=Counter()
+    comparisons=Counter()
+    masks=defaultdict(dict)
+    data=[]
+    lookup={}
+    for stack,ss in groups.items():
+        rows=[]
+        for s in ss:
+            t=run(s,p,c)
+            w=winners(t)
+            m=mark(s,t,p,True)
+            fast,either=forced_wait(s,t,p,c)
+            cols=dict(wait_fast=(w,fast),wait_either=(w,either),center=w[3],winner=w,wait_shortcuts=(w,mark(s,t,p,False,True)),
+                      wait_all=(w,mark(s,t,p)),first=order_log(s,t,p,c,'first'),
+                      paper_alone=m,paper_and_winner=(w,m),traffic=order_log(s,t,p,c),
+                      four=four(s,t,p),three=three(s,t,p),inclusive_four=four(s,t,p,True))
+            rows.append((s,cols))
+            data.append(dict(stack=stack,path=label(s.path),left=t[0],right=t[1],winners=w,
+                             wait_fast=fast,wait_either=either,paper_in=paper_arrivals(t,p),last=seam_times(s),paper_marks=m,
+                             first_marks=mark(s,t,p),four=cols['four'],three=cols['three']))
+        for key in rows[0][1]:
+            wins[key]+=disjoint([(s,f[key]) for s,f in rows])
+        lookup[' '.join(map(str,stack))]=[sorted({f['four'] for s,f in rows if (s.path[0]>0)==left})
+                                         for left in (True,False)]
+        for a,x in rows:
+            if a.path[0]<0: continue
+            for b,y in rows:
+                if b.path[0]>0: continue
+                comparisons['pairs']+=1
+                for key in x:
+                    comparisons[key]+=int(x[key]==y[key])
+                for key in ('winner','first','traffic','paper_and_winner'):
+                    xx,yy=x[key],y[key]
+                    if key=='paper_and_winner':
+                        xx,yy=tuple(zip(*xx)),tuple(zip(*yy))
+                    changed=diff(xx,yy)
+                    masks[key].setdefault(changed,[label(a.path),label(b.path)])
+    seating={}
+    for key,cases in masks.items():
+        valid=[s for k in range(8) for s in combinations(range(1,8),k)
+               if all(set(s).intersection(m) for m in cases)]
+        seating[key]=dict(smallest=[s for s in valid if len(s)==len(valid[0])],
+                          constraints=[dict(where=m,example=pair) for m,pair in sorted(cases.items())
+                                       if not any(set(y)<set(m) for y in cases)])
+    return dict(p=p,c=c,stacks_resolved=dict(wins),opposite_collisions=dict(comparisons),
+                seating=seating),data,lookup
+
+
+def box(groups,p,q,c,d,e):
+    # Bracket each individual transmission and each opening independently.
+    # The base-arrival bounds may widen by at most e ticks in either direction.
+    book={}; unknown=0
+    for k,ss in groups.items():
+        code=[set(),set()]
+        for s in ss:
+            lo=run(s,p,c); hi=run(s,q,d)
+            lower=paper_arrivals(lo,p); upper=paper_arrivals(hi,q)
+            gates=seam_times(s)
+            bits=[]
+            for i in (1,2,4,5):
+                own=int(i>3); far=1-own
+                yes=hi[far][i]+2*e<lo[own][i] or upper[i]+2*e<gates[i]
+                no=lo[far][i]>=hi[own][i]+2*e and lower[i]>=gates[i]+2*e
+                check(not (yes and no))
+                unknown+=int(not (yes or no))
+                bits.append('1' if yes else '0' if no else '01')
+            code[int(s.path[0]<0)].update(''.join(w) for w in product(*bits))
+        check(code[0].isdisjoint(code[1]),('box cross-talk',k))
+        book[' '.join(map(str,k))]=[sorted(x) for x in code]
+    return dict(p=[p,q],c=[c,d],event_jitter=e,undetermined_bits=unknown,
+                entries=sum(len(x)+len(y) for x,y in book.values()),lookup=book)
+
+
+def growth(n):
+    all_groups=grouped(n)
+    groups=ambiguous(all_groups)
+    lost=lost_aug=pairs=0
+    examples=[]
+    for k,ss in groups.items():
+        sides=defaultdict(lambda:[[],[]])
+        for s in ss:
+            t=run(s)
+            sides[order_log(s,t)][int(s.path[0]<0)].append((s,motion_bit(s,t)))
+        if any(a and b for a,b in sides.values()):
+            lost+=1
+        if any({x for _,x in a}.intersection(x for _,x in b) for a,b in sides.values()):
+            lost_aug+=1
+        for a,b in sides.values():
+            pairs+=len(a)*len(b)
+            if a and b and not examples: examples=[label(a[0][0].path),label(b[0][0].path)]
+    return dict(n=n,histories=sum(map(len,all_groups.values())),stacks=len(all_groups),
+                ambiguous=len(groups),blind_stacks=lost,blind_pairs=pairs,
+                still_blind_with_panel2_coincidence=lost_aug,example=examples)
+
+
+def blind():
+    a,b=[fold(8,h) for h in ((1,-1,-1,1,-1,1,1),(-1,1,-1,1,-1,1,1))]
+    x,y=run(a),run(b)
+    check(a.stack==b.stack and order_log(a,x)==order_log(b,y))
+    check(motion_bit(a,x)!=motion_bit(b,y))
+    return dict(stack=a.stack,paths=[label(s.path) for s in (a,b)],common_log=order_log(a,x),
+                times=[x,y],panel2_flip=[s.flips[1][0] for s in (a,b)])
+
+
+def main():
+    g=grouped(7)
+    w=ambiguous(g)
+    check(len(g)==140 and len(w)==44 and sum(map(len,w.values()))==180)
+    cases=[seven(w,p,c) for p,c in ((P,None),(U,U),(P,C),(P+4,C),(P-1,C),(P+33,C))]
+    sims=[v[0] for v in cases]
+    for r,counts in zip(sims,[(44,44),(24,44),(0,20)]):
+        s=r['stacks_resolved']
+        check((s['center'],s['winner'])==counts)
+    s=sims[2]['stacks_resolved']
+    check([s[k] for k in ['wait_shortcuts','wait_all','first','paper_alone','three','four']]
+          ==[32,40,40,40,44,44],s)
+    check((s['wait_fast'],s['wait_either'])==(20,32))
+    check(sims[2]['opposite_collisions']['pairs']==212)
+    check(sims[1]['seating']['winner']['smallest']==[(3,4,5)])
+    check(sims[2]['seating']['traffic']['smallest']==[(1,3,5),(2,3,5),(3,4,5),(3,5,6),(3,5,7)])
+    check(sims[3]['seating']['traffic']['smallest']==[(2,3,5,6)])
+    check(sims[3]['stacks_resolved']['four']==44)
+    check(all(sims[i]['stacks_resolved']['four']<44 for i in (4,5)))
+    boxes=[box(w,512,544,64,64,0),box(w,526,530,62,66,2)]
+    check(all(set(orig[i])<=set(boxes[0]['lookup'][k][i])
+              for k,orig in cases[2][2].items() for i in (0,1)))
+    height=[growth(i) for i in range(4,12)]
+    check([v['blind_stacks'] for v in height]==[0,0,0,0,2,4,22,52])
+    check(not any(v['still_blind_with_panel2_coincidence'] for v in height))
+    return dict(ticks_per_fold=U,seven=sims,boxes=boxes,growth=height,
+                first_blind_pair=blind(),nominal_seven=cases[2][1])
+
+
+if __name__=='__main__':
+    print(json.dumps(main(),sort_keys=True,indent=1))

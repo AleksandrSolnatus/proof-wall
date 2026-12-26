@@ -1,0 +1,55 @@
+{-# OPTIONS --safe #-}
+module Changing where
+open import Base
+open import SilentStones
+open import Day07
+
+-- Which changes survive the reading?
+readPair : Pair Nat Nat → Nat
+readPair (pair a b) = a + b
+
+transfer : ∀ a b → readPair (pair a (suc b)) ≡ readPair (pair (suc a) b)
+transfer = oneStep
+
+-- The sum alone cannot identify the ordered pair, even just at seven.
+noDecoder : (decode : Nat → Pair Nat Nat) →
+  (∀ a b → a + b ≡ 7 → decode (a + b) ≡ pair a b) → Empty
+noDecoder decode correct = distinct (step (sym (correct 2 5 refl)) (correct 3 4 refl))
+  where
+  distinct : pair 2 5 ≡ pair 3 4 → Empty
+  distinct ()
+
+-- The first entry is enough extra information to recover the second.
+minus : Nat → Nat → Nat
+minus n zero = n
+minus zero (suc a) = zero
+minus (suc n) (suc a) = minus n a
+
+recover : ∀ a b → minus (a + b) a ≡ b
+recover zero b = refl
+recover (suc a) b = recover a b
+
+-- The same transfer around all four corners.
+square : edges 2 5 5 3 ≡ edges 3 4 6 2
+square = fourStones
+
+-- Keep a digit and a carry. Encode the signed total by its shifted digit values.
+index : Wind → Nat
+index red = 0
+index pearl = 1
+index blue = 2
+
+reply : Wind → Wind → Wind
+reply a b = switch (consensus a b) (any a b)
+
+-- Adding 4 to both sides of a+b = d+3k avoids negative integers.
+balance : ∀ a b → index a + index b + 2 ≡ index (reply a b) + 3 * index (consensus a b)
+balance red red = refl
+balance red pearl = refl
+balance red blue = refl
+balance pearl red = refl
+balance pearl pearl = refl
+balance pearl blue = refl
+balance blue red = refl
+balance blue pearl = refl
+balance blue blue = refl
