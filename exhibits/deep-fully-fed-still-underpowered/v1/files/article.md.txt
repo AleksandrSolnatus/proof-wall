@@ -1,0 +1,67 @@
+## Did we feed H04 twice?
+
+We caught it by trying to count one mouthful.
+
+In a test copy of DEEP, a simulated humpback called H04 took a little under 855 grams of food. We deliberately stopped the program just after it saved the withdrawal. When it came back, would it take the same food again?
+
+Two summaries still said step 45,049. The detailed record had already reached 45,050. That one step was the difference between food still in the water and food in the whale’s gut.
+
+Two recovery receipts pointed to 45,050. It would be easy to count the receipts and say two meals. So we looked up the actual withdrawal. Same step, same place in the list of events, same 0.854966 kg. One mouthful. The archive review found that all 1,200 steps and 4,748 events matched the uninterrupted run.
+
+The recovery check passed. Then we followed the food.
+
+## Where did the meal go?
+
+That mouthful was H04’s third of four in ten simulated minutes. Together they weighed 3.4223 kg. Over the same interval the whale’s energy reserve fell by 4.94 million joules. Every cost was paid.
+
+A meal moves food from the water to the gut. Digestion moves energy into the reserve. Those are two different entries in the record. We had been careful to check that the food left the water exactly once. We still needed to ask how quickly it could reach the account that paid for swimming.
+
+A ten-minute loss could have many explanations. Perhaps H04 swam hard. Perhaps the next meal would make up the difference. Here is a way to give both explanations every chance.
+
+## Let the whale swim for free
+
+Give the whale a constant supply of food in the gut. Drop every movement cost. Keep the archived WT-001.7 rules and the rate multiplier of one.
+
+Even at rest the model charges 0.964 litres of oxygen per second at 20,100 joules per litre. That costs 19,376.4 joules each second.
+
+Digestion processes at most 0.004 kg of wet food per second. The whale retains 90 percent at 3,800,000 joules per kilogram. Even with room for every joule, that gives the whale at most 13,680 joules each second.
+
+```
+Minimum cost      19,376.4 J/s
+Maximum credit  − 13,680.0 J/s
+                 ─────────────
+Minimum gap        5,696.4 J/s
+```
+
+Swimming can only add to the charge. Less food or less room in the reserve can lower the credit. Neither can raise the ceiling. Digestion covers at best about 70.6 percent of basic upkeep. More food in the water cannot close this gap under these rules.
+
+The whale is living on credit.
+
+For H04 those words need one qualification. H04 had savings. The ten-minute record shows those reserves falling, with zero unpaid costs. What would the program show once the savings ran out?
+
+## The last number on the screen
+
+A separate test started the payment rule with zero reserve, one kilogram in the gut and no movement cost. After one minute the reserve showed a positive balance of 6,840 joules.
+
+Look at the order of events in the first half-second. The model charges 9,688.2 joules. With nothing to pay from, it records the whole charge as unpaid. Then digestion adds 6,840 joules.
+
+At the next step the whale spends all 6,840. Another 2,848.2 goes unpaid. Digestion brings the reserve straight back to 6,840. The same thing happens for each of the remaining steps.
+
+```
+First missed charge    9,688.2 J
+119 more × 2,848.2   338,935.8 J
+Total unpaid         348,624.0 J
+Closing reserve        6,840.0 J
+```
+
+The unpaid counter remembers a cost the model could not cover at the time. Later food never pays it back. Looking only at the closing balance would have hidden every missed payment.
+
+## What a careful check bought us
+
+We went looking for one meal counted twice. We found one meal counted correctly and a whale whose best possible intake could never cover basic costs. Both findings matter. Fixing the recovery code would have left the energy gap exactly where it was.
+
+This result belongs to one simulation and its units. It tells us nothing about how long a wild humpback can survive. A study designed to spend stored energy could use a declining reserve on purpose. For a world meant to keep running, the next question is which assumptions about time, upkeep and food processing belong together.
+
+## Check the numbers
+
+The meals file pairs the four recorded withdrawals with the uninterrupted comparison. The model excerpts show the two transfers and the order of payment. The empty-start file holds the separate one-minute result. Save those two JSON files and check.py together under their listed names. Run python3 check.py with Python 3.10 or newer to check the selected records and arithmetic. The full recovery comparison is reported from the archive review.

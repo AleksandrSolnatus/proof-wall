@@ -1,0 +1,65 @@
+WT-001.7 · Selected lines from the archived world model
+
+These are excerpts for reading. The model runs two steps per second. The tested configuration sets rate to 1. Work is nonnegative. Oxygen use is in litres and energy in joules. The function clamp bounds the retained energy by the available energy and the remaining storage space.
+
+core.mjs · lines 3–5
+export const version='WT-001.7'
+export const frequency=2
+export const dt=1/frequency
+
+core.mjs · lines 25–25
+export const oxygenJ=20100
+
+core.mjs · lines 30–30
+ humpback:{length:13,kg:30000,l:1500,breath:66,travel:1.53,basal:.964,cubic:.043,vent:[2.237,.158,1.1229],nose:5.8,maxPitch:.54,accel:.12,maxRate:.090,beats:.206}
+
+field.mjs · lines 49–60
+export function harvest(state,a,emit){
+ if(a.kind!=='humpback'||!state.config.meal||a.mode!=='strain'||a.transit||state.tick<a.filterTo||a.gut>=50)return
+ const p=snout(a),{cell:k,qty}=sample(state,...p)
+ if(qty<=0){emit('miss',a,{at:p});return}
+ const f=state.water,wet=Math.min(qty,qty/f.cellM3*21*.85,50-a.gut)
+ // Continuous bulk stock with deterministic ID order at coincident filtering instants.
+ if(wet<=0)return
+ f.remains[k]=qty-wet;f.taken+=wet
+ a.gut+=wet;a.eaten+=wet;a.claims++
+ a.filterTo=state.tick+46/dt
+ emit('gulp',a,{cell:k,before:qty,kg:wet,after:f.remains[k],at:p})
+}
+
+move.mjs · lines 85–85
+  a.actual=norm(d.x/dt-cx,d.y/dt-cy,d.z/dt-cz)
+
+move.mjs · lines 96–99
+  const linear=d.blocked||d.body?max(a.actual,d.speed):a.actual
+  const work=d.turnWork?sqrt(linear*linear+d.turnWork*d.turnWork):linear
+  a.effort+=dt*work**3
+  pay(a,state,work,emit);breathe(a,state,emit)
+
+physiology.mjs · lines 2–2
+export const wetJ=3800000,retained=.9
+
+physiology.mjs · lines 25–47
+export function pay(a,state,work,emit){
+ const b=bodies[a.shape],inc=dt*(b.basal+b.cubic*work**3)*state.config.rate
+ a.used+=inc
+ const oxygen=a.o2-inc
+ if(oxygen<0){
+  if(a.deficit===0)emit('oxygen-shortage',a,{uncovered:-oxygen})
+  a.deficit-=oxygen
+ }
+ a.o2=Math.max(0,oxygen)
+ const debit=inc*oxygenJ
+ a.spent+=debit
+ if(a.j<debit){
+  if(a.unpaid===0)emit('energy-shortage',a,{uncovered:debit-a.j})
+  a.unpaid+=debit-a.j
+ }
+ a.j=Math.max(0,a.j-debit)
+ if(a.gut>0){
+  const kg=Math.min(.004*dt,a.gut)
+  a.gut-=kg;a.digested+=kg*retained;a.waste+=kg*(1-retained)
+  const available=kg*retained*wetJ,kept=clamp(a.maxJ-a.j,0,available)
+  a.j+=kept;a.discardJ+=available-kept
+ }
+}

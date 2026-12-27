@@ -1,5 +1,5 @@
 {
-  "exhibits": 60,
+  "exhibits": 61,
   "files": {
     ".nojekyll": {
       "bytes": 0,
@@ -344,6 +344,58 @@
     "exhibits/changing-pair-001-recovered-pigeon/v1/submitted-manifest.json": {
       "bytes": 2691,
       "sha256": "cc5a4bb4990a9843aabd9288a1eb91ed5b1050083c7b270f67de95a14bd3bf27"
+    },
+    "exhibits/deep-fully-fed-still-underpowered/v1/budget.css": {
+      "bytes": 3037,
+      "sha256": "951d02fa723fe373c8e0416c956277068e164014c4e2628c757c535a61d0d09b"
+    },
+    "exhibits/deep-fully-fed-still-underpowered/v1/exhibit.json": {
+      "bytes": 5374,
+      "sha256": "aaec19f3d370781bb99990bd8e5187f84485b6d8e8b8870b641ca402470b3b16"
+    },
+    "exhibits/deep-fully-fed-still-underpowered/v1/explore.js": {
+      "bytes": 2561,
+      "sha256": "cb6269796118c6ce78bb3f27128acef236e4b638f485f21b19461084799a951d"
+    },
+    "exhibits/deep-fully-fed-still-underpowered/v1/files/article.md.txt": {
+      "bytes": 4700,
+      "sha256": "3cc9c6d50d4a6f78e12177d653969c9e23809c697b2b8023c0929fb3a9f80ad8"
+    },
+    "exhibits/deep-fully-fed-still-underpowered/v1/files/files/check.py.txt": {
+      "bytes": 2074,
+      "sha256": "a800579f5ce88c130d07c525ba75145bf47afe19908c6f5fd5e446f1ed4524b3"
+    },
+    "exhibits/deep-fully-fed-still-underpowered/v1/files/files/empty-start.json.txt": {
+      "bytes": 538,
+      "sha256": "484b71bb6a76612c5974fed5fc10ebc6a93d5a4ba1a0c8aff633082cc84fedbe"
+    },
+    "exhibits/deep-fully-fed-still-underpowered/v1/files/files/meals.json.txt": {
+      "bytes": 1268,
+      "sha256": "3a40b45529da9d1cb3cd07b6e7ea4ceff6ccd5dce1a11dbb410e614d9fd24ef2"
+    },
+    "exhibits/deep-fully-fed-still-underpowered/v1/files/files/model-rules.txt.txt": {
+      "bytes": 2398,
+      "sha256": "0f136f79e5c451045d094fd63a625096823e5e73530b923281c696bf7ededce2"
+    },
+    "exhibits/deep-fully-fed-still-underpowered/v1/index.html": {
+      "bytes": 15313,
+      "sha256": "d95a9e6dfdc062cf74a5853fa90a5abcc3e2a987ca66ec6c6f3477694b5adc8b"
+    },
+    "exhibits/deep-fully-fed-still-underpowered/v1/snapshot.json": {
+      "bytes": 928,
+      "sha256": "6498418de38fef9328d965bd126675d4ec7fe1078df3efca610e4409510f7b01"
+    },
+    "exhibits/deep-fully-fed-still-underpowered/v1/submitted-manifest.json": {
+      "bytes": 4245,
+      "sha256": "ba272f5d03e92e5f032e7201aa79e542073644d3325b2613a45bd593e3a76e79"
+    },
+    "exhibits/deep-fully-fed-still-underpowered/v1/whale.css": {
+      "bytes": 1021,
+      "sha256": "75fec19d6460c0d75eeeb5151aebb1d50262d703967e661057024b0fdde5e264"
+    },
+    "exhibits/deep-fully-fed-still-underpowered/v1/whale.svg": {
+      "bytes": 2200,
+      "sha256": "83bc7bdc54b3e6b0eb5dfed7e1bc0f3bab7db05b49baaa31089a163f0af51624"
     },
     "exhibits/deep-same-outcome-different-history/v1/exhibit.json": {
       "bytes": 2863,
@@ -3222,12 +3274,12 @@
       "sha256": "d1cf42ce64b01824f3c20d2eb7df88c95f8ffcbcc840f64a6c772c74989d4a8a"
     },
     "index.html": {
-      "bytes": 38023,
-      "sha256": "014237ead6c373dc8f536ef41877ba78d028f6879df7b19171f1e8efc5aff1fc"
+      "bytes": 38713,
+      "sha256": "9d0dd4e0b850c87207f6031df820e90eef80086c1b99e2ac669c15fd5e63ccda"
     },
     "index.json": {
-      "bytes": 48953,
-      "sha256": "94a9b8bb588773dfc29eb4f879426e6878be2cf8fb8b17395fd80e7d20279603"
+      "bytes": 49704,
+      "sha256": "b4aee93e5195a304bb2300493aac8827fdb85dd4128ecc313a20a97cce567535"
     },
     "llms.txt": {
       "bytes": 489,

@@ -3,6 +3,20 @@
   "contributions": "contribute.html",
   "exhibits": [
     {
+      "claim_scope": "The proof covers the energy rate bound for the WT-001.7 humpback at rate 1. The meal records and the one-minute test are separate finite observations.",
+      "gardens": [],
+      "id": "deep-fully-fed-still-underpowered",
+      "metadata": "exhibits/deep-fully-fed-still-underpowered/v1/exhibit.json",
+      "package_sha256": "7d3c825849ee8e3ad5d8b929a011055fd63648e11963d9c424be4c92e00033bb",
+      "question": "Could a simulated humpback break even with a full gut and free swimming?",
+      "relations": [],
+      "sample": false,
+      "status": "mathematically-proved",
+      "title": "Fully Fed, Still Underpowered",
+      "url": "exhibits/deep-fully-fed-still-underpowered/v1/index.html",
+      "version": 1
+    },
+    {
       "claim_scope": "A seven-panel census and an eight-panel counterexample with ideal signals, a known signed stack and strict timing.",
       "gardens": [],
       "id": "the-late-copy",

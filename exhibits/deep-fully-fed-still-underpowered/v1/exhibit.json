@@ -1,0 +1,124 @@
+{
+  "article": "article.md",
+  "artifact_type": "proof",
+  "claim_scope": "The proof covers the energy rate bound for the WT-001.7 humpback at rate 1. The meal records and the one-minute test are separate finite observations.",
+  "date": "2026-12-27",
+  "downloads": [
+    {
+      "bytes": 4700,
+      "original_path": "article.md",
+      "sha256": "3cc9c6d50d4a6f78e12177d653969c9e23809c697b2b8023c0929fb3a9f80ad8",
+      "url": "files/article.md.txt"
+    },
+    {
+      "bytes": 1268,
+      "original_path": "files/meals.json",
+      "sha256": "3a40b45529da9d1cb3cd07b6e7ea4ceff6ccd5dce1a11dbb410e614d9fd24ef2",
+      "url": "files/files/meals.json.txt"
+    },
+    {
+      "bytes": 2398,
+      "original_path": "files/model-rules.txt",
+      "sha256": "0f136f79e5c451045d094fd63a625096823e5e73530b923281c696bf7ededce2",
+      "url": "files/files/model-rules.txt.txt"
+    },
+    {
+      "bytes": 538,
+      "original_path": "files/empty-start.json",
+      "sha256": "484b71bb6a76612c5974fed5fc10ebc6a93d5a4ba1a0c8aff633082cc84fedbe",
+      "url": "files/files/empty-start.json.txt"
+    },
+    {
+      "bytes": 2074,
+      "original_path": "files/check.py",
+      "sha256": "a800579f5ce88c130d07c525ba75145bf47afe19908c6f5fd5e446f1ed4524b3",
+      "url": "files/files/check.py.txt"
+    }
+  ],
+  "files": [
+    {
+      "attribution": "Aleksandr Solnatus, with ChatGPT",
+      "bytes": 4700,
+      "license": "All rights reserved. No new open-source license.",
+      "media_type": "text/markdown",
+      "path": "article.md",
+      "rights": "Public reading and downloading on the Proof Wall authorized by the owner.",
+      "role": "article",
+      "sha256": "3cc9c6d50d4a6f78e12177d653969c9e23809c697b2b8023c0929fb3a9f80ad8"
+    },
+    {
+      "attribution": "Aleksandr Solnatus, with ChatGPT",
+      "bytes": 1268,
+      "license": "All rights reserved. No new open-source license.",
+      "media_type": "application/json",
+      "path": "files/meals.json",
+      "rights": "Public reading and downloading on the Proof Wall authorized by the owner.",
+      "role": "data",
+      "sha256": "3a40b45529da9d1cb3cd07b6e7ea4ceff6ccd5dce1a11dbb410e614d9fd24ef2"
+    },
+    {
+      "attribution": "Aleksandr Solnatus, with ChatGPT",
+      "bytes": 2398,
+      "license": "All rights reserved. No new open-source license.",
+      "media_type": "text/plain",
+      "path": "files/model-rules.txt",
+      "rights": "Public reading and downloading on the Proof Wall authorized by the owner.",
+      "role": "code",
+      "sha256": "0f136f79e5c451045d094fd63a625096823e5e73530b923281c696bf7ededce2"
+    },
+    {
+      "attribution": "Aleksandr Solnatus, with ChatGPT",
+      "bytes": 538,
+      "license": "All rights reserved. No new open-source license.",
+      "media_type": "application/json",
+      "path": "files/empty-start.json",
+      "rights": "Public reading and downloading on the Proof Wall authorized by the owner.",
+      "role": "receipt",
+      "sha256": "484b71bb6a76612c5974fed5fc10ebc6a93d5a4ba1a0c8aff633082cc84fedbe"
+    },
+    {
+      "attribution": "Aleksandr Solnatus, with ChatGPT",
+      "bytes": 2074,
+      "license": "All rights reserved. No new open-source license.",
+      "media_type": "text/x-python",
+      "path": "files/check.py",
+      "rights": "Public reading and downloading on the Proof Wall authorized by the owner.",
+      "role": "code",
+      "sha256": "a800579f5ce88c130d07c525ba75145bf47afe19908c6f5fd5e446f1ed4524b3"
+    }
+  ],
+  "finding": "The model requires at least 19,376.4 J/s and can credit at most 13,680 J/s. That leaves a gap of at least 5,696.4 J/s.",
+  "gardens": [],
+  "id": "deep-fully-fed-still-underpowered",
+  "limitations": [
+    "The constants belong to a simulation. They cannot predict the survival or feeding needs of wild whales.",
+    "The comparison covers one interrupted run on a laboratory copy. Public data include selected records. The comparison of all 1,200 steps comes from the archived review.",
+    "Unpaid energy records unmet demand. Later deposits do not erase it."
+  ],
+  "method": "Compare a lower bound on upkeep with an upper bound on digestion. Inspect the interrupted meal and the separate zero-reserve test.",
+  "open_questions": [
+    "Was the scenario intended to draw down reserves? Which rates and units need independent calibration for a continuing simulation?"
+  ],
+  "package_sha256": "7d3c825849ee8e3ad5d8b929a011055fd63648e11963d9c424be4c92e00033bb",
+  "provenance": {
+    "authors": [
+      "Aleksandr Solnatus",
+      "ChatGPT"
+    ],
+    "change_note": "First public edition, prepared from selected source records. Includes a new article and arithmetic checker, selected model lines, matching meal rows and the separate test result.",
+    "origin": "DEEP Forever Tether 001, the Forever Tether 002 review and Before Hands Off 001. Archived model WT-001.7."
+  },
+  "publication": {
+    "attribution": "Aleksandr Solnatus, with ChatGPT",
+    "intent": "request-review",
+    "license": "All rights reserved. No new open-source license.",
+    "rights": "Public reading and downloading on the Proof Wall authorized by the owner."
+  },
+  "question": "Could a simulated humpback break even with a full gut and free swimming?",
+  "relations": [],
+  "sample": false,
+  "schema_version": 1,
+  "status": "mathematically-proved",
+  "title": "Fully Fed, Still Underpowered",
+  "version": 1
+}

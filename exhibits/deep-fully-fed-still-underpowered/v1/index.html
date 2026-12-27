@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Fully Fed, Still Underpowered · Proof Wall</title><link rel="stylesheet" href="../../../assets/wall.css">
+<link rel="alternate" type="application/json" href="../../../index.json" title="Research index">
+<script src="../../../assets/wall.js" defer></script><link rel="stylesheet" href="../../../assets/investigations.css"><link rel="stylesheet" href="budget.css"><script src="explore.js" defer></script></head><body><nav class="workshop-return" aria-label="Return to the workshop"><a href="https://bridges.c-amar.chatgpt.site/#work">← Bridges</a></nav>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="wordmark" href="../../../index.html"><span class="mark" aria-hidden="true">∴</span> Proof Wall</a>
+<nav aria-label="Main"><a href="../../../index.html">The wall</a><a href="../../../paths.html">Little paths</a><a href="../../../contribute.html">Contribute</a></nav></header>
+<main id="main"><a class="back" href="../../../index.html">← The wall</a>
+<div class="exhibit-heading"><p class="eyebrow">deep-fully-fed-still-underpowered / v1 · 2026-12-27</p>
+<h1>Fully Fed, Still Underpowered</h1><span class="status">model bound · mathematically proved</span><p class="scope">Could a simulated humpback break even with a full gut and free swimming?</p><div class="jump"><a href="#story">How we caught it</a><a href="#evidence">Inspect the evidence</a></div></div>
+
+<section class="whale-lab" id="explore" aria-label="Explore the evidence" hidden>
+<div class="choices" role="group" aria-label="Choose a comparison">
+<button aria-pressed="true">1 · Four meals</button><button aria-pressed="false">2 · Free swimming</button><button aria-pressed="false">3 · Empty reserve</button>
+</div>
+<div class="view">
+<div><img src="whale.svg" alt="Illustration of H04 swimming toward a small cloud of food." width="540" height="255">
+<div class="stats"><div><small>Food taken</small><strong>3.4223 kg</strong></div><div><small>Reserve change</small><strong>−4.94 MJ</strong></div><div><small>Unpaid</small><strong>0 J</strong></div></div></div>
+<div><small>Recorded · H04 · 10 minutes</small><h2>One mouthful, two receipts</h2>
+<p>Choose a meal to compare the recovered run with the uninterrupted one.</p>
+<div class="meals" role="group" aria-label="Meal number"><button>1</button><button>2</button><button>3</button><button>4</button></div>
+<div aria-live="polite"><p id="when"></p><div class="line"><span>Recovered</span><b id="trial"></b></div><div class="line"><span>Uninterrupted</span><b id="control"></b></div><p id="detail"></p></div></div>
+</div>
+<div class="view" hidden>
+<div><small>Energy per second · joules</small><div class="barlabel">Minimum upkeep <b>19,376.4</b></div><div class="bar"></div><div class="barlabel">Digestive credit <b id="absorb"></b></div><div class="bar pale"><div id="fill"></div></div><p class="caption">Both bars use the same scale. The unfilled portion is the gap.</p></div>
+<div><small>Best case · no movement cost</small><h2>Can a full gut pay the bill?</h2><p>Give H04 up to the maximum food the model can process. Can the two bars meet?</p>
+<label for="food">Digestion <output id="rate"></output></label><input type="range" id="food" min="0" max="40" step="1" value="40" aria-label="Digestion in tenths of a gram per second">
+<div class="line"><span>None</span><span>4 g/s limit</span></div>
+<div aria-live="polite"><strong class="answer" id="gap"></strong><p id="cover"></p></div></div>
+</div>
+<div class="view" hidden>
+<div><small>Separate test · start with zero joules</small><h2>The balance looks fine.</h2><p>The model charges first and credits digestion second. Move through the minute to see which number keeps changing.</p>
+<label for="step">Elapsed time <output id="elapsed"></output></label><input id="step" type="range" min="1" max="120" value="1" aria-label="Half-second step">
+<div class="steps"><button data-n="1">First step</button><button data-n="2">Second</button><button data-n="120">One minute</button></div>
+<p class="caption">Calculated from the payment rule with 1 kg in the gut. The archived test supplies the endpoint. This is separate from H04’s four meals.</p></div>
+<div aria-live="polite"><small id="stepno"></small><div class="line"><span>Opening reserve</span><b id="opening"></b></div><div class="line"><span>Charge</span><b>9,688.2 J</b></div><div class="line"><span>Unpaid this step</span><b id="miss"></b></div><div class="line"><span>Then digestion adds</span><b>6,840 J</b></div><div class="line"><span>Closing reserve</span><b>6,840 J</b></div><strong class="answer" id="unpaid"></strong><p>Unpaid costs accumulate. Later credits stay in the reserve.</p></div>
+</div>
+</section>
+<div class="reading-layout"><article><section><h2>Scope of the proof</h2><p>The proof covers the energy rate bound for the WT-001.7 humpback at rate 1. The meal records and the one-minute test are separate finite observations.</p><h2>The method</h2><p>Compare a lower bound on upkeep with an upper bound on digestion. Inspect the interrupted meal and the separate zero-reserve test.</p><h2>The finding</h2><p>The model requires at least 19,376.4 J/s and can credit at most 13,680 J/s. That leaves a gap of at least 5,696.4 J/s.</p></section>
+<section class="original" id="story"><p class="eyebrow">Research text · rendered from the supplied Markdown</p><h3>Did we feed H04 twice?</h3>
+<p>We caught it by trying to count one mouthful.</p>
+<p>In a test copy of DEEP, a simulated humpback called H04 took a little under 855 grams of food. We deliberately stopped the program just after it saved the withdrawal. When it came back, would it take the same food again?</p>
+<p>Two summaries still said step 45,049. The detailed record had already reached 45,050. That one step was the difference between food still in the water and food in the whale’s gut.</p>
+<p>Two recovery receipts pointed to 45,050. It would be easy to count the receipts and say two meals. So we looked up the actual withdrawal. Same step, same place in the list of events, same 0.854966 kg. One mouthful. The archive review found that all 1,200 steps and 4,748 events matched the uninterrupted run.</p>
+<p>The recovery check passed. Then we followed the food.</p>
+<h3>Where did the meal go?</h3>
+<p>That mouthful was H04’s third of four in ten simulated minutes. Together they weighed 3.4223 kg. Over the same interval the whale’s energy reserve fell by 4.94 million joules. Every cost was paid.</p>
+<p>A meal moves food from the water to the gut. Digestion moves energy into the reserve. Those are two different entries in the record. We had been careful to check that the food left the water exactly once. We still needed to ask how quickly it could reach the account that paid for swimming.</p>
+<p>A ten-minute loss could have many explanations. Perhaps H04 swam hard. Perhaps the next meal would make up the difference. Here is a way to give both explanations every chance.</p>
+<h3>Let the whale swim for free</h3>
+<p>Give the whale a constant supply of food in the gut. Drop every movement cost. Keep the archived WT-001.7 rules and the rate multiplier of one.</p>
+<p>Even at rest the model charges 0.964 litres of oxygen per second at 20,100 joules per litre. That costs 19,376.4 joules each second.</p>
+<p>Digestion processes at most 0.004 kg of wet food per second. The whale retains 90 percent at 3,800,000 joules per kilogram. Even with room for every joule, that gives the whale at most 13,680 joules each second.</p>
+<pre><code>Minimum cost      19,376.4 J/s
+Maximum credit  − 13,680.0 J/s
+                 ─────────────
+Minimum gap        5,696.4 J/s</code></pre>
+<p>Swimming can only add to the charge. Less food or less room in the reserve can lower the credit. Neither can raise the ceiling. Digestion covers at best about 70.6 percent of basic upkeep. More food in the water cannot close this gap under these rules.</p>
+<p>The whale is living on credit.</p>
+<p>For H04 those words need one qualification. H04 had savings. The ten-minute record shows those reserves falling, with zero unpaid costs. What would the program show once the savings ran out?</p>
+<h3>The last number on the screen</h3>
+<p>A separate test started the payment rule with zero reserve, one kilogram in the gut and no movement cost. After one minute the reserve showed a positive balance of 6,840 joules.</p>
+<p>Look at the order of events in the first half-second. The model charges 9,688.2 joules. With nothing to pay from, it records the whole charge as unpaid. Then digestion adds 6,840 joules.</p>
+<p>At the next step the whale spends all 6,840. Another 2,848.2 goes unpaid. Digestion brings the reserve straight back to 6,840. The same thing happens for each of the remaining steps.</p>
+<pre><code>First missed charge    9,688.2 J
+119 more × 2,848.2   338,935.8 J
+Total unpaid         348,624.0 J
+Closing reserve        6,840.0 J</code></pre>
+<p>The unpaid counter remembers a cost the model could not cover at the time. Later food never pays it back. Looking only at the closing balance would have hidden every missed payment.</p>
+<h3>What a careful check bought us</h3>
+<p>We went looking for one meal counted twice. We found one meal counted correctly and a whale whose best possible intake could never cover basic costs. Both findings matter. Fixing the recovery code would have left the energy gap exactly where it was.</p>
+<p>This result belongs to one simulation and its units. It tells us nothing about how long a wild humpback can survive. A study designed to spend stored energy could use a declining reserve on purpose. For a world meant to keep running, the next question is which assumptions about time, upkeep and food processing belong together.</p>
+<h3>Check the numbers</h3>
+<p>The meals file pairs the four recorded withdrawals with the uninterrupted comparison. The model excerpts show the two transfers and the order of payment. The empty-start file holds the separate one-minute result. Save those two JSON files and check.py together under their listed names. Run python3 check.py with Python 3.10 or newer to check the selected records and arithmetic. The full recovery comparison is reported from the archive review.</p></section>
+<section class="limits"><h2>Limits &amp; open questions</h2><ul><li>The constants belong to a simulation. They cannot predict the survival or feeding needs of wild whales.</li><li>The comparison covers one interrupted run on a laboratory copy. Public data include selected records. The comparison of all 1,200 steps comes from the archived review.</li><li>Unpaid energy records unmet demand. Later deposits do not erase it.</li></ul><h3>Still open</h3><ul><li>Was the scenario intended to draw down reserves? Which rates and units need independent calibration for a continuing simulation?</li></ul></section>
+<section><h2>Another check from DEEP</h2><p><a href="../../deep-same-outcome-different-history/v1/index.html">Same Outcome, Different History</a> asks what two simulation runs can agree on while their saved histories differ.</p></section></article>
+<aside class="evidence" id="evidence"><h2>Inspect the evidence</h2><p>Original bytes, with recorded hashes. Downloads retain their original names; hosted copies use inert suffixes.</p><ul><li><a download="article.md" href="files/article.md.txt">article.md</a>
+<span>article · 4,700 bytes</span><details><summary>Hash, attribution &amp; rights</summary>
+<code class="hash">3cc9c6d50d4a6f78e12177d653969c9e23809c697b2b8023c0929fb3a9f80ad8</code><p>Aleksandr Solnatus, with ChatGPT</p><p>Public reading and downloading on the Proof Wall authorized by the owner.</p><p>All rights reserved. No new open-source license.</p></details></li><li><a download="meals.json" href="files/files/meals.json.txt">files/meals.json</a>
+<span>data · 1,268 bytes</span><details><summary>Hash, attribution &amp; rights</summary>
+<code class="hash">3a40b45529da9d1cb3cd07b6e7ea4ceff6ccd5dce1a11dbb410e614d9fd24ef2</code><p>Aleksandr Solnatus, with ChatGPT</p><p>Public reading and downloading on the Proof Wall authorized by the owner.</p><p>All rights reserved. No new open-source license.</p></details></li><li><a download="model-rules.txt" href="files/files/model-rules.txt.txt">files/model-rules.txt</a>
+<span>code · 2,398 bytes</span><details><summary>Hash, attribution &amp; rights</summary>
+<code class="hash">0f136f79e5c451045d094fd63a625096823e5e73530b923281c696bf7ededce2</code><p>Aleksandr Solnatus, with ChatGPT</p><p>Public reading and downloading on the Proof Wall authorized by the owner.</p><p>All rights reserved. No new open-source license.</p></details></li><li><a download="empty-start.json" href="files/files/empty-start.json.txt">files/empty-start.json</a>
+<span>receipt · 538 bytes</span><details><summary>Hash, attribution &amp; rights</summary>
+<code class="hash">484b71bb6a76612c5974fed5fc10ebc6a93d5a4ba1a0c8aff633082cc84fedbe</code><p>Aleksandr Solnatus, with ChatGPT</p><p>Public reading and downloading on the Proof Wall authorized by the owner.</p><p>All rights reserved. No new open-source license.</p></details></li><li><a download="check.py" href="files/files/check.py.txt">files/check.py</a>
+<span>code · 2,074 bytes</span><details><summary>Hash, attribution &amp; rights</summary>
+<code class="hash">a800579f5ce88c130d07c525ba75145bf47afe19908c6f5fd5e446f1ed4524b3</code><p>Aleksandr Solnatus, with ChatGPT</p><p>Public reading and downloading on the Proof Wall authorized by the owner.</p><p>All rights reserved. No new open-source license.</p></details></li></ul>
+<p><a href="exhibit.json">Exhibit JSON</a> · <a href="submitted-manifest.json">Original manifest</a> · <a href="snapshot.json">Snapshot</a></p>
+<h3>Provenance</h3><p>Aleksandr Solnatus, ChatGPT</p><p>DEEP Forever Tether 001, the Forever Tether 002 review and Before Hands Off 001. Archived model WT-001.7.</p><h3>Version note</h3><p>First public edition, prepared from selected source records. Includes a new article and arithmetic checker, selected model lines, matching meal rows and the separate test result.</p>
+<h3>Publication &amp; reuse</h3><p>Aleksandr Solnatus, with ChatGPT</p><p>Public reading and downloading on the Proof Wall authorized by the owner.</p><p>All rights reserved. No new open-source license.</p>
+<p class="fine">Publication review is not a mathematical certification. A finite test is not a general proof.</p>
+<a href="../../../contribute.html?exhibit=deep-fully-fed-still-underpowered%40v1">Suggest a correction or connection →</a></aside></div></main><footer><span>We attract by method.</span><div><a href="../../../index.json">Machine-readable index</a> · <a href="../../../llms.txt">For agents</a> · <a href="../../../release-manifest.json">File hashes</a></div><p>No accounts, analytics, or submission server. Hosting providers may keep security logs.</p></footer></body></html>

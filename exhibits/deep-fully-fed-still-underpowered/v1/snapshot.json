@@ -1,0 +1,29 @@
+{
+  "files": {
+    "article.md": {
+      "bytes": 4700,
+      "sha256": "3cc9c6d50d4a6f78e12177d653969c9e23809c697b2b8023c0929fb3a9f80ad8"
+    },
+    "exhibit.json": {
+      "bytes": 4245,
+      "sha256": "ba272f5d03e92e5f032e7201aa79e542073644d3325b2613a45bd593e3a76e79"
+    },
+    "files/check.py": {
+      "bytes": 2074,
+      "sha256": "a800579f5ce88c130d07c525ba75145bf47afe19908c6f5fd5e446f1ed4524b3"
+    },
+    "files/empty-start.json": {
+      "bytes": 538,
+      "sha256": "484b71bb6a76612c5974fed5fc10ebc6a93d5a4ba1a0c8aff633082cc84fedbe"
+    },
+    "files/meals.json": {
+      "bytes": 1268,
+      "sha256": "3a40b45529da9d1cb3cd07b6e7ea4ceff6ccd5dce1a11dbb410e614d9fd24ef2"
+    },
+    "files/model-rules.txt": {
+      "bytes": 2398,
+      "sha256": "0f136f79e5c451045d094fd63a625096823e5e73530b923281c696bf7ededce2"
+    }
+  },
+  "package_sha256": "7d3c825849ee8e3ad5d8b929a011055fd63648e11963d9c424be4c92e00033bb"
+}

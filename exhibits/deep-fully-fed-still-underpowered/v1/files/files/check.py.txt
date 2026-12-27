@@ -1,0 +1,49 @@
+"""Read the selected exhibit records. No engine, device or network access."""
+import json
+from decimal import Decimal as D
+from pathlib import Path
+
+def load(name):
+    return json.loads(Path(__file__).with_name(name).read_text(encoding='utf-8'), parse_float=D)
+
+def check(ok, detail):
+    if not ok:
+        raise ValueError(detail)
+
+def close(x, y):
+    return abs(x - y) < D('0.000001')
+
+meals = load('meals.json')
+rows = meals['trial']
+check(len(rows) == 4 and rows == meals['uninterrupted'], 'H04 comparison')
+check([m['commit'] for m in rows] == [44478, 44734, 45050, 45150], 'meal order')
+cut = meals['interrupted_after_commit']
+check(cut == 45050 == meals['previous_witness'] + 1, 'boundary')
+check(meals['recovered_prefix_in_receipts_10_and_11'] == [cut, cut], 'receipts')
+check(sum(m['commit'] == cut for m in rows) == 1, 'duplicate')
+check(close(sum(m['wet_kg'] for m in rows), meals['wet_kg']), 'food mass')
+check(meals['unpaid_J'] == 0 and meals['reserve_change_J'] < 0, 'recorded reserve')
+print('H04: 4 matching meals, 1 at interruption, 0 unpaid joules')
+
+# WT-001.7, rate 1, no movement, sufficient food and room for each credit.
+cost = D('0.964') * 20100
+credit = D('0.004') * D('0.90') * 3800000
+check(cost - credit == D('5696.4'), 'rate gap')
+print('Minimum gap: 5696.4 J/s')
+
+test = load('empty-start.json')
+r = test['record']
+dt = test['step_s']
+check(test['rate'] == 1 and dt == D('0.5') and r['shape'] == 'humpback', 'setup')
+check(r['work'] == r['startJ'] == 0 and r['gutKg'] == 1, 'initial conditions')
+check(test['steps'] * dt == r['seconds'] == 60, 'duration')
+check(r['gutKg'] >= D('0.004') * r['seconds'], 'supply')
+reserve = unpaid = D(0)
+for _ in range(test['steps']):
+    paid = min(reserve, cost * dt)
+    unpaid += cost * dt - paid
+    reserve = reserve - paid + credit * dt
+for key, value in [('spent', cost * 60), ('absorbed', credit * 60),
+                   ('final', reserve), ('unpaid', unpaid), ('changeNetJ', reserve - unpaid)]:
+    check(close(r[key], value), key)
+print(f'Separate test: {reserve:f} J left, {unpaid:f} J unpaid')

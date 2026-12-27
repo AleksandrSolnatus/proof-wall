@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 255" aria-hidden="true" focusable="false">
+<rect width="540" height="255" fill="#d9ebe8"/>
+<path d="M0 66 Q80 52 145 64T300 62T540 48V255H0" fill="#c7e2e0"/>
+<path d="M0 92 Q102 83 172 94T340 88T540 77V255H0" fill="#b9dad9"/>
+<g fill="none" stroke="#f7f6e9" stroke-width="2" stroke-linecap="round">
+<path d="M0 66 Q80 52 145 64T300 62T540 48M37 37q31-5 55 0m250-3q45-5 82 0M310 75q17-4 52-3M5 184q23-6 67-4m254 23q41-7 113-2m-45 15h48M66 224q56-8 116-1"/>
+</g>
+<g fill="#d36e39" stroke="#b94d29" stroke-width="1.2">
+<circle cx="36" cy="126" r="3"/><circle cx="65" cy="139" r="3"/><circle cx="30" cy="151" r="2"/><circle cx="47" cy="143" r="2.6"/><circle cx="84" cy="120" r="2.5"/><circle cx="56" cy="117" r="2"/><circle cx="66" cy="156" r="2"/><circle cx="76" cy="130" r="1.8"/><circle cx="49" cy="163" r="1.7"/>
+</g>
+<path d="M79 144C97 122 151 104 206 106C259 103 309 126 338 121Q357 107 367 111L361 122Q410 123 443 94C433 81 428 65 397 64C428 49 450 66 457 77Q479 59 512 79Q482 77 465 97C440 137 374 155 300 167C252 178 185 195 129 177C97 168 73 152 79 144Z" fill="#23445a" stroke="#14374b" stroke-width="2"/>
+<path d="M80 147C138 162 164 145 187 147Q215 150 247 158C294 168 351 153 402 136C344 160 280 172 224 181Q132 193 80 147Z" fill="#f6f1dd"/>
+<g stroke="#88aaa7" stroke-width="1.4" fill="none"><path d="M88 152Q143 174 196 156M95 157Q148 181 204 162M107 165Q154 187 215 168M133 174Q162 186 212 175"/></g>
+<path d="M206 149C243 153 279 181 302 217C292 219 285 215 279 215L268 210L259 209L248 201L237 198Q209 179 206 149Z" fill="#f9f5e6" stroke="#26485a" stroke-width="2"/>
+<path d="M80 146Q129 159 174 145" stroke="#142f40" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<circle cx="182" cy="143" r="4.3" fill="#faf4df"/><circle cx="181" cy="143" r="2.6" fill="#0b2637"/>
+<g fill="#82a9ae"><circle cx="97" cy="134" r="2"/><circle cx="114" cy="127" r="2.3"/><circle cx="126" cy="125" r="2"/><circle cx="144" cy="118" r="2.2"/><circle cx="114" cy="138" r="1.7"/></g>
+<g stroke="#f8fcf6" stroke-width="2" fill="none"><circle cx="113" cy="96" r="4"/><circle cx="125" cy="81" r="2.7"/><circle cx="105" cy="74" r="2.3"/></g>
+</svg>

@@ -1,0 +1,63 @@
+{
+  "source": "DEEP Forever Tether 001. Selected H04 events from the recovered trial report and the uninterrupted control. The archive review supplies the reserve change and unpaid amount.",
+  "duration_s": 600,
+  "recorded_commits": [
+    44401,
+    45600
+  ],
+  "all_animals_event_count": 4748,
+  "animal": "H04",
+  "previous_witness": 45049,
+  "interrupted_after_commit": 45050,
+  "recovered_prefix_in_receipts_10_and_11": [
+    45050,
+    45050
+  ],
+  "trial": [
+    {
+      "commit": 44478,
+      "ordinal": 0,
+      "wet_kg": 0.8568
+    },
+    {
+      "commit": 44734,
+      "ordinal": 0,
+      "wet_kg": 0.8537455888145375
+    },
+    {
+      "commit": 45050,
+      "ordinal": 0,
+      "wet_kg": 0.8549660444677679
+    },
+    {
+      "commit": 45150,
+      "ordinal": 0,
+      "wet_kg": 0.8568
+    }
+  ],
+  "uninterrupted": [
+    {
+      "commit": 44478,
+      "ordinal": 0,
+      "wet_kg": 0.8568
+    },
+    {
+      "commit": 44734,
+      "ordinal": 0,
+      "wet_kg": 0.8537455888145375
+    },
+    {
+      "commit": 45050,
+      "ordinal": 0,
+      "wet_kg": 0.8549660444677679
+    },
+    {
+      "commit": 45150,
+      "ordinal": 0,
+      "wet_kg": 0.8568
+    }
+  ],
+  "wet_kg": 3.4223116332823054,
+  "reserve_change_J": -4942246.407756805,
+  "unpaid_J": 0
+}
