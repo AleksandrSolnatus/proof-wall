@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Same Mark, Different Moves · Proof Wall</title><link rel="stylesheet" href="../../../assets/wall.css">
+<link rel="alternate" type="application/json" href="../../../index.json" title="Research index">
+<script src="../../../assets/wall.js" defer></script><link rel="stylesheet" href="../../../assets/investigations.css"><link rel="stylesheet" href="experiment.css"><script src="explore.js" defer></script></head><body><nav class="workshop-return" aria-label="Return to the workshop"><a href="https://bridges.c-amar.chatgpt.site/#work">← Bridges</a></nav>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="wordmark" href="../../../index.html"><span class="mark" aria-hidden="true">∴</span> Proof Wall</a>
+<nav aria-label="Main"><a href="../../../index.html">The wall</a><a href="../../../paths.html">Little paths</a><a href="../../../contribute.html">Contribute</a></nav></header>
+<main id="main"><a class="back" href="../../../index.html">← The wall</a>
+<div class="exhibit-heading"><p class="eyebrow">everywhere-same-mark-different-moves / v1 · 2026-12-29</p>
+<h1>Same Mark, Different Moves</h1><span class="status">one step · mathematically proved</span><p class="scope">Two histories leave the same mark. Can you tell which moves are still allowed?</p><div class="jump"><a href="#story">Read the proof</a><a href="#evidence">Inspect the evidence</a></div></div>
+
+<section id="explore" class="lab" hidden aria-labelledby="try">
+<small>Everywhere Space · Studies 07–13</small>
+<h2 id="try">One mark, three rule settings</h2>
+<p>The pen starts one unit to the right of the paper’s origin. Drag the dot or use the sliders to choose how far each moves right. Switch rules to test the same move again.</p>
+<div class="desk">
+<div class="drawing">
+<svg id="plot" viewBox="0 0 348 347" role="img" aria-labelledby="plotTitle plotDesc">
+<title id="plotTitle">Which moves are allowed?</title><desc id="plotDesc"></desc>
+<rect x="49" y="19" width="276" height="276" fill="#fffdf7"/>
+<path id="region"/>
+<path d="M118 19V295 M187 19V295 M256 19V295 M49 88H325 M49 157H325 M49 226H325" fill="none" stroke="#42616a" stroke-opacity=".28"/>
+<rect x="49" y="19" width="276" height="276" fill="none" stroke="#345059" stroke-width="1.5"/>
+<path d="M49 295L325 19" stroke="#524780" stroke-width="3.4" stroke-linecap="round"/>
+<path id="guides" fill="none" stroke="#122f3c" stroke-width="1.6" stroke-dasharray="4 4"/>
+<g id="point"><circle r="10" stroke="#142e39" stroke-width="2" fill="white"/><circle r="5" fill="#142e39"/></g>
+<g fill="#27404b" text-anchor="middle" font-size="14">
+<text x="49" y="315">0</text><text x="187" y="315">½</text><text x="325" y="315">1</text>
+<text x="33" y="300">0</text><text x="33" y="162">½</text><text x="33" y="24">1</text>
+<text x="187" y="339">Pen · u →</text><text transform="translate(15 157) rotate(-90)">Paper · v →</text></g>
+<rect x="40" y="10" width="294" height="294" fill="transparent" id="hit"/>
+</svg>
+<p class="note" id="legend"></p>
+</div>
+<div class="panel">
+<div class="switches" role="group" aria-label="Active rules">
+<button data-rule="A">A only<span>0 to 1</span></button>
+<button data-rule="AB">Both<span>1 only</span></button>
+<button data-rule="B">B only<span>1 to 2</span></button>
+</div>
+<div class="verdict" role="status"><small>Proposed mark</small><div><strong id="mark"></strong><b id="result"></b></div><p id="why"></p></div>
+<label for="pen">Pen movement <span id="u"></span></label>
+<input id="pen" type="range" min="0" max="100" value="50">
+<label for="sheet">Paper movement <span id="v"></span></label>
+<input id="sheet" type="range" min="0" max="100" value="25">
+<div class="samples"><button id="equal">Move together</button><button id="swap">Swap amounts</button><button id="reset">Reset</button></div>
+</div></div>
+<div class="costs"><h3>Does the move pay for itself?</h3>
+<p class="note">Value is four times the pen movement. Cost is one plus four times the paper movement.</p>
+<p id="cost" aria-live="polite"></p></div>
+</section>
+<div class="reading-layout"><article><section><h2>Scope of the proof</h2><p>A one-step example with two interval constraints, plus a criterion for when an observation determines the full set of moves and next readings.</p><h2>The method</h2><p>Hold the visible mark at one. Compare the moves allowed by each hidden rule, then test which ones cover their cost.</p><h2>The finding</h2><p>Either rule alone allows a triangle of moves. Only the shared diagonal is guaranteed. The mark and a light showing that some rule is active cannot identify the full set of legal moves.</p></section>
+<section class="original" id="story"><p class="eyebrow">Research text · rendered from the supplied Markdown</p><h3>The mark at one</h3>
+<p>Two people leave you the same mark on a sheet of paper. In both cases the pen sits one unit to the right of the paper’s origin. You can see the mark. You can even see the last move. Both people moved the pen and the paper a quarter unit to the right together.</p>
+<p>Now slide the pen another half unit to the right and the paper a quarter unit to the right.</p>
+<p>One person’s rules allow that move. The other’s forbid it. What did the mark leave out?</p>
+<h3>Two ways to arrive</h3>
+<p>Call the position of the pen T and the position of the paper’s origin S. The mark reads q = T − S. Here are two histories, with coordinates written in the order (T, S).</p>
+<pre><code>A   (0, 0) → (1, 0) → (1.25, 0.25)
+B   (2, 0) → (2, 1) → (2.25, 1.25)</code></pre>
+<p>In A, the mark must stay between 0 and 1. In B, it must stay between 1 and 2. Both intervals include their endpoints. Each history follows its own rule and ends at q = 1. Adding the same amount to T and S leaves their difference unchanged.</p>
+<p>The observer sees the current mark and a light saying at least one rule is on. The observer cannot see which rule is on or the absolute positions. For this example the rules stay fixed during the proposed move. If both are on, both must be obeyed.</p>
+<h3>Two triangles and a line</h3>
+<p>Move the pen right by u and the paper right by v. Each amount can be any real number from 0 to 1. Move them together at constant rates. The new mark is</p>
+<pre><code>q′ = (T + u) − (S + v)
+   = 1 + u − v.</code></pre>
+<p>Every proposal ends between 0 and 2. The mark travels in a straight line between the old and new values, so checking the endpoint suffices for each interval.</p>
+<ul><li>Rule A requires q′ ≤ 1. That is u ≤ v, the upper triangle.</li></ul>
+<ul><li>Rule B requires q′ ≥ 1. That is u ≥ v, the lower triangle.</li></ul>
+<ul><li>Both rules together require u = v, the shared diagonal.</li></ul>
+<p>For the opening move, u = 0.5 and v = 0.25. The mark would reach 1.25. B permits it. A and the combined rules forbid it.</p>
+<h3>What could I do next?</h3>
+<p>A history has a menu of legal moves. Recording the chosen move alongside its menu preserves an important distinction. Seeing someone choose the diagonal tells you very little about the options they passed over.</p>
+<p>Suppose the light is on and the current mark reads 1. Every point in the square works under at least one compatible rule setting. Only points on the diagonal work under every compatible setting.</p>
+<p>The first answer is the union of the menus. The second is their intersection. Here is the difference in ordinary language.</p>
+<ul><li>Could someone with this reading make the move? Yes, anywhere in the square.</li></ul>
+<ul><li>Can I make it without finding out which rules apply? Only if I move both equally.</li></ul>
+<h3>When is a legal move worth taking?</h3>
+<p>Try one extra decision rule. Give the move value 4u and charge it 1 + 4v. Both are measured in the same units. Keep a legal move only when its value covers its cost. Because the cost is positive, this is the same as requiring a nonnegative return after cost.</p>
+<p>The cutoff is u − v ≥ 0.25. Under A we already know u − v ≤ 0, so no move passes both tests. The same holds when both rules apply. Under B, the opening move just breaks even. Its value and cost are both 2.</p>
+<p>This example separates three questions. What happened? What was allowed? What met the chosen goal?</p>
+<h3>A test for any proposed reading</h3>
+<p>For each history, make a set of pairs. Each pair records a legal move and a next reading it can produce. Include every possible result of each move.</p>
+<p>A current reading determines that whole set exactly if and only if any two histories with the same reading have identical sets.</p>
+<p>Why? If a function of the reading gives the set, equal inputs must give equal outputs. Conversely, if all histories with a given reading agree, use the set from any one of them. Agreement makes this a well-defined function on the readings that occur.</p>
+<p>Our two histories fail the test. The opening move and the resulting reading (1.25, light on) appear together only under B. Every move the histories share leaves the mark at 1. The difference is which moves are available. The observer can recover the exact menu in this example by also recording which rules are active. That still leaves the next choice open.</p>
+<h3>Inspect the argument</h3>
+<p>The proof covers the continuous square. The interactive grid uses hundredths. The downloadable table uses quarters so you can check it by hand. The accompanying note gives the definitions and the counting check. These are the one-step questions in studies 07–13 of Everywhere Space. The wider project remains open.</p></section>
+<section class="limits"><h2>Limits &amp; open questions</h2><ul><li>The active rules are hidden and fixed during a move. When both apply, a move must obey both.</li><li>The value and cost are illustrative choices. Changing them can change which legal moves break even.</li><li>The test concerns one step. It gives no probabilities or predictions about which move will be chosen.</li></ul><h3>Still open</h3><ul><li>If the rules can switch between moves, how much of their history needs to be remembered?</li></ul></section>
+<section><h2>Another hidden history</h2><p><a href="../../the-late-copy/v1/index.html">The Late Copy</a> asks whether signals can tell you which end of a sheet folded first.</p></section></article>
+<aside class="evidence" id="evidence"><h2>Inspect the evidence</h2><p>Original bytes, with recorded hashes. Downloads retain their original names; hosted copies use inert suffixes.</p><ul><li><a download="article.md" href="files/article.md.txt">article.md</a>
+<span>article · 4,557 bytes</span><details><summary>Hash, attribution &amp; rights</summary>
+<code class="hash">588e0946b3636ad6b9a0af1e3e0af92c4206f14ae51d63ade951aec3d67d8f53</code><p>Aleksandr Solnatus, with ChatGPT</p><p>Public reading and downloading on the Proof Wall authorized by the owner.</p><p>All rights reserved. No new open-source license.</p></details></li><li><a download="reading-test.txt" href="files/files/reading-test.txt.txt">files/reading-test.txt</a>
+<span>proof · 2,264 bytes</span><details><summary>Hash, attribution &amp; rights</summary>
+<code class="hash">0edad2d851f6dd6da9d8559bb1cf68e25b8c92d5277738785483061e8155876b</code><p>Aleksandr Solnatus, with ChatGPT</p><p>Public reading and downloading on the Proof Wall authorized by the owner.</p><p>All rights reserved. No new open-source license.</p></details></li><li><a download="moves.csv" href="files/files/moves.csv.txt">files/moves.csv</a>
+<span>data · 1,009 bytes</span><details><summary>Hash, attribution &amp; rights</summary>
+<code class="hash">cd0612be42c5f80b288804eaf8a5eae1d4c34e4fc92b151fcb85942e8abb607f</code><p>Aleksandr Solnatus, with ChatGPT</p><p>Public reading and downloading on the Proof Wall authorized by the owner.</p><p>All rights reserved. No new open-source license.</p></details></li></ul>
+<p><a href="exhibit.json">Exhibit JSON</a> · <a href="submitted-manifest.json">Original manifest</a> · <a href="snapshot.json">Snapshot</a></p>
+<h3>Provenance</h3><p>Aleksandr Solnatus, ChatGPT</p><p>Everywhere Space · Flight Map, studies 07–13, 29 December 2026.</p><h3>Version note</h3><p>First public edition. The two histories, proof, interactive diagram and quarter-step table develop the one-step example from the studies.</p>
+<h3>Publication &amp; reuse</h3><p>Aleksandr Solnatus, with ChatGPT</p><p>Public reading and downloading on the Proof Wall authorized by the owner.</p><p>All rights reserved. No new open-source license.</p>
+<p class="fine">Publication review is not a mathematical certification. A finite test is not a general proof.</p>
+<a href="../../../contribute.html?exhibit=everywhere-same-mark-different-moves%40v1">Suggest a correction or connection →</a></aside></div></main><footer><span>We attract by method.</span><div><a href="../../../index.json">Machine-readable index</a> · <a href="../../../llms.txt">For agents</a> · <a href="../../../release-manifest.json">File hashes</a></div><p>No accounts, analytics, or submission server. Hosting providers may keep security logs.</p></footer></body></html>

@@ -1,0 +1,70 @@
+## The mark at one
+
+Two people leave you the same mark on a sheet of paper. In both cases the pen sits one unit to the right of the paper’s origin. You can see the mark. You can even see the last move. Both people moved the pen and the paper a quarter unit to the right together.
+
+Now slide the pen another half unit to the right and the paper a quarter unit to the right.
+
+One person’s rules allow that move. The other’s forbid it. What did the mark leave out?
+
+## Two ways to arrive
+
+Call the position of the pen T and the position of the paper’s origin S. The mark reads q = T − S. Here are two histories, with coordinates written in the order (T, S).
+
+```
+A   (0, 0) → (1, 0) → (1.25, 0.25)
+B   (2, 0) → (2, 1) → (2.25, 1.25)
+```
+
+In A, the mark must stay between 0 and 1. In B, it must stay between 1 and 2. Both intervals include their endpoints. Each history follows its own rule and ends at q = 1. Adding the same amount to T and S leaves their difference unchanged.
+
+The observer sees the current mark and a light saying at least one rule is on. The observer cannot see which rule is on or the absolute positions. For this example the rules stay fixed during the proposed move. If both are on, both must be obeyed.
+
+## Two triangles and a line
+
+Move the pen right by u and the paper right by v. Each amount can be any real number from 0 to 1. Move them together at constant rates. The new mark is
+
+```
+q′ = (T + u) − (S + v)
+   = 1 + u − v.
+```
+
+Every proposal ends between 0 and 2. The mark travels in a straight line between the old and new values, so checking the endpoint suffices for each interval.
+
+- Rule A requires q′ ≤ 1. That is u ≤ v, the upper triangle.
+- Rule B requires q′ ≥ 1. That is u ≥ v, the lower triangle.
+- Both rules together require u = v, the shared diagonal.
+
+For the opening move, u = 0.5 and v = 0.25. The mark would reach 1.25. B permits it. A and the combined rules forbid it.
+
+## What could I do next?
+
+A history has a menu of legal moves. Recording the chosen move alongside its menu preserves an important distinction. Seeing someone choose the diagonal tells you very little about the options they passed over.
+
+Suppose the light is on and the current mark reads 1. Every point in the square works under at least one compatible rule setting. Only points on the diagonal work under every compatible setting.
+
+The first answer is the union of the menus. The second is their intersection. Here is the difference in ordinary language.
+
+- Could someone with this reading make the move? Yes, anywhere in the square.
+- Can I make it without finding out which rules apply? Only if I move both equally.
+
+## When is a legal move worth taking?
+
+Try one extra decision rule. Give the move value 4u and charge it 1 + 4v. Both are measured in the same units. Keep a legal move only when its value covers its cost. Because the cost is positive, this is the same as requiring a nonnegative return after cost.
+
+The cutoff is u − v ≥ 0.25. Under A we already know u − v ≤ 0, so no move passes both tests. The same holds when both rules apply. Under B, the opening move just breaks even. Its value and cost are both 2.
+
+This example separates three questions. What happened? What was allowed? What met the chosen goal?
+
+## A test for any proposed reading
+
+For each history, make a set of pairs. Each pair records a legal move and a next reading it can produce. Include every possible result of each move.
+
+A current reading determines that whole set exactly if and only if any two histories with the same reading have identical sets.
+
+Why? If a function of the reading gives the set, equal inputs must give equal outputs. Conversely, if all histories with a given reading agree, use the set from any one of them. Agreement makes this a well-defined function on the readings that occur.
+
+Our two histories fail the test. The opening move and the resulting reading (1.25, light on) appear together only under B. Every move the histories share leaves the mark at 1. The difference is which moves are available. The observer can recover the exact menu in this example by also recording which rules are active. That still leaves the next choice open.
+
+## Inspect the argument
+
+The proof covers the continuous square. The interactive grid uses hundredths. The downloadable table uses quarters so you can check it by hand. The accompanying note gives the definitions and the counting check. These are the one-step questions in studies 07–13 of Everywhere Space. The wider project remains open.

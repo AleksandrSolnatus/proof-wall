@@ -1,0 +1,71 @@
+{
+  "article": "article.md",
+  "artifact_type": "proof",
+  "claim_scope": "A one-step example with two interval constraints, plus a criterion for when an observation determines the full set of moves and next readings.",
+  "date": "2026-12-29",
+  "files": [
+    {
+      "attribution": "Aleksandr Solnatus, with ChatGPT",
+      "bytes": 4557,
+      "license": "All rights reserved. No new open-source license.",
+      "media_type": "text/markdown",
+      "path": "article.md",
+      "rights": "Public reading and downloading on the Proof Wall authorized by the owner.",
+      "role": "article",
+      "sha256": "588e0946b3636ad6b9a0af1e3e0af92c4206f14ae51d63ade951aec3d67d8f53"
+    },
+    {
+      "attribution": "Aleksandr Solnatus, with ChatGPT",
+      "bytes": 2264,
+      "license": "All rights reserved. No new open-source license.",
+      "media_type": "text/plain",
+      "path": "files/reading-test.txt",
+      "rights": "Public reading and downloading on the Proof Wall authorized by the owner.",
+      "role": "proof",
+      "sha256": "0edad2d851f6dd6da9d8559bb1cf68e25b8c92d5277738785483061e8155876b"
+    },
+    {
+      "attribution": "Aleksandr Solnatus, with ChatGPT",
+      "bytes": 1009,
+      "license": "All rights reserved. No new open-source license.",
+      "media_type": "text/csv",
+      "path": "files/moves.csv",
+      "rights": "Public reading and downloading on the Proof Wall authorized by the owner.",
+      "role": "data",
+      "sha256": "cd0612be42c5f80b288804eaf8a5eae1d4c34e4fc92b151fcb85942e8abb607f"
+    }
+  ],
+  "finding": "Either rule alone allows a triangle of moves. Only the shared diagonal is guaranteed. The mark and a light showing that some rule is active cannot identify the full set of legal moves.",
+  "gardens": [],
+  "id": "everywhere-same-mark-different-moves",
+  "limitations": [
+    "The active rules are hidden and fixed during a move. When both apply, a move must obey both.",
+    "The value and cost are illustrative choices. Changing them can change which legal moves break even.",
+    "The test concerns one step. It gives no probabilities or predictions about which move will be chosen."
+  ],
+  "method": "Hold the visible mark at one. Compare the moves allowed by each hidden rule, then test which ones cover their cost.",
+  "open_questions": [
+    "If the rules can switch between moves, how much of their history needs to be remembered?"
+  ],
+  "provenance": {
+    "authors": [
+      "Aleksandr Solnatus",
+      "ChatGPT"
+    ],
+    "change_note": "First public edition. The two histories, proof, interactive diagram and quarter-step table develop the one-step example from the studies.",
+    "origin": "Everywhere Space · Flight Map, studies 07–13, 29 December 2026."
+  },
+  "publication": {
+    "attribution": "Aleksandr Solnatus, with ChatGPT",
+    "intent": "request-review",
+    "license": "All rights reserved. No new open-source license.",
+    "rights": "Public reading and downloading on the Proof Wall authorized by the owner."
+  },
+  "question": "Two histories leave the same mark. Can you tell which moves are still allowed?",
+  "relations": [],
+  "sample": false,
+  "schema_version": 1,
+  "status": "mathematically-proved",
+  "title": "Same Mark, Different Moves",
+  "version": 1
+}

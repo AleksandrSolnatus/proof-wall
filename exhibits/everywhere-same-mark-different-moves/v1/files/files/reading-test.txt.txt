@@ -1,0 +1,46 @@
+Everywhere Space · One-step observation test
+Studies 07–13 · 29 December 2026
+
+07–09 · Conditional menus
+Let h include the active constraints. A move a=(u,v) lies in [0,1]².
+At q=T−S=1 the proposed endpoint is q'=1+u−v. The active constraints
+remain fixed during a move, and the interpolation is linear.
+A alone permits u≤v. B alone permits v≤u. Both require equality.
+The three nonempty flag settings (1,0), (1,1), (0,1) are possible
+hidden settings here. The example does not prescribe changes between them.
+
+10 · Choice
+M(h) = {a | there exists a legal transition h → h' labeled a}.
+For a realized a* record (a*, M(h)). This preserves the unchosen
+options M(h) minus {a*} as well as the move that was made.
+
+11 · Information
+O(h) = (q, A OR B) in this example. Write F(o)={h | O(h)=o}.
+For an observed o, F(o) is nonempty.
+Intersection of M(g) over g in F(o) ⊆ M(h) ⊆ union over g in F(o)
+whenever O(h)=o. This follows by taking h as one member of F(o).
+At o=(1,1), the lower set is the diagonal. The upper set is the square.
+
+12 · Selection
+Value V=4u, cost c=1+4v. Score (V−c)/c is defined because c>0.
+Intersect each menu with u−v≥1/4 for a score of at least zero.
+The condition by itself is a score test, not permission to act.
+
+13 · One-step sufficiency
+N(h) = {(a,O(h')) | h has a legal transition to h' labeled a}.
+N = f ∘ O for some f on the observed readings exactly when
+O(h)=O(g) implies N(h)=N(g). In one direction substitute equal readings.
+In the other, define f(o) by the common set for histories in F(o).
+Equality of menus alone need not guarantee identical next readings.
+The pairs ignore probabilities and multiplicity. No claim of a unique
+future, exact reconstruction of the past, or arbitrary multi-step control.
+
+Check moves.csv by hand
+Set u=i/4 and v=j/4 with i,j each in {0,1,2,3,4}.
+A row uses 1 for yes and 0 for no. q_proposed includes rejected proposals.
+Each triangle has 1+2+3+4+5=15 points and they share five.
+The union has 15+15−5=25. The guaranteed set has five.
+The score test passes when i≥j+1, giving 4+3+2+1=10 points.
+Exactly ten qualify under B, zero under A and zero under both.
+Those counts describe this grid alone. The inequalities prove the
+continuous claims without sampling.

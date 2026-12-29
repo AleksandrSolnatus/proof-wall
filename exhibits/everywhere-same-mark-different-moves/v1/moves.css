@@ -1,0 +1,9 @@
+.exhibit-list.with-art>.mark-card{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:0;background:#fffdf8;margin:.5rem 0 .75rem;padding:0;border:1px solid var(--rule);border-radius:12px;overflow:hidden;position:relative}
+.mark-card img{display:block;width:100%;height:100%;object-fit:contain;background:#e4ede6}
+.mark-card .card-text{display:flex;flex-direction:column;justify-content:center;padding:1.2rem 1.6rem;gap:.65rem}
+.mark-card h2{margin:0;font-size:clamp(1.8rem,3.2vw,2.65rem);line-height:1.08}
+.mark-card h2 a:after{content:"";position:absolute;inset:0}
+.mark-card:hover,.mark-card:focus-within{border-color:var(--blue)}
+.mark-card .row-meta{display:flex;align-items:center;flex-direction:row;flex-wrap:wrap;justify-content:space-between}
+.mark-card .go{font-size:.9rem;color:var(--blue);font-weight:650}
+@media(max-width:700px){.exhibit-list.with-art>.mark-card{grid-template-columns:minmax(0,1fr)}.mark-card img{height:auto}.mark-card .card-text{padding:1.2rem}}

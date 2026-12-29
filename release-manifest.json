@@ -1,5 +1,5 @@
 {
-  "exhibits": 61,
+  "exhibits": 62,
   "files": {
     ".nojekyll": {
       "bytes": 0,
@@ -1116,6 +1116,50 @@
     "exhibits/dyno-first-animal-workshop/v2/workshop/records/tail-summary.json": {
       "bytes": 1882,
       "sha256": "d5e2e35f02689adba128aa939fce124f52f8038a667f82b73e3dcc18237ced7c"
+    },
+    "exhibits/everywhere-same-mark-different-moves/v1/exhibit.json": {
+      "bytes": 3971,
+      "sha256": "f5fc1b52cf08348e7a76a75853ee42bc5f53db5d70593a03824fa94c65a76287"
+    },
+    "exhibits/everywhere-same-mark-different-moves/v1/experiment.css": {
+      "bytes": 1972,
+      "sha256": "df99ee55a74887ff67b08f3a43be1131a8baafba07b94a84b1bee7544826cc8a"
+    },
+    "exhibits/everywhere-same-mark-different-moves/v1/explore.js": {
+      "bytes": 3373,
+      "sha256": "55ed81afc172e15eebb6b711ea8a98d25af3b79d5e4e27c688c79dcf69905422"
+    },
+    "exhibits/everywhere-same-mark-different-moves/v1/files/article.md.txt": {
+      "bytes": 4557,
+      "sha256": "588e0946b3636ad6b9a0af1e3e0af92c4206f14ae51d63ade951aec3d67d8f53"
+    },
+    "exhibits/everywhere-same-mark-different-moves/v1/files/files/moves.csv.txt": {
+      "bytes": 1009,
+      "sha256": "cd0612be42c5f80b288804eaf8a5eae1d4c34e4fc92b151fcb85942e8abb607f"
+    },
+    "exhibits/everywhere-same-mark-different-moves/v1/files/files/reading-test.txt.txt": {
+      "bytes": 2264,
+      "sha256": "0edad2d851f6dd6da9d8559bb1cf68e25b8c92d5277738785483061e8155876b"
+    },
+    "exhibits/everywhere-same-mark-different-moves/v1/index.html": {
+      "bytes": 13504,
+      "sha256": "f3b8bf02c1225ab6f25f4976b2f197507766298bcf600c111284528ddad0cb95"
+    },
+    "exhibits/everywhere-same-mark-different-moves/v1/moves.css": {
+      "bytes": 1009,
+      "sha256": "51c5635b4a292d9f8c3e623a86b8420a6eb46e56479adcd6e99ed617bfdce61e"
+    },
+    "exhibits/everywhere-same-mark-different-moves/v1/moves.svg": {
+      "bytes": 1983,
+      "sha256": "7a4b3ff87470fb7674560aaf50052cc8cf7d78492e919e7b2eac861908c393e0"
+    },
+    "exhibits/everywhere-same-mark-different-moves/v1/snapshot.json": {
+      "bytes": 651,
+      "sha256": "874cd100ca152c6466c092d4f22c3998d949bb15c7cacd7d8a0fe10cfa94e085"
+    },
+    "exhibits/everywhere-same-mark-different-moves/v1/submitted-manifest.json": {
+      "bytes": 3255,
+      "sha256": "730a0175d130add78a5a2dc1a687f25e07e8c83dcad9bb86d485a919f6c52a12"
     },
     "exhibits/fixed-grains-conserved-rain/v1/exhibit.json": {
       "bytes": 8817,
@@ -3274,12 +3318,12 @@
       "sha256": "d1cf42ce64b01824f3c20d2eb7df88c95f8ffcbcc840f64a6c772c74989d4a8a"
     },
     "index.html": {
-      "bytes": 38713,
-      "sha256": "9d0dd4e0b850c87207f6031df820e90eef80086c1b99e2ac669c15fd5e63ccda"
+      "bytes": 39442,
+      "sha256": "da6266dae334253b7c2ba15847b7bd9e548127178d436fabda4d215243f6537d"
     },
     "index.json": {
-      "bytes": 49704,
-      "sha256": "b4aee93e5195a304bb2300493aac8827fdb85dd4128ecc313a20a97cce567535"
+      "bytes": 50459,
+      "sha256": "fa3f62236684cea093714e3ae0ca1666c63db14698b56fecc328e48429945ced"
     },
     "llms.txt": {
       "bytes": 489,

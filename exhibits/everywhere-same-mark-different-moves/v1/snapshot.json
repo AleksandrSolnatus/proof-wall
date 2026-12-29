@@ -1,0 +1,21 @@
+{
+  "files": {
+    "article.md": {
+      "bytes": 4557,
+      "sha256": "588e0946b3636ad6b9a0af1e3e0af92c4206f14ae51d63ade951aec3d67d8f53"
+    },
+    "exhibit.json": {
+      "bytes": 3255,
+      "sha256": "730a0175d130add78a5a2dc1a687f25e07e8c83dcad9bb86d485a919f6c52a12"
+    },
+    "files/moves.csv": {
+      "bytes": 1009,
+      "sha256": "cd0612be42c5f80b288804eaf8a5eae1d4c34e4fc92b151fcb85942e8abb607f"
+    },
+    "files/reading-test.txt": {
+      "bytes": 2264,
+      "sha256": "0edad2d851f6dd6da9d8559bb1cf68e25b8c92d5277738785483061e8155876b"
+    }
+  },
+  "package_sha256": "43ddcaf9126042caa1fcd601e8376e949a3e3701043f05f3c73c947d2a5d9c3c"
+}

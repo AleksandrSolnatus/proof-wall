@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 255">
+<defs>
+ <pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M0 34V0H34" fill="none" stroke="#365059" stroke-opacity=".38"/></pattern>
+ <g id="sheet">
+ <rect x="-18" y="-29" width="174" height="198" rx="4" fill="#2d514e" opacity=".13"/>
+ <rect x="-21" y="-34" width="174" height="198" rx="4" fill="#fffdf4" stroke="#839890"/>
+ <path d="M-6-17H18M120-17h16M108-17h5" stroke="#94a49b" stroke-width="2"/>
+ </g>
+ <g id="lines">
+ <rect width="136" height="136" fill="url(#grid)" stroke="#284550" stroke-width="1.8"/>
+ <path d="M0 136L136 0" stroke="#4c487c" stroke-width="3"/>
+ <path d="M0 102H68V136" stroke="#183642" stroke-width="1.5" stroke-dasharray="3 3" fill="none"/>
+ <circle cx="68" cy="102" r="8" fill="#fffefa" stroke="#183642" stroke-width="2"/>
+ <circle cx="68" cy="102" r="4" fill="#183642"/>
+ </g>
+</defs>
+<rect width="540" height="255" fill="#e4ede6"/>
+<g transform="translate(67 64) rotate(-6 68 68)">
+ <use href="#sheet"/><path d="M0 136V0H136Z" fill="#74c3ad"/><use href="#lines"/>
+ <path d="M32 48l9-25 9 25M35 40h12" stroke="#104f4d" stroke-width="3" fill="none"/>
+</g>
+<g transform="translate(343 64) rotate(5 68 68)">
+ <use href="#sheet"/><path d="M0 136H136V0Z" fill="#f5b37c"/><use href="#lines"/>
+ <path d="M101 87h9a6 6 0 0 1 0 12h-9m9 0a6 6 0 0 1 0 12h-9V86" stroke="#843612" stroke-width="3" fill="none"/>
+</g>
+<g transform="translate(265 168) rotate(17)">
+ <path d="M-12-137Q-12-148 0-148T12-137V-39H-12Z" fill="#193942"/>
+ <path d="M-6-136V-53" stroke="#47747a" stroke-width="3"/>
+ <path d="M-12-114h24M-12-46h24" stroke="#e5bd70" stroke-width="4"/>
+ <path d="M-8-39h16l2 17L0 2l-10-24Z" fill="#f2c66d" stroke="#594525" stroke-width="1.7"/>
+ <path d="M0-17V1" stroke="#403822" stroke-width="1.6"/><circle cy="-19" r="3" fill="#403822"/>
+</g>
+<path d="M265 177c-30 9-33 18 2 17s36 9 4 17" fill="none" stroke="#193942" stroke-linecap="round" stroke-width="2"/>
+</svg>

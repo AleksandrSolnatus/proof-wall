@@ -3,6 +3,20 @@
   "contributions": "contribute.html",
   "exhibits": [
     {
+      "claim_scope": "A one-step example with two interval constraints, plus a criterion for when an observation determines the full set of moves and next readings.",
+      "gardens": [],
+      "id": "everywhere-same-mark-different-moves",
+      "metadata": "exhibits/everywhere-same-mark-different-moves/v1/exhibit.json",
+      "package_sha256": "43ddcaf9126042caa1fcd601e8376e949a3e3701043f05f3c73c947d2a5d9c3c",
+      "question": "Two histories leave the same mark. Can you tell which moves are still allowed?",
+      "relations": [],
+      "sample": false,
+      "status": "mathematically-proved",
+      "title": "Same Mark, Different Moves",
+      "url": "exhibits/everywhere-same-mark-different-moves/v1/index.html",
+      "version": 1
+    },
+    {
       "claim_scope": "The proof covers the energy rate bound for the WT-001.7 humpback at rate 1. The meal records and the one-minute test are separate finite observations.",
       "gardens": [],
       "id": "deep-fully-fed-still-underpowered",
