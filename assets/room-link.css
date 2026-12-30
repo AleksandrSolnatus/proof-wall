@@ -1,0 +1,7 @@
+.site-header .room-link {text-decoration:underline; text-underline-offset:.35em;text-decoration-color:#a75a48;}
+.site-header .room-link:hover {text-decoration-color:currentColor}
+@media (max-width:765px) {
+  .site-header {align-items:start;flex-direction:column;gap:1rem;padding:1.4rem 0;}
+  .site-header nav{gap:.4rem 1.45rem;font-size:.9rem}
+  .site-header nav a{display:flex; min-height:44px;align-items:center;}
+}

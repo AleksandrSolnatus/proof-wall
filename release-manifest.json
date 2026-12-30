@@ -13,6 +13,10 @@
       "bytes": 6195,
       "sha256": "8443d5076dcadd66d4dc10cf69a2269df1ad46acc256402ca79a002e4102cb56"
     },
+    "assets/room-link.css": {
+      "bytes": 418,
+      "sha256": "b4ef23e5a89348bdfc0c605dc818c9c1ed81ab3664bb2a6613d5645ccf0f1790"
+    },
     "assets/wall.css": {
       "bytes": 7844,
       "sha256": "070f3d1e09267f2c904cad18c0ca69ad9fc9118156e283318ecdae9cbdf5cc82"
@@ -3318,8 +3322,8 @@
       "sha256": "d1cf42ce64b01824f3c20d2eb7df88c95f8ffcbcc840f64a6c772c74989d4a8a"
     },
     "index.html": {
-      "bytes": 39442,
-      "sha256": "da6266dae334253b7c2ba15847b7bd9e548127178d436fabda4d215243f6537d"
+      "bytes": 39598,
+      "sha256": "48618bf73c7b1155b14f816e805c01037dd6c0fa27a1975f731da46e1056be83"
     },
     "index.json": {
       "bytes": 50459,
